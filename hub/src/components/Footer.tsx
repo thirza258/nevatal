@@ -107,27 +107,8 @@ const Wordmark = () => {
 const Footer = () => (
   <footer className="relative overflow-clip rounded-t-[36px] bg-sun text-ink sm:rounded-t-[64px]">
     <div className="container-x pt-20 sm:pt-24">
-      <div className="mb-12 flex flex-col gap-6 border-b border-ink/15 pb-10 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-center gap-4">
-          <img
-            src="/thirza.webp"
-            alt="Thirza Ahmad Tsaqif"
-            width={200}
-            height={200}
-            loading="lazy"
-            decoding="async"
-            className="h-16 w-16 rounded-2xl border border-ink/15 object-cover shadow-sm sm:h-[72px] sm:w-[72px]"
-          />
-          <div>
-            <p className="font-display text-xl font-semibold tracking-[-0.03em] text-ink">
-              Thirza Ahmad Tsaqif
-            </p>
-            <p className="mt-1 text-sm leading-snug text-ink/75">
-              Builder of Nevatal · Backend &amp; AI Engineer
-            </p>
-          </div>
-        </div>
-        <div className="flex flex-wrap gap-3">
+      <div className="mb-12 flex justify-center border-b border-ink/15 pb-10">
+        <div className="flex flex-wrap justify-center gap-3">
           <a
             href={portfolioUrl('hire_builder', '/#contact')}
             target="_blank"
