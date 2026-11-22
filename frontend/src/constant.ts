@@ -45,6 +45,20 @@ export const DEFAULT_PAGE_TITLE =
 
 export const GITHUB_URL = "https://github.com/thirza258/nevatal";
 
+export const PORTFOLIO_URL = "https://thirza258.github.io";
+
+const portfolioUrl = (campaign: string, path = "/") => {
+  const target = new URL(path, PORTFOLIO_URL);
+  target.searchParams.set("utm_source", "nevatal");
+  target.searchParams.set("utm_medium", "referral");
+  target.searchParams.set("utm_campaign", campaign);
+  return target.toString();
+};
+
+/** The builder's portfolio, tagged for the fixed Nevatal → portfolio taxonomy. */
+export const PORTFOLIO_BUILDER_URL = portfolioUrl("about_builder");
+export const PORTFOLIO_PRODUCT_URL = portfolioUrl("product_card", "/#portfolio");
+
 /**
  * Document AI keeps no local state: the indexes are persisted server-side per
  * API key, so the page asks /rag-documents/ what exists instead of caching a

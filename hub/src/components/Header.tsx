@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
-import { AI_HUB_URL, NAV_LINKS, PORTFOLIO_URL } from '../lib/constants'
+import { AI_HUB_URL, NAV_LINKS, portfolioUrl } from '../lib/constants'
 import { easeOut, spring } from '../lib/motion'
 import ShapeField from './decor/ShapeField'
 import LogoMark from './LogoMark'
@@ -133,9 +133,9 @@ const Header = () => {
           <div className="flex items-center gap-1.5">
             <Magnetic className="hidden lg:inline-flex">
               <a
-                href={PORTFOLIO_URL}
+                href={portfolioUrl('about_builder')}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 className="btn btn-paper !py-2.5 !text-xs !px-3.5 border border-ink/10"
               >
                 Portfolio <ArrowUpRight className="h-3.5 w-3.5" />
@@ -217,9 +217,9 @@ const Header = () => {
                 ))}
               </ul>
               <motion.a
-                href={PORTFOLIO_URL}
+                href={portfolioUrl('about_builder')}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener noreferrer me"
                 initial={{ y: 24, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ delay: 0.35, duration: 0.6, ease: easeOut }}

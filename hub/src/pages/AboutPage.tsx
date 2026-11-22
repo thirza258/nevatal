@@ -10,8 +10,14 @@ import Magnetic from '../components/motion/Magnetic'
 import Reveal from '../components/motion/Reveal'
 import { Stagger, StaggerItem } from '../components/motion/Stagger'
 import { ArrowRight, ArrowUpRight } from '../components/icons'
-import { LIVE_PROJECTS, PROJECTS } from '../data/projects'
-import { AI_HUB_URL, GITHUB_PROFILE_URL, PORTFOLIO_URL } from '../lib/constants'
+import { PROJECTS } from '../data/projects'
+import {
+  AI_HUB_URL,
+  GITHUB_PROFILE_URL,
+  NEVATAL_METRICS,
+  portfolioUrl,
+} from '../lib/constants'
+import { trackEvent } from '../lib/analytics'
 import { easeOut, spring } from '../lib/motion'
 import { usePageMeta } from '../lib/seo'
 
@@ -56,10 +62,10 @@ const STACK = [
 ]
 
 const STATS = [
-  { value: 17, suffix: '', label: 'AI tools in the workspace' },
-  { value: PROJECTS.length, suffix: '', label: 'products in the portfolio' },
-  { value: LIVE_PROJECTS.length, suffix: '', label: 'live services' },
-  { value: 400, suffix: '+', label: 'articles published' },
+  { value: NEVATAL_METRICS.products, suffix: '', label: 'products in the portfolio' },
+  { value: NEVATAL_METRICS.aiTools, suffix: '', label: 'AI tools in the workspace' },
+  { value: NEVATAL_METRICS.articles, suffix: '', label: 'articles published' },
+  { value: NEVATAL_METRICS.proxmoxClouds, suffix: '', label: 'bare-metal Proxmox cloud' },
 ]
 
 const AboutPage = () => {
@@ -83,9 +89,9 @@ const AboutPage = () => {
           <p>
             Nevatal is an independent, personal open-source software project developed in Indonesia by{' '}
             <a
-              href={PORTFOLIO_URL}
+              href={portfolioUrl('about_builder')}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer me"
               className="font-semibold text-cobalt underline underline-offset-2 hover:text-ink"
             >
               Thirza Ahmad
@@ -140,6 +146,49 @@ const AboutPage = () => {
             <Link to="/projects" className="btn btn-ink !mt-8">
               Explore all {PROJECTS.length} projects <ArrowRight className="h-4 w-4" />
             </Link>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="border-t border-ink/10 bg-paper py-20 sm:py-24">
+        <div className="container-x">
+          <Reveal>
+            <div className="relative grid grid-cols-1 gap-7 overflow-hidden rounded-[32px] border border-ink/10 bg-paper-2 p-7 sm:p-10 lg:grid-cols-[auto_1fr] lg:items-center lg:gap-10">
+              <Shape
+                kind="burst"
+                color="sun"
+                className="pointer-events-none absolute -right-8 -top-8 h-32 w-32 rotate-12 opacity-80"
+              />
+              <img
+                src="/thirza.webp"
+                alt="Thirza Ahmad Tsaqif"
+                width={200}
+                height={200}
+                loading="lazy"
+                decoding="async"
+                className="relative h-28 w-28 rounded-[24px] border border-ink/10 object-cover shadow-sm sm:h-36 sm:w-36"
+              />
+              <div className="relative">
+                <p className="eyebrow text-ink">
+                  <Shape kind="circle" color="cobalt" className="h-2.5 w-2.5" /> About the builder
+                </p>
+                <p className="mt-4 max-w-3xl font-display text-2xl font-semibold leading-snug tracking-[-0.03em] text-ink sm:text-3xl">
+                  Nevatal is built by Thirza Ahmad Tsaqif, a backend &amp; AI engineer.{' '}
+                  <a
+                    href={portfolioUrl('about_builder')}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    onClick={() => trackEvent('builder_link_click', { placement: 'about_builder' })}
+                    className="text-cobalt underline decoration-cobalt/40 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink/40"
+                  >
+                    See the full portfolio <span aria-hidden="true">→</span>
+                  </a>
+                </p>
+                <p className="mt-4 text-sm leading-relaxed text-ink/75">
+                  Backend &amp; AI engineer · Builder of Nevatal
+                </p>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -258,7 +307,12 @@ const AboutPage = () => {
                   </a>
                 </Magnetic>
                 <Magnetic>
-                  <a href={PORTFOLIO_URL} target="_blank" rel="noopener noreferrer" className="btn btn-paper">
+                  <a
+                    href={portfolioUrl('about_builder')}
+                    target="_blank"
+                    rel="noopener noreferrer me"
+                    className="btn btn-paper"
+                  >
                     Portfolio <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </Magnetic>

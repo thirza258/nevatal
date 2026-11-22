@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion'
 import ProjectPreview from './ProjectPreview'
 import Shape from './decor/Shape'
 import type { Project } from '../data/projects'
+import { portfolioUrl } from '../lib/constants'
+import { trackEvent } from '../lib/analytics'
 import { CATEGORY_SHAPE } from '../lib/categories'
 import { revealProps } from '../lib/inview'
 import { cardIn, spring } from '../lib/motion'
@@ -112,6 +114,18 @@ const ProjectCard = ({ project, showScreenshot = false }: { project: Project; sh
                 {tag}
               </span>
             ))}
+          </div>
+
+          <div className="mt-4 border-t border-ink/10 pt-3">
+            <a
+              href={portfolioUrl('product_card', '/#portfolio')}
+              target="_blank"
+              rel="noopener noreferrer me"
+              onClick={() => trackEvent('builder_link_click', { placement: 'product_card' })}
+              className="inline-flex items-center gap-1 whitespace-nowrap text-[12px] font-medium leading-none text-ink/60 transition-colors hover:text-ink"
+            >
+              Built by Thirza <span aria-hidden="true">→</span>
+            </a>
           </div>
         </div>
       </motion.article>

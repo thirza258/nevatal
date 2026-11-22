@@ -5,10 +5,11 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/optimize-images.mjs && tsc --noEmit && vite build && node scripts/build-sitemap.mjs",
+    "build": "node scripts/sync-metrics.mjs && node scripts/optimize-images.mjs && tsc --noEmit && vite build && node scripts/build-sitemap.mjs",
     "indexnow": "node scripts/submit-indexnow.mjs",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "audit:badges": "vitest run src/data/badges.test.tsx"
   },
   "dependencies": {
     "dompurify": "^3.2.7",

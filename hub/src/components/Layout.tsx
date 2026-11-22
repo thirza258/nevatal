@@ -1,6 +1,8 @@
+import { useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { easeOut } from '../lib/motion'
+import { initAnalytics, initCrosslinkTracking } from '../lib/analytics'
 import Cursor from './Cursor'
 import Footer from './Footer'
 import Header from './Header'
@@ -8,6 +10,11 @@ import ScrollProgress from './ScrollProgress'
 
 const Layout = () => {
   const { pathname } = useLocation()
+
+  useEffect(() => {
+    initAnalytics()
+    return initCrosslinkTracking()
+  }, [])
 
   return (
     <div className="flex min-h-screen flex-col">

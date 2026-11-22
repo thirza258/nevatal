@@ -11,7 +11,7 @@ import LatestWriting from '../sections/LatestWriting'
 import LearningSection from '../sections/LearningSection'
 import ProductEcosystem from '../sections/ProductEcosystem'
 import StudioIntroduction from '../sections/StudioIntroduction'
-import { GITHUB_PROFILE_URL, SITE_URL } from '../lib/constants'
+import { GITHUB_PROFILE_URL, LINKEDIN_URL, PORTFOLIO_URL, SITE_URL } from '../lib/constants'
 import { usePageMeta } from '../lib/seo'
 import { getCategories, getPosts, type WPPost } from '../lib/wp'
 
@@ -23,7 +23,14 @@ const ORGANIZATION_LD = {
   logo: `${SITE_URL}/logo.png`,
   description:
     'An independent AI studio building AI workspaces, grounded retrieval tools, learning platforms and developer utilities.',
-  sameAs: [GITHUB_PROFILE_URL],
+  founder: {
+    '@type': 'Person',
+    name: 'Thirza Ahmad Tsaqif',
+    jobTitle: 'Backend & AI Engineer',
+    url: PORTFOLIO_URL,
+    sameAs: [PORTFOLIO_URL, GITHUB_PROFILE_URL, LINKEDIN_URL],
+  },
+  sameAs: [PORTFOLIO_URL, GITHUB_PROFILE_URL, LINKEDIN_URL],
 }
 
 const HomePage = () => {
@@ -33,9 +40,9 @@ const HomePage = () => {
   const [postTotal, setPostTotal] = useState<number | null>(null)
 
   usePageMeta({
-    title: 'Nevatal — Independent AI Studio',
+    title: 'Nevatal — Independent AI Studio by Thirza Ahmad Tsaqif',
     description:
-      'Nevatal builds practical AI products, developer tools, and intelligent digital experiences.',
+      'Nevatal is an independent AI studio built by Thirza Ahmad Tsaqif — 23 products, a 17-tool AI workspace, grounded RAG research tools, learning platforms and developer utilities.',
     path: '/',
     jsonLd: ORGANIZATION_LD,
   })

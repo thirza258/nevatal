@@ -5,7 +5,7 @@ import {
   AI_HUB_URL,
   GITHUB_PROFILE_URL,
   GITHUB_URL,
-  PORTFOLIO_URL,
+  portfolioUrl,
   WP_SITE_URL,
 } from '../lib/constants'
 import { revealProps } from '../lib/inview'
@@ -107,6 +107,44 @@ const Wordmark = () => {
 const Footer = () => (
   <footer className="relative overflow-clip rounded-t-[36px] bg-sun text-ink sm:rounded-t-[64px]">
     <div className="container-x pt-20 sm:pt-24">
+      <div className="mb-12 flex flex-col gap-6 border-b border-ink/15 pb-10 sm:flex-row sm:items-center sm:justify-between">
+        <div className="flex items-center gap-4">
+          <img
+            src="/thirza.webp"
+            alt="Thirza Ahmad Tsaqif"
+            width={200}
+            height={200}
+            loading="lazy"
+            decoding="async"
+            className="h-16 w-16 rounded-2xl border border-ink/15 object-cover shadow-sm sm:h-[72px] sm:w-[72px]"
+          />
+          <div>
+            <p className="font-display text-xl font-semibold tracking-[-0.03em] text-ink">
+              Thirza Ahmad Tsaqif
+            </p>
+            <p className="mt-1 text-sm leading-snug text-ink/75">
+              Builder of Nevatal · Backend &amp; AI Engineer
+            </p>
+          </div>
+        </div>
+        <div className="flex flex-wrap gap-3">
+          <a
+            href={portfolioUrl('hire_builder', '/#contact')}
+            target="_blank"
+            rel="noopener noreferrer me"
+            className="btn btn-ink"
+          >
+            Hire the Builder <ArrowUpRight className="h-4 w-4" />
+          </a>
+          <a
+            href="mailto:nevatalapp@gmail.com"
+            className="btn btn-paper border border-ink/20"
+          >
+            Contact Nevatal
+          </a>
+        </div>
+      </div>
+
       <div className="grid grid-cols-1 gap-12 md:grid-cols-[1.6fr_1fr_1fr_1fr]">
         <div>
           <div className="flex items-center gap-2.5">
@@ -117,9 +155,9 @@ const Footer = () => (
             An independent AI studio building products that earn their place — and keeping them
             running on hardware we control. Built by{' '}
             <a
-              href={PORTFOLIO_URL}
+              href={portfolioUrl('about_builder')}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer me"
               className="font-medium text-ink underline underline-offset-2 hover:text-cobalt"
             >
               Thirza Ahmad
@@ -135,9 +173,9 @@ const Footer = () => (
               GitHub <ArrowUpRight className="h-4 w-4" />
             </a>
             <a
-              href={PORTFOLIO_URL}
+              href={portfolioUrl('about_builder')}
               target="_blank"
-              rel="noopener noreferrer"
+              rel="noopener noreferrer me"
               className="btn btn-paper border border-ink/20"
             >
               Portfolio <ArrowUpRight className="h-4 w-4" />
@@ -172,7 +210,7 @@ const Footer = () => (
         <FooterColumn
           title="Elsewhere"
           links={[
-            { label: 'Portfolio', href: PORTFOLIO_URL, external: true },
+            { label: 'Portfolio', href: portfolioUrl('about_builder'), external: true },
             { label: 'GitHub profile', href: GITHUB_PROFILE_URL, external: true },
             { label: 'Nevatal source', href: GITHUB_URL, external: true },
             { label: 'WordPress archive', href: WP_SITE_URL, external: true },
@@ -200,12 +238,20 @@ const Footer = () => (
             About
           </Link>
           <a
-            href={PORTFOLIO_URL}
+            href={portfolioUrl('about_builder')}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer me"
             className="hover:text-ink hover:underline"
           >
             Portfolio
+          </a>
+          <a
+            href={portfolioUrl('for_recruiters', '/#career')}
+            target="_blank"
+            rel="noopener noreferrer me"
+            className="hover:text-ink hover:underline"
+          >
+            For recruiters <span aria-hidden="true">→</span>
           </a>
           <Link to="/privacy" className="hover:text-ink hover:underline">
             Privacy Policy
