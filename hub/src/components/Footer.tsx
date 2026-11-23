@@ -180,6 +180,7 @@ const Footer = () => (
           links={[
             { label: 'Nevatal AI Hub', href: AI_HUB_URL, external: true },
             { label: 'Free AI courses', href: AI_HUB_COURSES_URL, external: true },
+            { label: 'Noelle Model Lab', href: 'https://noelle.nevatal.id', external: true },
             { label: 'LeetBug', href: 'https://leetbug.nevatal.id', external: true },
             { label: 'Recommendica', href: 'https://recommendica.nevatal.id', external: true },
             { label: 'Uptime Medics', href: 'https://uptime.nevatal.id', external: true },

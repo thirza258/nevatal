@@ -4,8 +4,8 @@ import { PROJECTS } from './projects'
 import ProjectCard from '../components/ProjectCard'
 
 describe('product card badge audit', () => {
-  it('audits all 23 product cards for the builder badge', () => {
-    expect(PROJECTS.length).toBe(23)
+  it('audits all 24 product cards for the builder badge', () => {
+    expect(PROJECTS.length).toBe(24)
 
     for (const project of PROJECTS) {
       const html = renderToString(<ProjectCard project={project} showScreenshot={false} />)

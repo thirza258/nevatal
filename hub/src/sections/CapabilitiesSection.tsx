@@ -35,6 +35,7 @@ const CAPABILITIES: Capability[] = [
     links: [
       { label: 'RAGReader', href: 'https://rag.nevatal.id' },
       { label: 'Recommendica', href: 'https://recommendica.nevatal.id' },
+      { label: 'Noelle', href: 'https://noelle.nevatal.id' },
     ],
     shape: 'sparkle',
     color: 'sun',

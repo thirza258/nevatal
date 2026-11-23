@@ -60,6 +60,18 @@ export const PROJECTS: Project[] = [
     featured: true,
   },
   {
+    name: 'Noelle',
+    slug: 'noelle',
+    tagline: 'Your local AI model lab — find, run, evaluate and serve.',
+    description:
+      'A free desktop app that finds open AI models that fit your computer, runs them locally, tests them on your own tasks and serves them over an OpenAI-compatible API and MCP.',
+    category: 'AI & Research',
+    ai: true,
+    tags: ['Desktop', 'llama.cpp', 'Local AI', 'MCP'],
+    url: 'https://noelle.nevatal.id',
+    featured: true,
+  },
+  {
     name: 'RAGReader',
     slug: 'ragreader',
     tagline: 'Compare retrieval pipelines, not just answers.',
