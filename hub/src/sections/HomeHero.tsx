@@ -22,6 +22,7 @@ import { AI_HUB_URL, AI_TOOL_COUNT, BLOG_TOTAL_FALLBACK } from '../lib/constants
 import { useFinePointer } from '../lib/hooks'
 import { cardIn, easeOut, fadeUp } from '../lib/motion'
 import { scrollToSection } from '../lib/scroll'
+import { useTheme } from '../context/ThemeContext'
 
 const SEPARATORS: Array<{ kind: ShapeKind; color: ShapeColor }> = [
   { kind: 'sparkle', color: 'sun' },
@@ -133,6 +134,7 @@ const ShapeCard = ({
 const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
+  const { isChristmas } = useTheme()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] })
   const titleY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
 
@@ -150,18 +152,35 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
 
   return (
     <section ref={ref} className="relative overflow-clip bg-paper">
+      {/* Festive Christmas ambient glow in hero */}
+      {isChristmas && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-16 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-gradient-to-r from-red-500/10 via-amber-400/10 to-emerald-500/10 blur-[100px] rounded-full -z-0"
+        />
+      )}
+
       <ShapeField seed="hero" count={8} mobileCount={3} sizes={[46, 124]} />
 
       <div className="container-x relative pt-12 sm:pt-16 lg:pt-20">
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-3">
-          <motion.p
-            className="eyebrow min-w-0 text-ink"
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.35, ease: easeOut }}
-          >
-            <Shape kind="sparkle" color="sun" className="h-4 w-4 flex-none" /> Independent AI studio
-          </motion.p>
+          <div className="flex flex-wrap items-center gap-2">
+            <motion.p
+              className="eyebrow min-w-0 text-ink"
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, ease: easeOut }}
+            >
+              <Shape kind="sparkle" color="sun" className="h-4 w-4 flex-none" /> Independent AI studio
+            </motion.p>
+            {isChristmas && (
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-950/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
+                <span role="img" aria-label="Christmas tree">🎄</span>
+                <span>Holiday Edition</span>
+                <span role="img" aria-label="Sparkles">✨</span>
+              </span>
+            )}
+          </div>
           <motion.button
             type="button"
             onClick={() => scrollToSection('studio')}

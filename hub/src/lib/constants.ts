@@ -53,6 +53,8 @@ export const NAV_LINKS = [
   { to: '/blog', label: 'Writing' },
 ]
 
+export const THEME_STORAGE_KEY = 'nevatal_hub_theme'
+
 export const AI_TOOLS = [
   'Prompt',
   'Writer',

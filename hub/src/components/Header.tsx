@@ -7,6 +7,9 @@ import ShapeField from './decor/ShapeField'
 import LogoMark from './LogoMark'
 import Magnetic from './motion/Magnetic'
 import { ArrowUpRight, Close, Menu } from './icons'
+import { useTheme } from '../context/ThemeContext'
+import ChristmasLights from './christmas/ChristmasLights'
+import ChristmasThemeToggle from './christmas/ChristmasThemeToggle'
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -15,6 +18,7 @@ const Header = () => {
   const [hovered, setHovered] = useState<string | null>(null)
   const { pathname } = useLocation()
   const { scrollY } = useScroll()
+  const { isChristmas } = useTheme()
 
   useEffect(() => {
     setIsOpen(false)
@@ -59,8 +63,17 @@ const Header = () => {
               <span className="absolute inset-0 animate-ping rounded-full bg-ink/40" />
               <span className="relative h-2 w-2 rounded-full bg-ink" />
             </span>
-            <span className="truncate sm:hidden">Nevatal AI Hub is live — 17 tools</span>
-            <span className="hidden truncate sm:inline">Nevatal AI Hub is live — seventeen tools, your own key</span>
+            {isChristmas ? (
+              <>
+                <span className="truncate sm:hidden">🎄 Nevatal AI Hub is live — 17 tools</span>
+                <span className="hidden truncate sm:inline">🎄 Holiday Edition — Nevatal AI Hub is live with seventeen tools, your own key ❄️</span>
+              </>
+            ) : (
+              <>
+                <span className="truncate sm:hidden">Nevatal AI Hub is live — 17 tools</span>
+                <span className="hidden truncate sm:inline">Nevatal AI Hub is live — seventeen tools, your own key</span>
+              </>
+            )}
           </span>
           <a
             href={AI_HUB_URL}
@@ -82,12 +95,15 @@ const Header = () => {
       >
         <nav
           aria-label="Main"
-          className={`pointer-events-auto mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border bg-paper/85 px-2 backdrop-blur-xl transition-[box-shadow,border-color] duration-300 ${
+          className={`pointer-events-auto relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border bg-paper/85 px-2 backdrop-blur-xl transition-[box-shadow,border-color] duration-300 overflow-visible ${
             scrolled
               ? 'border-ink/10 shadow-[0_20px_44px_-26px_rgba(11,11,13,0.45)]'
               : 'border-ink/[0.07]'
           }`}
         >
+          {/* Festive Christmas lights along floating navbar */}
+          <ChristmasLights className="bottom-0" />
+
           <Link to="/" className="flex items-center gap-2.5 rounded-full pr-2" aria-label="Nevatal home">
             <motion.span whileHover={{ rotate: 360 }} transition={{ duration: 0.9, ease: easeOut }}>
               <LogoMark />
@@ -131,6 +147,7 @@ const Header = () => {
           </ul>
 
           <div className="flex items-center gap-1.5">
+            <ChristmasThemeToggle />
             <Magnetic className="hidden lg:inline-flex">
               <a
                 href={portfolioUrl('about_builder')}
@@ -216,6 +233,10 @@ const Header = () => {
                   </motion.li>
                 ))}
               </ul>
+              <div className="mt-6 flex items-center justify-between border-t border-ink/15 pt-4">
+                <span className="font-mono text-xs uppercase tracking-wider text-ink/75">Theme</span>
+                <ChristmasThemeToggle />
+              </div>
               <motion.a
                 href={portfolioUrl('about_builder')}
                 target="_blank"

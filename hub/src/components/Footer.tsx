@@ -14,6 +14,7 @@ import ShapeField from './decor/ShapeField'
 import LogoMark from './LogoMark'
 import { ArrowUp, ArrowUpRight } from './icons'
 import { scrollToTop } from '../lib/scroll'
+import { useTheme } from '../context/ThemeContext'
 
 const FooterColumn = ({
   title,
@@ -63,8 +64,17 @@ const letter: Variants = {
 }
 
 const Wordmark = () => {
+  const { isChristmas } = useTheme()
+
   return (
     <div className="relative mt-16 select-none px-2 sm:mt-20">
+      {isChristmas && (
+        <div className="mb-4 flex items-center justify-center gap-2 font-mono text-xs font-semibold uppercase tracking-[0.18em] text-emerald-800">
+          <span role="img" aria-label="Christmas tree">🎄</span>
+          <span>Season's Greetings from Nevatal</span>
+          <span role="img" aria-label="Snowflake">❄️</span>
+        </div>
+      )}
       <motion.p
         aria-hidden="true"
         className="relative flex justify-center font-display font-bold leading-[0.8] tracking-[-0.06em] text-cobalt"

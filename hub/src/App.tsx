@@ -4,6 +4,7 @@ import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout'
 import ScrollToTop from './components/ScrollToTop'
 import HomePage from './pages/HomePage'
+import { ThemeProvider } from './context/ThemeContext'
 
 // Lazy-load subpages so the initial mobile bundle only contains the homepage
 const LazyProjectsPage = lazy(() => import('./pages/ProjectsPage'))
@@ -44,23 +45,25 @@ const App = ({ pages }: { pages?: AppPages } = {}) => {
   const NotFound = pages?.NotFoundPage ?? LazyNotFoundPage
 
   return (
-    <MotionConfig reducedMotion="user">
-      <ScrollToTop />
-      <Suspense fallback={<PageFallback />}>
-        <Routes>
-          <Route element={<Layout />}>
-            <Route index element={<HomePage />} />
-            <Route path="projects" element={<Projects />} />
-            <Route path="blog" element={<Blog />} />
-            <Route path="blog/:slug" element={<Post />} />
-            <Route path="about" element={<About />} />
-            <Route path="privacy" element={<Privacy />} />
-            <Route path="terms" element={<Terms />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
-      </Suspense>
-    </MotionConfig>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <ScrollToTop />
+        <Suspense fallback={<PageFallback />}>
+          <Routes>
+            <Route element={<Layout />}>
+              <Route index element={<HomePage />} />
+              <Route path="projects" element={<Projects />} />
+              <Route path="blog" element={<Blog />} />
+              <Route path="blog/:slug" element={<Post />} />
+              <Route path="about" element={<About />} />
+              <Route path="privacy" element={<Privacy />} />
+              <Route path="terms" element={<Terms />} />
+              <Route path="*" element={<NotFound />} />
+            </Route>
+          </Routes>
+        </Suspense>
+      </MotionConfig>
+    </ThemeProvider>
   )
 }
 

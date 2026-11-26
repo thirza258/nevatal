@@ -7,6 +7,7 @@ import Cursor from './Cursor'
 import Footer from './Footer'
 import Header from './Header'
 import ScrollProgress from './ScrollProgress'
+import Snowfall from './christmas/Snowfall'
 
 const Layout = () => {
   const { pathname } = useLocation()
@@ -17,7 +18,8 @@ const Layout = () => {
   }, [])
 
   return (
-    <div className="flex min-h-screen flex-col">
+    <div className="flex min-h-screen flex-col relative">
+      <Snowfall />
       <a
         href="#main"
         className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[95] focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-paper"

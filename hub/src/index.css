@@ -186,3 +186,40 @@
 .article-body a {
   word-break: break-word;
 }
+
+@keyframes snowfall {
+  0% {
+    transform: translate3d(0, -20px, 0);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  85% {
+    opacity: var(--snow-opacity, 0.7);
+  }
+  100% {
+    transform: translate3d(var(--snow-drift, 20px), 105vh, 0);
+    opacity: 0.1;
+  }
+}
+
+@keyframes twinkleBulb {
+  0%, 100% {
+    opacity: 1;
+    filter: drop-shadow(0 0 5px currentColor);
+  }
+  50% {
+    opacity: 0.35;
+    filter: drop-shadow(0 0 1px currentColor);
+  }
+}
+
+.animate-snowfall {
+  animation: snowfall var(--snow-duration, 10s) linear infinite;
+  animation-delay: var(--snow-delay, 0s);
+}
+
+.animate-twinkle {
+  animation: twinkleBulb 2s ease-in-out infinite;
+}
