@@ -33,6 +33,17 @@ const SEPARATORS: Array<{ kind: ShapeKind; color: ShapeColor }> = [
   { kind: 'burst', color: 'plum' },
 ]
 
+const CHRISTMAS_SEPARATORS: Array<{ kind: ShapeKind; color: ShapeColor }> = [
+  { kind: 'tree', color: 'sun' },
+  { kind: 'gift', color: 'cobalt' },
+  { kind: 'candycane', color: 'sun' },
+  { kind: 'bauble', color: 'plum' },
+  { kind: 'gingerbread', color: 'sun' },
+  { kind: 'bell', color: 'sun' },
+  { kind: 'santa-hat', color: 'sun' },
+  { kind: 'stocking', color: 'cobalt' },
+]
+
 const group = {
   hidden: {},
   show: { transition: { staggerChildren: 0.05, delayChildren: 0.08 } },
@@ -361,7 +372,8 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
       <div className="relative border-y border-ink/10 bg-paper py-5">
         <VelocityMarquee baseVelocity={-2}>
           {PROJECTS.map((project, index) => {
-            const separator = SEPARATORS[index % SEPARATORS.length]
+            const activeSeparators = isChristmas ? CHRISTMAS_SEPARATORS : SEPARATORS
+            const separator = activeSeparators[index % activeSeparators.length]
             return (
               <span key={project.slug} className="flex items-center">
                 <span className="whitespace-nowrap px-6 font-display text-[clamp(1.6rem,3.6vw,3rem)] font-semibold tracking-[-0.04em]">

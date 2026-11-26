@@ -6,10 +6,16 @@ import {
   useTransform,
   type MotionValue,
 } from 'framer-motion'
+import { useTheme } from '../../context/ThemeContext'
 import { useFinePointer, useWide } from '../../lib/hooks'
 import { useInViewport } from '../../lib/inview'
 import { createRandom, SESSION_SALT } from '../../lib/random'
-import Shape, { SHAPE_KINDS, type ShapeColor, type ShapeKind } from './Shape'
+import Shape, {
+  CHRISTMAS_MERCH_KINDS,
+  SHAPE_KINDS,
+  type ShapeColor,
+  type ShapeKind,
+} from './Shape'
 
 type Tone = 'paper' | 'sun'
 
@@ -41,7 +47,8 @@ const buildSpecs = (
   tone: Tone,
   layout: 'gutters' | 'scatter',
   [minSize, maxSize]: [number, number],
-  kinds: readonly ShapeKind[]
+  kinds: readonly ShapeKind[],
+  isChristmas = false
 ): Spec[] => {
   const random = createRandom(seed)
   const palette = PALETTES[tone]
@@ -68,11 +75,11 @@ const buildSpecs = (
       mx: layout === 'scatter' ? x : left ? random.range(-13, -8) : random.range(95, 99),
       y: layout === 'scatter' ? random.range(4, 84) : 4 + index * slot + random.range(0, slot * 0.55),
       size,
-      rotate: random.range(-35, 35),
+      rotate: isChristmas ? random.range(-20, 20) : random.range(-35, 35),
       depth: random.range(0.35, 1.1) * random.sign(),
-      spin: random.range(20, 70) * random.sign(),
+      spin: isChristmas ? random.range(12, 36) * random.sign() : random.range(20, 70) * random.sign(),
       float: random.range(6, 16),
-      wobble: random.range(4, 12) * random.sign(),
+      wobble: isChristmas ? random.range(3, 8) * random.sign() : random.range(4, 12) * random.sign(),
       period: random.range(6, 11),
       delay: random.range(0, 2.5),
     }
@@ -183,10 +190,22 @@ const ShapeField = ({
   const onScreen = useInViewport(ref, { margin: '120px' })
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
 
+  const { isChristmas } = useTheme()
+  const effectiveKinds = isChristmas ? CHRISTMAS_MERCH_KINDS : kinds
+
   const specs = useMemo(
-    () => buildSpecs(`${seed}:${SESSION_SALT}:${shuffleKey}`, count, tone, layout, sizes, kinds),
+    () =>
+      buildSpecs(
+        `${seed}:${SESSION_SALT}:${shuffleKey}:${isChristmas ? 'xmas' : 'std'}`,
+        count,
+        tone,
+        layout,
+        sizes,
+        effectiveKinds,
+        isChristmas
+      ),
     // `sizes` and `kinds` are literals at every call site; the seed is what changes.
-    [seed, shuffleKey, count, tone, layout]
+    [seed, shuffleKey, count, tone, layout, isChristmas, effectiveKinds]
   )
 
   const visible = wide ? specs : specs.slice(0, mobileCount)
