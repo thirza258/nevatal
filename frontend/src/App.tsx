@@ -11,6 +11,8 @@ import Sidebar from './components/Sidebar';
 import SpendAlert from './components/SpendAlert';
 import NotFoundPage from './pages/NotFoundPage';
 import LandingPage from './pages/landing/LandingPage';
+import { ThemeProvider, useTheme } from './context/ThemeContext';
+import Snowfall from './components/christmas/Snowfall';
 
 // The tool pages load on demand. They are only reachable once someone has
 // signed in. The public course pages have their own chunk, with static HTML
@@ -47,8 +49,9 @@ const ToolLoading = () => (
   </div>
 );
 
-function App() {
+function AppContent() {
   const { pathname, state } = useLocation();
+  const { isChristmas } = useTheme();
   const [hasApiKey, setHasApiKey] = useState(false);
   // The session check is a round trip; without this the API key form flashes
   // on every reload before we know the user is already signed in.
@@ -197,7 +200,12 @@ function App() {
   const returnTo = ALL_TOOLS.find((tool) => tool.path === state?.returnTo)?.path ?? DEFAULT_TOOL_PATH;
 
   return (
-    <div className="h-screen flex flex-col bg-gray-100">
+    <div
+      className={`h-screen flex flex-col relative transition-colors duration-300 ${
+        isChristmas ? 'christmas-workspace-bg' : 'bg-gray-100'
+      }`}
+    >
+      <Snowfall />
       <NavBar
         provider={provider}
         onClearApiKey={handleClearKey}
@@ -246,6 +254,14 @@ function App() {
         </main>
       </div>
     </div>
+  );
+}
+
+function App() {
+  return (
+    <ThemeProvider>
+      <AppContent />
+    </ThemeProvider>
   );
 }
 

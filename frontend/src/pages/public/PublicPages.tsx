@@ -7,10 +7,16 @@ import AboutPage from '../about/AboutPage';
 import PrivacyPage from './PrivacyPage';
 import TermsPage from './TermsPage';
 import NotFoundPage from '../NotFoundPage';
+import { useTheme } from '../../context/ThemeContext';
+import SantaHat from '../../components/christmas/SantaHat';
+import ChristmasLights from '../../components/christmas/ChristmasLights';
+import ChristmasThemeToggle from '../../components/christmas/ChristmasThemeToggle';
+import Snowfall from '../../components/christmas/Snowfall';
 
 /** Shared by the browser and the static HTML build; no session is needed to read. */
 export default function PublicPages() {
   const { pathname, hash } = useLocation();
+  const { isChristmas } = useTheme();
   useEffect(() => {
     if (hash) {
       document.getElementById(hash.slice(1))?.scrollIntoView();
@@ -23,14 +29,23 @@ export default function PublicPages() {
   }, [pathname, hash]);
 
   return (
-    <div className="flex min-h-screen flex-col bg-white text-gray-900">
+    <div className="flex min-h-screen flex-col bg-white text-gray-900 relative">
+      <Snowfall />
       <a href="#main-content" className="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-3 focus:rounded-md focus:bg-blue-600 focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
-      <header className="bg-gray-900 text-white">
+      <header className="relative bg-gray-900 text-white overflow-visible">
+        <ChristmasLights className="bottom-0" />
         <nav aria-label="Main" className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6">
           <Link to="/" className="flex items-center gap-2 text-lg font-bold">
-            <img src="/logo.png" alt="" width={32} height={24} className="h-6 w-auto" />Nevatal
+            <div className="relative inline-flex items-center">
+              <img src="/logo.png" alt="" width={32} height={24} className="h-6 w-auto" />
+              {isChristmas && (
+                <SantaHat className="absolute -top-3.5 -left-2.5 w-7 h-7 -rotate-12 pointer-events-none drop-shadow-md" />
+              )}
+            </div>
+            Nevatal
           </Link>
-          <div className="flex items-center gap-4 text-sm sm:gap-6">
+          <div className="flex items-center gap-3 text-sm sm:gap-5">
+            <ChristmasThemeToggle variant="navbar" />
             <NavLink to="/courses" className={({ isActive }) => isActive ? 'font-semibold text-white' : 'text-gray-300 hover:text-white'}>Courses</NavLink>
             <NavLink to="/about" className={({ isActive }) => isActive ? 'font-semibold text-white' : 'text-gray-300 hover:text-white'}>About</NavLink>
             <Link to="/prompt" className="rounded-md bg-blue-600 px-3 py-2 font-semibold hover:bg-blue-500">Open workspace</Link>

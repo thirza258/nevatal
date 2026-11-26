@@ -2,6 +2,10 @@ import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { findToolByPath } from '../tools';
 import ModelPicker from './ModelPicker';
+import { useTheme } from '../context/ThemeContext';
+import SantaHat from './christmas/SantaHat';
+import ChristmasLights from './christmas/ChristmasLights';
+import ChristmasThemeToggle from './christmas/ChristmasThemeToggle';
 
 interface NavBarProps {
   provider: string;
@@ -20,6 +24,7 @@ const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSideba
   const { pathname } = useLocation();
   const activeTool = findToolByPath(pathname);
   const isAboutPage = pathname === '/about';
+  const { isChristmas } = useTheme();
 
   const handleClearApiKey = async () => {
     const confirmed = window.confirm(
@@ -30,7 +35,10 @@ const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSideba
   };
 
   return (
-    <nav className="flex-shrink-0 w-full h-16 bg-gray-900 text-white flex items-center justify-between px-3 sm:px-4 gap-2 sm:gap-4">
+    <nav className="relative flex-shrink-0 w-full h-16 bg-gray-900 text-white flex items-center justify-between px-3 sm:px-4 gap-2 sm:gap-4 overflow-visible">
+      {/* Decorative Christmas fairy lights along the navbar */}
+      <ChristmasLights className="bottom-0" />
+
       <div className="flex items-center gap-2 sm:gap-3 min-w-0">
         <button
           type="button"
@@ -50,7 +58,12 @@ const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSideba
             <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
           </svg>
         </button>
-        <img src="/logo.png" alt="" className="h-8 w-8 hidden sm:block" />
+        <div className="relative hidden sm:flex items-center">
+          <img src="/logo.png" alt="" className="h-8 w-8" />
+          {isChristmas && (
+            <SantaHat className="absolute -top-3.5 -left-2.5 w-7 h-7 -rotate-12 pointer-events-none drop-shadow-md" />
+          )}
+        </div>
         <Link to="/" className="text-lg font-bold hover:text-blue-300">
           Nevatal
         </Link>
@@ -64,7 +77,7 @@ const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSideba
         </span>
       </div>
 
-      <div className="flex items-center gap-3 flex-shrink-0">
+      <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
         {provider && (
           <span
             className="hidden sm:inline text-xs bg-gray-800 border border-gray-700 rounded-full px-3 py-1 text-gray-300"
@@ -76,6 +89,9 @@ const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSideba
 
         {/* Renders only when the session's provider publishes a catalogue. */}
         <ModelPicker provider={provider} />
+
+        {/* Theme toggle for festive Christmas mode */}
+        <ChristmasThemeToggle variant="navbar" />
 
         <Link
           to="/about"

@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import type { HistoryEntry } from '../interface';
 import { SESSION_PAGES, TOOL_GROUPS } from '../tools';
 import { historyDateGroup, historyPreview, historyToolName } from '../services/history';
+import { useTheme } from '../context/ThemeContext';
 
 interface SidebarProps {
   history: HistoryEntry[];
@@ -40,6 +41,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   isOpen = false,
   onClose,
 }) => {
+  const { isChristmas } = useTheme();
   return (
     <>
       {/* On a phone the sidebar slides over the content instead of taking a
@@ -102,6 +104,18 @@ const Sidebar: React.FC<SidebarProps> = ({
             ))}
           </ul>
         </div>
+
+        {isChristmas && (
+          <div className="mx-2 my-3 p-2.5 rounded-lg bg-gradient-to-br from-emerald-900/10 via-red-900/5 to-amber-50/50 border border-emerald-600/20 text-xs">
+            <div className="flex items-center gap-1.5 font-semibold text-emerald-800">
+              <span className="text-sm" role="img" aria-label="Christmas tree">🎄</span>
+              <span>Holiday Season</span>
+            </div>
+            <p className="text-gray-600 mt-1 text-[11px] leading-relaxed">
+              Enjoy Christmas theme decorations &amp; background across Nevatal!
+            </p>
+          </div>
+        )}
       </nav>
 
       <div className="flex-1 min-h-0 border-t border-gray-200 flex flex-col">

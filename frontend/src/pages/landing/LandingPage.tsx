@@ -6,6 +6,11 @@ import CourseCard from '../../components/CourseCard';
 import { COURSES } from '../../courses/catalog';
 import { ALL_TOOLS, TOOL_GROUPS } from '../../tools';
 import { GITHUB_URL, PORTFOLIO_PRODUCT_URL, SITE_URL } from '../../constant';
+import { useTheme } from '../../context/ThemeContext';
+import SantaHat from '../../components/christmas/SantaHat';
+import ChristmasLights from '../../components/christmas/ChristmasLights';
+import ChristmasThemeToggle from '../../components/christmas/ChristmasThemeToggle';
+import Snowfall from '../../components/christmas/Snowfall';
 
 interface LandingPageProps {
   onKeySubmit: (provider: string) => void;
@@ -374,6 +379,7 @@ To provide high-performance generative AI tools without per-seat licensing or co
 ];
 
 const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
+  const { isChristmas } = useTheme();
   const [selectedCategory, setSelectedCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [activeSimulatorTab, setActiveSimulatorTab] = useState<string>('prompt');
@@ -473,6 +479,7 @@ const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
 
   return (
     <div className="min-h-screen bg-white text-gray-900 selection:bg-blue-500 selection:text-white relative">
+      <Snowfall />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(STRUCTURED_DATA) }}
@@ -555,7 +562,10 @@ const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
       </div>
 
       {/* Sticky Glassmorphism Header */}
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-gray-950/85 border-b border-gray-800/80 text-white transition-all">
+      <header className="sticky top-0 z-50 backdrop-blur-xl bg-gray-950/85 border-b border-gray-800/80 text-white transition-all overflow-visible">
+        {/* Festive Christmas lights draped across the header */}
+        <ChristmasLights className="bottom-0" />
+
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <nav
             className="flex h-16 sm:h-20 items-center justify-between gap-4"
@@ -571,6 +581,9 @@ const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
                   height={24}
                   className="h-5 w-auto object-contain"
                 />
+                {isChristmas && (
+                  <SantaHat className="absolute -top-3.5 -left-2.5 w-7 h-7 -rotate-12 pointer-events-none drop-shadow-md" />
+                )}
               </div>
               <span className="text-xl font-bold bg-gradient-to-r from-white via-gray-100 to-gray-300 bg-clip-text text-transparent">
                 Nevatal
@@ -592,7 +605,10 @@ const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
             </ul>
 
             {/* Header Right Actions */}
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 sm:gap-3">
+              {/* Christmas theme toggle button */}
+              <ChristmasThemeToggle variant="landing" />
+
               <Link
                 to="/courses"
                 className="hidden sm:inline-flex items-center text-sm font-medium text-gray-300 hover:text-white px-3 py-1.5 rounded-lg hover:bg-gray-800/60 transition-colors"
@@ -658,6 +674,10 @@ const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
                 </a>
               ))}
               <div className="pt-2 border-t border-gray-800 flex flex-col gap-2">
+                <div className="px-3 py-2 flex items-center justify-between">
+                  <span className="text-sm font-medium text-gray-300">Theme</span>
+                  <ChristmasThemeToggle variant="landing" />
+                </div>
                 <Link
                   to="/courses"
                   onClick={() => setMobileMenuOpen(false)}
@@ -681,6 +701,14 @@ const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
       <main id="top">
         {/* SLIDE 01: Hero Section */}
         <section className="relative overflow-hidden bg-gradient-to-b from-gray-950 via-gray-900 to-gray-900 text-white pt-10 pb-20 lg:pt-16 lg:pb-28">
+          {/* Festive Christmas ambient background glows */}
+          {isChristmas && (
+            <>
+              <div className="pointer-events-none absolute -top-20 left-1/4 w-[500px] h-[500px] bg-red-600/15 blur-[140px] rounded-full -z-0" aria-hidden="true" />
+              <div className="pointer-events-none absolute top-10 right-1/4 w-[500px] h-[500px] bg-emerald-600/15 blur-[140px] rounded-full -z-0" aria-hidden="true" />
+            </>
+          )}
+
           <div className="pointer-events-none absolute -top-40 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-gradient-to-tr from-blue-600/20 via-indigo-600/25 to-purple-600/20 blur-[130px] rounded-full -z-0 opacity-80" aria-hidden="true" />
           <div className="pointer-events-none absolute top-1/3 -left-32 w-96 h-96 bg-blue-500/10 blur-[100px] rounded-full -z-0" aria-hidden="true" />
           <div className="pointer-events-none absolute bottom-10 right-0 w-96 h-96 bg-purple-500/10 blur-[100px] rounded-full -z-0" aria-hidden="true" />
@@ -691,7 +719,14 @@ const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
               {/* Left Column: Big section presentation reveal */}
               <div className="lg:col-span-7 space-y-6">
                 <SlideReveal direction="up" delay={50}>
-                  <div className="flex items-center gap-2 mb-2">
+                  <div className="flex flex-wrap items-center gap-2 mb-2">
+                    {isChristmas && (
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-950/80 backdrop-blur-md px-3.5 py-1.5 text-xs font-semibold text-emerald-200 shadow-md shadow-emerald-500/20">
+                        <span role="img" aria-label="Christmas tree">🎄</span>
+                        <span>Holiday Edition</span>
+                        <span role="img" aria-label="Sparkles">✨</span>
+                      </span>
+                    )}
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/30 bg-blue-950/60 backdrop-blur-md px-3.5 py-1.5 text-xs font-medium text-blue-200 shadow-inner shadow-blue-500/20">
                       <span className="flex h-2 w-2 relative">
                         <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>

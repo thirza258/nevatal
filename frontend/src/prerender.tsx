@@ -3,6 +3,7 @@ import { StaticRouter } from 'react-router-dom';
 import LandingPage from './pages/landing/LandingPage';
 import PublicPages from './pages/public/PublicPages';
 import { escapeMarkup, getPageMetadata, metadataTags } from './seo';
+import { ThemeProvider } from './context/ThemeContext';
 
 export { buildSitemap, PUBLIC_PAGES } from './seo';
 
@@ -18,7 +19,9 @@ export function renderPublicPage(pathname: string) {
   ].join('\n    ');
   const body = renderToStaticMarkup(
     <StaticRouter location={pathname}>
-      {pathname === '/' ? <LandingPage onKeySubmit={() => undefined} /> : <PublicPages />}
+      <ThemeProvider>
+        {pathname === '/' ? <LandingPage onKeySubmit={() => undefined} /> : <PublicPages />}
+      </ThemeProvider>
     </StaticRouter>
   );
   return { head, body };

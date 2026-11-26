@@ -29,6 +29,9 @@ export const conversationStorageKey = (tool: string) => `conversation:${tool}`;
 export const TEMPLATE_STORAGE_KEY = "promptTemplates";
 export const SPEND_ALERT_STORAGE_KEY = "spendAlert";
 
+/** Active theme storage key (e.g. 'christmas' or 'default'). */
+export const THEME_STORAGE_KEY = "nevatal_theme";
+
 export const SITE_NAME = "Nevatal";
 
 /**
