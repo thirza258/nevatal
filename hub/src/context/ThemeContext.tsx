@@ -1,5 +1,4 @@
 import React, { createContext, useContext, useEffect, useState } from 'react'
-import { THEME_STORAGE_KEY } from '../lib/constants'
 
 export type ThemeMode = 'christmas' | 'default'
 
@@ -18,28 +17,10 @@ const ThemeContext = createContext<ThemeContextValue>({
 })
 
 export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [theme, setThemeState] = useState<ThemeMode>(() => {
-    if (typeof window === 'undefined') return 'christmas'
-    try {
-      const saved = localStorage.getItem(THEME_STORAGE_KEY)
-      if (saved === 'christmas' || saved === 'default') {
-        return saved
-      }
-    } catch {
-      // Fallback if localStorage is inaccessible
-    }
-    return 'christmas'
-  })
+  const [theme, setThemeState] = useState<ThemeMode>('christmas')
 
   const setTheme = (newTheme: ThemeMode) => {
     setThemeState(newTheme)
-    if (typeof window !== 'undefined') {
-      try {
-        localStorage.setItem(THEME_STORAGE_KEY, newTheme)
-      } catch {
-        // Ignore write failures in private mode
-      }
-    }
   }
 
   const toggleTheme = () => {
@@ -55,18 +36,6 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     } else {
       root.classList.remove('theme-christmas')
     }
-
-    const handleStorage = (event: StorageEvent) => {
-      if (
-        event.key === THEME_STORAGE_KEY &&
-        (event.newValue === 'christmas' || event.newValue === 'default')
-      ) {
-        setThemeState(event.newValue)
-      }
-    }
-
-    window.addEventListener('storage', handleStorage)
-    return () => window.removeEventListener('storage', handleStorage)
   }, [theme])
 
   const value: ThemeContextValue = {

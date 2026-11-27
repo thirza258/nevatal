@@ -5,7 +5,6 @@ import ModelPicker from './ModelPicker';
 import { useTheme } from '../context/ThemeContext';
 import SantaHat from './christmas/SantaHat';
 import ChristmasLights from './christmas/ChristmasLights';
-import ChristmasThemeToggle from './christmas/ChristmasThemeToggle';
 
 interface NavBarProps {
   provider: string;
@@ -89,9 +88,6 @@ const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSideba
 
         {/* Renders only when the session's provider publishes a catalogue. */}
         <ModelPicker provider={provider} />
-
-        {/* Theme toggle for festive Christmas mode */}
-        <ChristmasThemeToggle variant="navbar" />
 
         <Link
           to="/about"

@@ -9,7 +9,6 @@ import { GITHUB_URL, PORTFOLIO_PRODUCT_URL, SITE_URL } from '../../constant';
 import { useTheme } from '../../context/ThemeContext';
 import SantaHat from '../../components/christmas/SantaHat';
 import ChristmasLights from '../../components/christmas/ChristmasLights';
-import ChristmasThemeToggle from '../../components/christmas/ChristmasThemeToggle';
 import Snowfall from '../../components/christmas/Snowfall';
 
 interface LandingPageProps {
@@ -606,9 +605,6 @@ const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
 
             {/* Header Right Actions */}
             <div className="flex items-center gap-2 sm:gap-3">
-              {/* Christmas theme toggle button */}
-              <ChristmasThemeToggle variant="landing" />
-
               <Link
                 to="/courses"
                 className="hidden sm:inline-flex items-center text-sm font-medium text-gray-300 hover:text-white px-3 py-1.5 rounded-lg hover:bg-gray-800/60 transition-colors"
@@ -674,10 +670,6 @@ const LandingPage: React.FC<LandingPageProps> = ({ onKeySubmit }) => {
                 </a>
               ))}
               <div className="pt-2 border-t border-gray-800 flex flex-col gap-2">
-                <div className="px-3 py-2 flex items-center justify-between">
-                  <span className="text-sm font-medium text-gray-300">Theme</span>
-                  <ChristmasThemeToggle variant="landing" />
-                </div>
                 <Link
                   to="/courses"
                   onClick={() => setMobileMenuOpen(false)}

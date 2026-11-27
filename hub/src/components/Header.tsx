@@ -9,7 +9,6 @@ import Magnetic from './motion/Magnetic'
 import { ArrowUpRight, Close, Menu } from './icons'
 import { useTheme } from '../context/ThemeContext'
 import ChristmasLights from './christmas/ChristmasLights'
-import ChristmasThemeToggle from './christmas/ChristmasThemeToggle'
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -147,7 +146,6 @@ const Header = () => {
           </ul>
 
           <div className="flex items-center gap-1.5">
-            <ChristmasThemeToggle />
             <Magnetic className="hidden lg:inline-flex">
               <a
                 href={portfolioUrl('about_builder')}
@@ -233,10 +231,6 @@ const Header = () => {
                   </motion.li>
                 ))}
               </ul>
-              <div className="mt-6 flex items-center justify-between border-t border-ink/15 pt-4">
-                <span className="font-mono text-xs uppercase tracking-wider text-ink/75">Theme</span>
-                <ChristmasThemeToggle />
-              </div>
               <motion.a
                 href={portfolioUrl('about_builder')}
                 target="_blank"

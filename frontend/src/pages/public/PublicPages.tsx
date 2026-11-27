@@ -10,7 +10,6 @@ import NotFoundPage from '../NotFoundPage';
 import { useTheme } from '../../context/ThemeContext';
 import SantaHat from '../../components/christmas/SantaHat';
 import ChristmasLights from '../../components/christmas/ChristmasLights';
-import ChristmasThemeToggle from '../../components/christmas/ChristmasThemeToggle';
 import Snowfall from '../../components/christmas/Snowfall';
 
 /** Shared by the browser and the static HTML build; no session is needed to read. */
@@ -45,7 +44,6 @@ export default function PublicPages() {
             Nevatal
           </Link>
           <div className="flex items-center gap-3 text-sm sm:gap-5">
-            <ChristmasThemeToggle variant="navbar" />
             <NavLink to="/courses" className={({ isActive }) => isActive ? 'font-semibold text-white' : 'text-gray-300 hover:text-white'}>Courses</NavLink>
             <NavLink to="/about" className={({ isActive }) => isActive ? 'font-semibold text-white' : 'text-gray-300 hover:text-white'}>About</NavLink>
             <Link to="/prompt" className="rounded-md bg-blue-600 px-3 py-2 font-semibold hover:bg-blue-500">Open workspace</Link>
