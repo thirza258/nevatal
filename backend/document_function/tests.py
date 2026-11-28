@@ -192,3 +192,24 @@ class DirectExtractionTests(TestCase):
         self.assertIsNone(record.tokens_in)
         self.assertIsNone(record.cost)
         self.assertEqual(record.model, "openai/gpt-4o-mini")
+
+
+class DocumentAuthTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+
+    def test_direct_extraction_without_auth_returns_401(self):
+        fake_pdf = SimpleUploadedFile("test.pdf", b"%PDF-1.4 sample content", content_type="application/pdf")
+        response = self.client.post(
+            reverse("direct-extraction"),
+            {"file": fake_pdf, "prompt": "What is this?"},
+        )
+        self.assertEqual(response.status_code, 401)
+
+    def test_rag_chat_without_auth_returns_401(self):
+        response = self.client.post(
+            reverse("rag-chat"),
+            {"prompt": "What does the document say?"},
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 401)

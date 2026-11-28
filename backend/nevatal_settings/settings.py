@@ -133,7 +133,9 @@ CORS_ALLOW_HEADERS = [
     "origin",
     "user-agent",
     "x-ai-model",
+    "x-ai-provider",
     "x-csrftoken",
+    "x-nevatal-batch",
     "x-requested-with",
 ]
 

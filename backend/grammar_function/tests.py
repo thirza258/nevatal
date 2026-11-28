@@ -5,6 +5,7 @@ from django.urls import reverse
 from django.conf import settings
 
 from grammar_function.views import SummarizerView
+from ai_service import empty_usage
 from google.genai import types  # real types
 
 import os
@@ -134,3 +135,37 @@ class SummarizerIntegrationTests(TestCase):
             mock_generate_response.called,
             "the patched call is the one the view makes, or this passes for free",
         )
+
+
+class GrammarAuthAndValidationTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+
+    def test_unauthenticated_endpoints_return_401(self):
+        endpoints = [
+            (reverse("writer"), {"prompt": "Write a story"}),
+            (reverse("rewriter"), {"prompt": "Rewrite this text"}),
+            (reverse("translator"), {"prompt": "Translate this", "target_language": "Spanish"}),
+            (reverse("email"), {
+                "prompt": "Subject",
+                "context": "Context",
+                "recipients": "test@example.com",
+                "sender": "me@example.com",
+            }),
+        ]
+        for url, data in endpoints:
+            with self.subTest(url=url):
+                response = self.client.post(url, data, content_type="application/json")
+                self.assertEqual(response.status_code, 401, f"{url} should return 401 when unauthenticated")
+
+    @patch("grammar_function.views.generate_response_with_usage", return_value=("mocked translation", empty_usage("gemini-2.5-flash-lite")))
+    def test_translator_empty_languages_default_to_english(self, mock_generate):
+        response = self.client.post(
+            reverse("translator"),
+            {"prompt": "Hello", "source_language": "", "target_language": ""},
+            content_type="application/json",
+            HTTP_AUTHORIZATION="Bearer test-key",
+        )
+        self.assertEqual(response.status_code, 200)
+        instruction = mock_generate.call_args.kwargs["system_instruction_string"]
+        self.assertIn("into English from English", instruction)

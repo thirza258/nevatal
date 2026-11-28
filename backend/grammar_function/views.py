@@ -52,6 +52,12 @@ class WriterView(APIView):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
+        if not api_key:
+            return Response(
+                {"error": "Authorization header is required."},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
         try:
             system_instruction_string = tool_instruction(
                 "Writer",
@@ -101,6 +107,12 @@ class RewriterView(APIView):
             return Response(
                 {"error": "A 'prompt' is required in the request body."},
                 status=status.HTTP_400_BAD_REQUEST
+            )
+
+        if not api_key:
+            return Response(
+                {"error": "Authorization header is required."},
+                status=status.HTTP_401_UNAUTHORIZED
             )
 
         try:
@@ -241,8 +253,8 @@ class TranslatorView(APIView):
         Validates input, calls the translation logic, and returns a standardized API response.
         """
         prompt = request.data.get("prompt")
-        target_language = request.data.get("target_language", "English")
-        source_language = request.data.get("source_language", "English")
+        target_language = request.data.get("target_language") or "English"
+        source_language = request.data.get("source_language") or "English"
         api_key = request.headers.get('Authorization')
         api_key = strip_authentication_header(api_key)
         model = resolve_model_from_request(request)
@@ -253,6 +265,11 @@ class TranslatorView(APIView):
             return Response(
                 {"error": "Prompt is required."},
                 status=status.HTTP_400_BAD_REQUEST
+            )
+        if not api_key:
+            return Response(
+                {"error": "Authorization header is required."},
+                status=status.HTTP_401_UNAUTHORIZED
             )
 
         try:
@@ -414,6 +431,11 @@ class EmailGeneratorView(APIView):
                     {"error": f"A '{field_name}' is required in the request body."},
                     status=status.HTTP_400_BAD_REQUEST
                 )
+        if not api_key:
+            return Response(
+                {"error": "Authorization header is required."},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
 
         prompt = f"""
             You are a skilled email generator. Your task is to generate an email from a text prompt.

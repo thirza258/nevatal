@@ -466,3 +466,41 @@ class KeySlotTests(TestCase):
 
         self.assertEqual(response.status_code, 401)
         self.assertEqual(self.client.get(reverse("keys")).data["data"]["slots"], [])
+
+    def test_removing_earlier_key_shifts_active_index_correctly(self):
+        self.sign_in("sk-or-v1-key-0")
+        self.add_key("sk-or-v1-key-1")
+        self.add_key("sk-or-v1-key-2")
+        self.client.post(reverse("key-switch"), {"index": 2})
+        slots_before = self.client.get(reverse("keys")).data["data"]["slots"]
+        self.assertTrue(slots_before[2]["active"])
+
+        # Delete key at index 0. Active key was index 2 (key-2).
+        # After deleting index 0, key-2 moves to index 1 and must remain active.
+        response = self.client.delete(reverse("key", args=[0]))
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.data["data"]["active_index"], 1)
+        slots_after = response.data["data"]["slots"]
+        self.assertEqual(len(slots_after), 2)
+        self.assertTrue(slots_after[1]["active"])
+        self.assertFalse(slots_after[0]["active"])
+
+
+class UnauthenticatedEndpointsTests(TestCase):
+    def setUp(self):
+        self.client = Client()
+
+    def test_explainer_without_auth_returns_401(self):
+        response = self.client.post(
+            reverse("explainer"),
+            {"prompt": "Explain quantum physics"},
+            content_type="application/json",
+        )
+        self.assertEqual(response.status_code, 401)
+        self.assertIn("error", response.data)
+
+    def test_history_get_with_cookie_auth(self):
+        self.client.cookies[API_KEY_COOKIE_NAME] = encrypt_api_key("sk-or-v1-cookie-user")
+        response = self.client.get(reverse("history"))
+        self.assertEqual(response.status_code, 200)
+        self.assertIn("data", response.data)

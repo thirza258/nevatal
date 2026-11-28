@@ -59,6 +59,12 @@ class DirectExtractionView(APIView):
         if validation_error:
             return validation_error
 
+        if not api_key:
+            return Response(
+                {"error": "Authorization header is required."},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+
         upload_error = validate_upload(uploaded_file, self.SUPPORTED_FILE_TYPES)
         if upload_error:
             return Response(
@@ -596,6 +602,7 @@ class AnalyzeTextView(APIView):
         text = request.data.get("text")
         api_key = request.headers.get("Authorization")
         api_key = strip_authentication_header(api_key)
+        batch = resolve_batch_from_request(request)
         if not text:
             return Response(
                 {"error": "A 'text' is required in the request body."},
@@ -609,7 +616,7 @@ class AnalyzeTextView(APIView):
 
         try:
             response = process_text_with_function_calling_vertex(prompt=text, api_key=api_key)
-            ChatRecord.objects.create(method='analyze_text', prompt=text, response=response, api_key=api_key)
+            ChatRecord.objects.create(method='analyze_text', prompt=text, response=response, api_key=api_key, batch=batch)
             return Response({
                 "status": 200,
                 "message": "success",
@@ -715,6 +722,11 @@ class RAGChatView(APIView):
             return Response(
                 {"error": "A 'prompt' is required in the request body."},
                 status=status.HTTP_400_BAD_REQUEST
+            )
+        if not api_key:
+            return Response(
+                {"error": "Authorization header is required."},
+                status=status.HTTP_401_UNAUTHORIZED
             )
         try:
             rag_index = RAGIndex(api_key=api_key)
@@ -897,6 +909,7 @@ class ImageGeneratorView(APIView):
         prompt = request.data.get("prompt")
         api_key = request.headers.get("Authorization")
         api_key = strip_authentication_header(api_key)
+        batch = resolve_batch_from_request(request)
 
         if not prompt:
             return Response(
@@ -916,7 +929,8 @@ class ImageGeneratorView(APIView):
                 method="image_generation",
                 prompt=prompt,
                 response=f"[Image generated: {image_info['extension']}]",
-                api_key=api_key
+                api_key=api_key,
+                batch=batch,
             )
 
             return Response(

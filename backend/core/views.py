@@ -230,7 +230,6 @@ class PromptView(AIServiceMixin, APIView):
                 {"error": "A 'prompt' is required in the request body."},
                 status=status.HTTP_400_BAD_REQUEST
             )
-
         if not api_key:
             return Response(
                 {"error": "Authorization header is required."},
@@ -281,6 +280,11 @@ class ExplainerView(APIView):
             return Response(
                 {"error": "A 'prompt' is required in the request body."},
                 status=status.HTTP_400_BAD_REQUEST
+            )
+        if not api_key:
+            return Response(
+                {"error": "Authorization header is required."},
+                status=status.HTTP_401_UNAUTHORIZED
             )
         try:
             system_instruction_string = tool_instruction(
@@ -447,7 +451,7 @@ class HistoryView(APIView):
     def get(self, request):
         try:
 
-            api_key = strip_authentication_header(request.headers.get('Authorization'))
+            api_key = resolve_api_key_from_request(request)
             if not api_key:
                 return Response(
                     {"error": "Authorization header is required."},
@@ -647,10 +651,12 @@ class KeysView(APIView):
             response.delete_cookie(API_KEYS_COOKIE_NAME, path="/")
             return clear_api_key_cookie(response)
 
-        if removed_active or index < active_index:
+        if removed_active:
             # Removing the active key moves the session onto the one that took
             # its place; removing an earlier one just shifts the index.
             active_index = min(active_index, len(slots) - 1)
+        elif index < active_index:
+            active_index -= 1
 
         response = _slots_response(slots, active_index, message="API key removed")
         return store_slots(response, slots, active_index)
