@@ -24,22 +24,22 @@ Nevatal is an independent AI studio. This repository contains the self-hosted
 file plus a static `html/` build snapshot). The repo is the source of truth; do
 not treat `nevatal_app/html` as source.
 
-## Deployment comparison (updated 2026-12-08 after the Agent World deploy)
+## Deployment comparison (updated 2026-12-08 after the Agent World move)
 
-- Local `HEAD` and `origin/main` were at `5aa9dde` (`feat(agent-world): add 2D
-  pixel-art apartment and office section`) when the stack was deployed. Any
+- Local `HEAD` and `origin/main` were at `1ea1e2d` (`refactor(agent-world): move
+  the pixel-art section to the hub homepage`) when the stack was deployed. Any
   later docs-only commits may sit ahead of the deployed image; the image tag is
   what matters.
 - The current homelab (`homelab`, `100.103.187.52`) runs:
-  - `nevatal_frontend` — `thirzq258/nevatal-frontend:5aa9dde0d8a3aa1b2868c361972a30ac8d78a1ab` on port `5176`
-  - `nevatal_backend` — `thirzq258/nevatal-backend:5aa9dde0d8a3aa1b2868c361972a30ac8d78a1ab`
-  - `nevatal_hub` — `thirzq258/nevatal-hub:5aa9dde0d8a3aa1b2868c361972a30ac8d78a1ab` on port `5181`
+  - `nevatal_frontend` — `thirzq258/nevatal-frontend:1ea1e2dc84938ddee4f46349153087651fbc9283` on port `5176`
+  - `nevatal_backend` — `thirzq258/nevatal-backend:1ea1e2dc84938ddee4f46349153087651fbc9283`
+  - `nevatal_hub` — `thirzq258/nevatal-hub:1ea1e2dc84938ddee4f46349153087651fbc9283` on port `5181`
 - The image tag is the **git commit SHA**; a deployment matches the repo only
-  when the tags match. Agent World is built into the **hub** image and served as
-  a homepage section; the move also removes the old `/agents` route from the
-  chat frontend image.
-- Live surfaces: `https://chat.nevatal.id` (frontend — the current link) and
-  `https://nevatal.id` (hub). `chat.nevatal.tech` is the older hostname.
+  when the tags match. Agent World is in the **hub** image and renders as the
+  homepage section `#agent-world`; the chat frontend image no longer contains
+  the old `/agents` route or the sidebar link.
+- Live surfaces: `https://chat.nevatal.id` (frontend) and `https://nevatal.id`
+  (hub, where Agent World now lives). `chat.nevatal.tech` is the older hostname.
 - **Host allowlist**: the server's `~/nevatal_app/.env` must include
   `chat.nevatal.id` in `ALLOWED_HOSTS`, and both `https://chat.nevatal.id` and
   `https://chat.nevatal.tech` in `CORS_ALLOWED_ORIGINS` and
