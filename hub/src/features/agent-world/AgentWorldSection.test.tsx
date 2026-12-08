@@ -165,6 +165,7 @@ describe('agent world section', () => {
     );
 
     const roster = screen.getByRole('region', { name: 'Agents by project' });
+    fireEvent.click(within(roster).getByRole('button', { name: /Agents by project/ }));
     expect(within(roster).getByText(/Nevatal Cloud/)).toBeTruthy();
     expect(within(roster).getByText(/RAG Reader/)).toBeTruthy();
     expect(within(roster).getByText(/Genshin Wall Gen/)).toBeTruthy();

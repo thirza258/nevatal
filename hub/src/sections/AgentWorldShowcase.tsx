@@ -21,27 +21,21 @@ const AgentWorldShowcase = () => {
     >
       <div className="container-x">
         <Reveal>
-          <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
-            <div>
-              <p className="eyebrow text-ink">
-                <span className="h-2 w-2 rounded-full bg-cobalt" aria-hidden="true" />
-                Studio in motion
-              </p>
-              <Heading
-                text="A living studio, in pixels."
-                accent="in pixels."
-                className="h-section mt-6 max-w-4xl"
-              />
-              <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-                Every project in the studio has an agent and a room. When an execution starts, one
-                wakes up, walks through the transit lane and works at its office desk; when it
-                finishes, it walks home and goes back to sleep. What you see is the agents’ real
-                state — or a clearly labelled preview when no runtime is connected.
-              </p>
-            </div>
-            <p className="max-w-xs text-sm leading-relaxed text-ink/60">
-              Two cutaway buildings, one profile per project, live floor by floor. Open a
-              character or a room label to inspect its profile, project and current task.
+          <div>
+            <p className="eyebrow text-ink">
+              <span className="h-2 w-2 rounded-full bg-cobalt" aria-hidden="true" />
+              Studio in motion
+            </p>
+            <Heading
+              text="A living studio, in pixels."
+              accent="in pixels."
+              className="h-section mt-6 max-w-4xl"
+            />
+            <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
+              Every project in the studio has an agent and a room. When an execution starts, one
+              wakes up, walks through the transit lane and works at its office desk; when it
+              finishes, it walks home and goes back to sleep. What you see is the agents’ real
+              state — or a clearly labelled preview when no runtime is connected.
             </p>
           </div>
         </Reveal>

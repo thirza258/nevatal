@@ -16,7 +16,6 @@ import {
   CONNECTION_LABELS,
   SOURCE_LABELS,
   countActive,
-  formatClock,
 } from './presentation';
 import { slotByIndex } from './layout';
 import { agentForSlot } from './assignments';
@@ -80,75 +79,6 @@ function BuildingPanel({
   );
 }
 
-function OverviewCard({
-  world,
-  homeCount,
-  officeCount,
-  active,
-  onOpenSettings,
-}: {
-  world: AgentWorldApi;
-  homeCount: number;
-  officeCount: number;
-  active: number;
-  onOpenSettings: () => void;
-}) {
-  const latest = world.state.activity[0];
-  return (
-    <div className="agent-overview">
-      <p className="agent-eyebrow">Environment</p>
-      <h3>Inspect an agent</h3>
-      <p className="agent-hint">
-        Select a character or a room label to see its provider, profile, project, task,
-        running time and recent activity.
-      </p>
-      <dl className="agent-overview__stats">
-        <div>
-          <dt>Active</dt>
-          <dd>{active}</dd>
-        </div>
-        <div>
-          <dt>Asleep</dt>
-          <dd>{homeCount}</dd>
-        </div>
-        <div>
-          <dt>At desks</dt>
-          <dd>{officeCount}</dd>
-        </div>
-      </dl>
-      <ul className="agent-overview__legend">
-        <li>
-          <span className="agent-status-dot bg-cobalt" aria-hidden="true" /> Working at an
-          office desk
-        </li>
-        <li>
-          <span className="agent-status-dot bg-ink/30" aria-hidden="true" /> Sleeping at home
-        </li>
-        <li>
-          <span className="agent-status-dot bg-sun" aria-hidden="true" /> Walking between
-          buildings
-        </li>
-      </ul>
-      {latest && (
-        <p className="agent-overview__latest" aria-live="polite">
-          <span className="agent-eyebrow">Latest</span>
-          <span>
-            <time dateTime={latest.at}>{formatClock(latest.at)}</time> {latest.summary}
-          </span>
-        </p>
-      )}
-      <div className="agent-overview__actions">
-        <button type="button" className="agent-secondary-button" onClick={onOpenSettings}>
-          Open settings
-        </button>
-      </div>
-      <p className="agent-hint">
-        Profile and project context stay separate; credentials from the runtime are never
-        rendered.
-      </p>
-    </div>
-  );
-}
 
 export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
   const [selectedAgentId, setSelectedAgentId] = useState<string | undefined>();
@@ -244,6 +174,21 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
     return `Apartment ${slotByIndex(layouts.apartment, assignments.apartments[agent.id])?.label ?? '—'}`;
   };
 
+  const aside = settingsOpen ? (
+    <AgentWorldSettings world={world} onClose={() => setSettingsOpen(false)} />
+  ) : selectedAgent ? (
+    <AgentDetailsPanel
+      agent={selectedAgent}
+      visual={state.visual[selectedAgent.id]}
+      apartmentLabel={
+        slotByIndex(layouts.apartment, assignments.apartments[selectedAgent.id])?.label
+      }
+      deskLabel={slotByIndex(layouts.office, assignments.desks[selectedAgent.id])?.label}
+      onClose={clearSelection}
+      variant="expanded"
+    />
+  ) : null;
+
   return (
     <section className="agent-world agent-world-section" aria-label="Nevatal agent world">
       <div className="agent-world-section__toolbar">
@@ -328,7 +273,7 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
         </div>
       )}
 
-      <div className="agent-world-layout">
+      <div className={`agent-world-layout${aside ? ' agent-world-layout--with-aside' : ''}`}>
         <div className="min-w-0">
           <TransitLane commuters={commuters} compact={false} onSelectAgent={selectAgent} />
           <div className="agent-world-grid">
@@ -351,30 +296,11 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
           </div>
         </div>
 
-        <aside ref={asideRef} className="agent-world-aside">
-          {settingsOpen ? (
-            <AgentWorldSettings world={world} onClose={() => setSettingsOpen(false)} />
-          ) : selectedAgent ? (
-            <AgentDetailsPanel
-              agent={selectedAgent}
-              visual={state.visual[selectedAgent.id]}
-              apartmentLabel={
-                slotByIndex(layouts.apartment, assignments.apartments[selectedAgent.id])?.label
-              }
-              deskLabel={slotByIndex(layouts.office, assignments.desks[selectedAgent.id])?.label}
-              onClose={clearSelection}
-              variant="expanded"
-            />
-          ) : (
-            <OverviewCard
-              world={world}
-              homeCount={homeCount}
-              officeCount={officeCount}
-              active={active}
-              onOpenSettings={openSettings}
-            />
-          )}
-        </aside>
+        {aside && (
+          <aside ref={asideRef} className="agent-world-aside">
+            {aside}
+          </aside>
+        )}
       </div>
 
       <ProjectRoster
