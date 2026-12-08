@@ -33,7 +33,10 @@ commit that file) or in the deployment environment, then restart Vite or rebuild
 If neither URL is set, the hub section starts in clearly labelled **Preview** so the
 buildings are not empty; the source chip always says whether it is live or preview.
 Preview is sample data, labelled `Preview` in the header, and is never written
-to the saved snapshot.
+to the saved snapshot. The preview gives every project in `src/data/projects.ts`
+one Claude profile, so the whole studio appears in the roster and both buildings;
+a project added to the catalogue without a curated persona still gets a neutral
+idle profile.
 
 ### Authentication and CORS
 

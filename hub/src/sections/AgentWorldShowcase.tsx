@@ -33,15 +33,15 @@ const AgentWorldShowcase = () => {
                 className="h-section mt-6 max-w-4xl"
               />
               <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-                Every agent has a room. When an execution starts, one wakes up, walks through the
-                transit lane and works at its office desk; when it finishes, it walks home and goes
-                back to sleep. What you see is the agents’ real state — or a clearly labelled
-                preview when no runtime is connected.
+                Every project in the studio has an agent and a room. When an execution starts, one
+                wakes up, walks through the transit lane and works at its office desk; when it
+                finishes, it walks home and goes back to sleep. What you see is the agents’ real
+                state — or a clearly labelled preview when no runtime is connected.
               </p>
             </div>
             <p className="max-w-xs text-sm leading-relaxed text-ink/60">
-              Two cutaway buildings, live floor by floor. Open a character or a room label to
-              inspect its profile, project and current task.
+              Two cutaway buildings, one profile per project, live floor by floor. Open a
+              character or a room label to inspect its profile, project and current task.
             </p>
           </div>
         </Reveal>
