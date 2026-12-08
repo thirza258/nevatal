@@ -11,7 +11,6 @@ import type {
   AgentRecord,
   AgentWorldSettings,
   AssignmentMap,
-  BuildingKind,
   ProjectRecord,
 } from './types';
 import { DEFAULT_SETTINGS, normalizeSettings } from './layout';
@@ -20,10 +19,10 @@ export const STORAGE_KEYS = {
   settings: 'nevatal.agentWorld.settings.v1',
   assignments: 'nevatal.agentWorld.assignments.v1',
   snapshot: 'nevatal.agentWorld.snapshot.v1',
-  ui: 'nevatal.agentWorld.ui.v1',
 } as const;
 
 function readJson(key: string): unknown {
+  if (typeof localStorage === 'undefined') return undefined;
   try {
     const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : undefined;
@@ -33,10 +32,20 @@ function readJson(key: string): unknown {
 }
 
 function writeJson(key: string, value: unknown): void {
+  if (typeof localStorage === 'undefined') return;
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
     // A full or blocked storage must never stop the world from rendering.
+  }
+}
+
+export function hasStoredSettings(): boolean {
+  if (typeof localStorage === 'undefined') return false;
+  try {
+    return localStorage.getItem(STORAGE_KEYS.settings) !== null;
+  } catch {
+    return false;
   }
 }
 
@@ -86,6 +95,7 @@ export function saveAssignments(assignments: AssignmentMap): void {
 }
 
 export function clearAssignments(): void {
+  if (typeof localStorage === 'undefined') return;
   try {
     localStorage.removeItem(STORAGE_KEYS.assignments);
   } catch {
@@ -128,6 +138,7 @@ export function saveWorldSnapshot(world: PersistedWorld): void {
 }
 
 export function clearWorldSnapshot(): void {
+  if (typeof localStorage === 'undefined') return;
   try {
     localStorage.removeItem(STORAGE_KEYS.snapshot);
   } catch {
@@ -161,21 +172,4 @@ function isPersistedActivity(value: unknown): value is ActivityRecord {
       typeof activity.at === 'string' &&
       typeof activity.summary === 'string',
   );
-}
-
-export interface UiPreferences {
-  collapsed: boolean;
-  activeBuilding: BuildingKind;
-}
-
-export function loadUiPreferences(): UiPreferences {
-  const stored = asRecord(readJson(STORAGE_KEYS.ui));
-  return {
-    collapsed: Boolean(stored?.collapsed),
-    activeBuilding: stored?.activeBuilding === 'office' ? 'office' : 'apartment',
-  };
-}
-
-export function saveUiPreferences(preferences: UiPreferences): void {
-  writeJson(STORAGE_KEYS.ui, preferences);
 }

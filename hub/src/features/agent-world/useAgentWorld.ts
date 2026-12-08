@@ -24,6 +24,7 @@ import { buildLayouts, normalizeSettings } from './layout';
 import {
   clearAssignments,
   clearWorldSnapshot,
+  hasStoredSettings,
   loadAssignments,
   loadSettings,
   loadWorldSnapshot,
@@ -58,9 +59,20 @@ export interface AgentWorldApi {
   clearSavedSnapshot: () => void;
 }
 
-export function useAgentWorld(env: Record<string, string | undefined> = import.meta.env): AgentWorldApi {
+export interface AgentWorldOptions {
+  /**
+   * The hub is a public showcase: when no live source is configured and the
+   * visitor has never chosen a setting, start in clearly labelled Preview so
+   * the section is not empty on first visit.
+   */
+  initialPreviewWhenOffline?: boolean;
+}
+
+export function useAgentWorld(
+  env: Record<string, string | undefined> = import.meta.env,
+  options: AgentWorldOptions = {},
+): AgentWorldApi {
   const [state, dispatch] = useReducer(agentWorldReducer, undefined, createInitialState);
-  const [settings, setSettings] = useState<AgentWorldSettings>(() => loadSettings());
   const [savedAssignments, setSavedAssignments] = useState<AssignmentMap>(() => loadAssignments());
   const [lastError, setLastError] = useState<string | undefined>();
   const reducedMotion = useReducedMotion();
@@ -80,6 +92,17 @@ export function useAgentWorld(env: Record<string, string | undefined> = import.m
       ),
     [eventsUrl, stateUrl, declaredTransport],
   );
+  const [settings, setSettings] = useState<AgentWorldSettings>(() => {
+    const stored = loadSettings();
+    if (
+      options.initialPreviewWhenOffline &&
+      !hasStoredSettings() &&
+      liveConfig.kind === 'none'
+    ) {
+      return { ...stored, preview: true };
+    }
+    return stored;
+  });
   const previousPreview = useRef(settings.preview);
   const persistRef = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
 

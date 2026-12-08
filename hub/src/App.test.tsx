@@ -43,6 +43,9 @@ describe('app shell', () => {
     expect(html).toContain('Notes from the workshop.')
     expect(html).toContain('Put the portfolio to work.')
     expect(html).toContain('chat.nevatal.id')
+    expect(html).toContain('A living studio, in pixels.')
+    expect(html).toContain('Apartment building')
+    expect(html).toContain('Office building')
   })
 
   it('renders every public route without throwing', () => {

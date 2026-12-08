@@ -1,7 +1,7 @@
 # Agent world event contract
 
-Agent World is a full workspace section at `/agents` and a **view** of an agent
-runtime. It never invents a status: the runtime sends a snapshot and events, and the world places the
+Agent World is one section of the studio homepage (`https://nevatal.id/#agent-world`)
+and a **view** of an agent runtime. It never invents a status: the runtime sends a snapshot and events, and the world places the
 characters in the room that the status implies.
 
 ```
@@ -30,7 +30,8 @@ commit that file) or in the deployment environment, then restart Vite or rebuild
 | `VITE_NEVATAL_AGENT_EVENTS_URL` | `text/event-stream` endpoint, or a `ws://` / `wss://` URL. |
 | `VITE_NEVATAL_AGENT_TRANSPORT` | `auto` (default), `sse`, `ws`, or `none` to disable the live transport. |
 
-If neither URL is set, the section shows its empty state and offers **Preview**.
+If neither URL is set, the hub section starts in clearly labelled **Preview** so the
+buildings are not empty; the source chip always says whether it is live or preview.
 Preview is sample data, labelled `Preview` in the header, and is never written
 to the saved snapshot.
 
@@ -172,13 +173,13 @@ event also registers an unknown agent.
 
 ## Local development
 
-`frontend/scripts/mock-agent-events.mjs` serves both endpoints, with CORS for a
+`hub/scripts/mock-agent-events.mjs` serves both endpoints, with CORS for a
 cross-origin dev setup:
 
 ```bash
-node frontend/scripts/mock-agent-events.mjs
+node hub/scripts/mock-agent-events.mjs
 # terminal 2
-cd frontend
+cd hub
 VITE_NEVATAL_AGENT_EVENTS_URL=http://127.0.0.1:8787/agent-events \
 VITE_NEVATAL_AGENT_STATE_URL=http://127.0.0.1:8787/agent-state \
 npm run dev

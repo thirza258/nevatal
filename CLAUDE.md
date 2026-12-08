@@ -13,12 +13,12 @@ Nevatal is an independent AI studio. This repository contains the self-hosted
 
 | Path | What it is |
 | --- | --- |
-| `frontend/` | The signed-in AI tools workspace. React 19 + TypeScript + Vite 7 + Tailwind 3. 17 tools, BYOK (OpenAI / Gemini / OpenRouter), Django-backed. |
-| `hub/` | The public marketing/studio site. React 19 + Vite + Tailwind + Framer Motion, static nginx build. |
+| `frontend/` | The signed-in AI tools workspace. React 19 + TypeScript + Vite 7 + Tailwind 3. 17 tools, BYOK (OpenAI / Gemini / OpenRouter), Django-backed. No Agent World. |
+| `hub/` | The public marketing/studio site. React 19 + Vite + Tailwind + Framer Motion, static nginx build. Contains the Agent World homepage section. |
 | `backend/` | Django + DRF API, provider adapters, history/memory, Document AI and RAG. |
 | `docker-compose.yml`, `deploy.sh` | Local/production compose helpers. |
-| `frontend/docs/agent-events.md` | Contract for the Agent World integration. |
-| `frontend/src/features/agent-world/` | The 2D pixel-art agent workspace. |
+| `hub/docs/agent-events.md` | Contract for the Agent World integration. |
+| `hub/src/features/agent-world/` | The 2D pixel-art apartment/office section. |
 
 `~/nevatal_app/` outside this repo is the **deployment workspace** (compose
 file plus a static `html/` build snapshot). The repo is the source of truth; do
@@ -35,9 +35,9 @@ not treat `nevatal_app/html` as source.
   - `nevatal_backend` — `thirzq258/nevatal-backend:5aa9dde0d8a3aa1b2868c361972a30ac8d78a1ab`
   - `nevatal_hub` — `thirzq258/nevatal-hub:5aa9dde0d8a3aa1b2868c361972a30ac8d78a1ab` on port `5181`
 - The image tag is the **git commit SHA**; a deployment matches the repo only
-  when the tags match. The Agent World section is deployed: `/agents` serves the
-  SPA on `chat.nevatal.id`, and `AgentWorldPage-*.js` is present in the frontend
-  image.
+  when the tags match. Agent World is built into the **hub** image and served as
+  a homepage section; the move also removes the old `/agents` route from the
+  chat frontend image.
 - Live surfaces: `https://chat.nevatal.id` (frontend — the current link) and
   `https://nevatal.id` (hub). `chat.nevatal.tech` is the older hostname.
 - **Host allowlist**: the server's `~/nevatal_app/.env` must include
@@ -76,8 +76,8 @@ python manage.py runserver
 docker compose up -d --build
 ```
 
-Verification used for the Agent World change: `npm run test` → **149 tests
-passing**, `npm run lint` clean, `npx tsc -b` clean, `npm run build` succeeds.
+Verification used for the Agent World move: `frontend` → **66 tests**, `hub` →
+**104 tests**, both lint/typecheck clean, both production builds succeed.
 
 ## Conventions
 
@@ -99,15 +99,21 @@ passing**, `npm run lint` clean, `npx tsc -b` clean, `npm run build` succeeds.
   The backend uses httpOnly cookie sessions; do not move a key into a URL or
   React state.
 
-## Agent World (added 2026-12-08)
+## Agent World (moved to the hub, 2026-12-08)
 
-Agent World is a **full workspace section at `/agents`**, not a sidebar widget.
-It shows a multi-floor apartment building and a multi-floor office building
-side by side. Agents that are not working sleep in their apartments; when an
-execution starts, the character wakes, walks through the transit lane, enters
-the office and works at its desk. Completion/failure/idle walks the character
-home to sleep again. A project-grouped roster and a details column show status,
-place, project, task, duration, activity and links.
+Agent World is **one section of the public studio homepage** at
+`https://nevatal.id/#agent-world`. It is not in the chat workspace and not a
+separate route. It shows a multi-floor apartment building and a multi-floor
+office building side by side. Agents that are not working sleep in their
+apartments; when an execution starts, the character wakes, walks through the
+transit lane, enters the office and works at its desk. Completion/failure/idle
+walks the character home to sleep again. A project-grouped roster and a details
+column show status, place, project, task, duration, activity and links.
+
+The hub is public, so with no runtime configured the section starts in a
+clearly labelled **Preview** and the source chip always says `Preview` or the
+live connection state. A configured runtime replaces the sample data with real
+agent state.
 
 ### Data flow
 
@@ -137,31 +143,36 @@ and is labelled `Preview` everywhere; it is never persisted.
 | `useAgentWorld.ts` | Hook: transport lifecycle, reconciliation, persistence. |
 | `useAgentAnimation.ts` | Reduced motion, journey timers, clip classes. |
 | `sprites.ts`, `palette.ts`, `RoomScene.tsx`, `PixelCharacter.tsx` | Pixel art. |
-| `AgentWorldPage.tsx` | `/agents` route and hook wiring. |
-| `AgentWorldSection.tsx` | Section layout: buildings, transit, roster, details. |
+| `hub/src/sections/AgentWorldShowcase.tsx` | Homepage section wrapper and hook wiring. |
+| `AgentWorldSection.tsx` | Section board: toolbar, buildings, transit, roster, details. |
 | `AgentBuilding/Room/Character`, `TransitLane`, `ProjectRoster` | UI pieces. |
 | `AgentDetailsPanel.tsx`, `AgentWorldSettings.tsx` | Inspector and environment settings. |
-| `frontend/docs/agent-events.md` | Event contract and security notes. |
-| `frontend/scripts/mock-agent-events.mjs` | Local SSE + snapshot server. |
+| `hub/docs/agent-events.md` | Event contract and security notes. |
+| `hub/scripts/mock-agent-events.mjs` | Local SSE + snapshot server. |
 
-Navigation lives in `tools.ts` (`WORKSPACE_PAGES`) and `App.tsx`
-(`/agents` route). The sidebar links to the section; the world itself is not in
-the sidebar.
+The section is mounted directly in `hub/src/pages/HomePage.tsx` after
+`AIHubSection`; it has `id="agent-world"` and no route/nav entry of its own.
 
 ### Configuration
 
 `VITE_NEVATAL_AGENT_EVENTS_URL`, `VITE_NEVATAL_AGENT_STATE_URL`,
-`VITE_NEVATAL_AGENT_TRANSPORT` (see `frontend/.env.example`). Vite reads them at
-startup, so restart the dev server after changing them.
+`VITE_NEVATAL_AGENT_TRANSPORT` (see `hub/.env.example`). The hub Dockerfile
+forwards them as build args; Vite reads them at build time, so rebuild the hub
+after changing them. With both unset the homepage section uses labelled Preview
+data.
 
 ### Security invariants
 
 - Event and snapshot payloads are untrusted: unknown fields are dropped, text is
   bounded, progress clamped, colours validated as hex, links restricted to
   http(s). Do not render raw payload fields.
+- The hub is **public**: a live source must be a public, read-only projection.
+  Agent names, providers, profiles and project names become visible to every
+  visitor. Do not connect an internal/personal runtime without deciding what may
+  be shown.
 - No credential belongs in a URL, localStorage, the reducer or the DOM. The
   snapshot/SSE requests use `credentials: 'same-origin'`; put authentication in
-  a same-origin proxy.
+  a read-only proxy.
 - Project and profile contexts are separate fields and are never merged; agent
   IDs are unique.
 
@@ -169,12 +180,14 @@ startup, so restart the dev server after changing them.
 
 This repository has no agent-runtime backend. The UI is complete and speaks the
 documented contract; real executions appear once a runtime is connected through
-a same-origin proxy (or the included mock server is used for development). Do
-not claim the preview data is live.
+a public read-only proxy (or the included mock server is used for development).
+Do not claim the preview data is live.
 
 ## Deployment notes
 
-- A production deploy means: commit the change, build/push the frontend image
-  tagged with the new SHA, then update the compose stack. Deploying is an
-  outward-facing action; confirm with the owner before doing it.
+- A production deploy means: commit the change, build/push the images tagged
+  with the new SHA, then update the compose stack. Deploying is an outward-facing
+  action; confirm with the owner before doing it.
+- The Agent World now ships in the **hub** image (`nevatal-hub`), not the chat
+  frontend image. A frontend rebuild is only needed to remove the old section.
 - Keep `main` history intact: no force-push, history rewrite or branch deletion.

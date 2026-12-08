@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import AICapabilities from '../sections/AICapabilities'
 import AIHubSection from '../sections/AIHubSection'
+import AgentWorldShowcase from '../sections/AgentWorldShowcase'
 import CapabilitiesSection from '../sections/CapabilitiesSection'
 import EngineeringShowcase from '../sections/EngineeringShowcase'
 import FeaturedProjects from '../sections/FeaturedProjects'
@@ -77,6 +78,7 @@ const HomePage = () => {
       <StudioIntroduction />
       <ProductEcosystem />
       <AIHubSection />
+      <AgentWorldShowcase />
       <AICapabilities />
       <EngineeringShowcase />
       <FeaturedProjects />

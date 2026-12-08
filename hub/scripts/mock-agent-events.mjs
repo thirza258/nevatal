@@ -2,7 +2,7 @@
 /**
  * Local development server for the Agent World contract.
  *
- *   node frontend/scripts/mock-agent-events.mjs
+ *   node hub/scripts/mock-agent-events.mjs
  *
  * Serves:
  *   GET /agent-state   the snapshot JSON

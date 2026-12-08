@@ -35,21 +35,18 @@ Reading needs no API key; practicing in a tool uses the learner's own provider k
 
 ### Agent World
 
-The workspace has a dedicated **Agent World** section at `/agents`. It shows a
-2D pixel-art apartment building and office building side by side. Agents that
-are not working sleep in their apartments; when an execution starts, the
-character wakes, walks through the transit lane, enters the office and works at
-its desk. When the execution finishes, it walks home and goes back to sleep.
-Floor navigation, a project-grouped roster and a details column show status,
-place, project, task, duration, recent activity and links.
+The 2D pixel-art apartment/office **Agent World** is one section of the public
+studio homepage at <https://nevatal.id/#agent-world>, not part of the chat
+workspace. Inactive agents sleep in the apartment building; when an execution
+starts, the character wakes, walks through the transit lane, enters the office
+and works at its desk, then goes home and sleeps when it finishes.
 
-Placements are sticky between sessions, floors grow with the roster, and the
-world is driven by real agent events — point `VITE_NEVATAL_AGENT_EVENTS_URL`
-and `VITE_NEVATAL_AGENT_STATE_URL` at your runtime (see the
-[event contract](./frontend/docs/agent-events.md)). Until a source is connected
-the section's empty state offers clearly labelled **Preview** sample data; the
-included [`mock-agent-events.mjs`](./frontend/scripts/mock-agent-events.mjs)
-serves the contract locally.
+The code lives in [`hub/src/features/agent-world`](./hub/src/features/agent-world).
+Point `VITE_NEVATAL_AGENT_EVENTS_URL` and `VITE_NEVATAL_AGENT_STATE_URL` at a
+public, read-only runtime to replace the labelled **Preview** sample data (see
+the [event contract](./hub/docs/agent-events.md)). The included
+[`mock-agent-events.mjs`](./hub/scripts/mock-agent-events.mjs) serves the
+contract locally.
 
 ## Getting Started
 

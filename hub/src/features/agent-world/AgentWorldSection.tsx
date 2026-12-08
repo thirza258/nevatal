@@ -8,6 +8,7 @@
  */
 
 import { useEffect, useMemo, useRef, useState } from 'react';
+import './agent-world.css';
 import type { AgentRecord, BuildingKind, RoomSlot } from './types';
 import type { AgentWorldApi } from './useAgentWorld';
 import {
@@ -27,28 +28,6 @@ import TransitLane from './TransitLane';
 
 interface AgentWorldSectionProps {
   world: AgentWorldApi;
-}
-
-function PixelMark() {
-  return (
-    <svg
-      width={22}
-      height={22}
-      viewBox="0 0 8 8"
-      shapeRendering="crispEdges"
-      aria-hidden="true"
-      focusable="false"
-      className="agent-mark"
-    >
-      <rect x={1} y={1} width={6} height={1} fill="#f2b74b" />
-      <rect x={0} y={2} width={8} height={5} fill="#2f3e57" />
-      <rect x={1} y={3} width={2} height={1} fill="#8fe3f0" />
-      <rect x={5} y={3} width={2} height={1} fill="#8fe3f0" />
-      <rect x={1} y={5} width={2} height={1} fill="#8fe3f0" />
-      <rect x={5} y={5} width={2} height={1} fill="#f2b74b" />
-      <rect x={0} y={7} width={8} height={1} fill="#111827" />
-    </svg>
-  );
 }
 
 function Stat({ label, value }: { label: string; value: number }) {
@@ -79,7 +58,7 @@ function BuildingPanel({
   return (
     <section className={`agent-world-panel agent-world-panel--${kind}`} aria-label={BUILDING_LABELS[kind]}>
       <div className="agent-world-panel__head">
-        <h2>{BUILDING_LABELS[kind]}</h2>
+        <h3>{BUILDING_LABELS[kind]}</h3>
         <span className="agent-hint">
           {count} {kind === 'apartment' ? 'asleep' : 'working'}
         </span>
@@ -118,7 +97,7 @@ function OverviewCard({
   return (
     <div className="agent-overview">
       <p className="agent-eyebrow">Environment</p>
-      <h2>Inspect an agent</h2>
+      <h3>Inspect an agent</h3>
       <p className="agent-hint">
         Select a character or a room label to see its provider, profile, project, task,
         running time and recent activity.
@@ -267,24 +246,14 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
 
   return (
     <section className="agent-world agent-world-section" aria-label="Nevatal agent world">
-      <header className="agent-world-section__head">
-        <div>
-          <p className="agent-eyebrow">Nevatal · live environment</p>
-          <h1 className="agent-world-section__title">
-            <PixelMark />
-            Agent World
-          </h1>
-          <p className="agent-world-section__subtitle">
-            Agents that are not working sleep in the apartment building. When an execution
-            starts, the character wakes, walks through the transit lane and works at its office
-            desk; when it finishes, it walks home and goes back to sleep.
-          </p>
-        </div>
+      <div className="agent-world-section__toolbar">
         <div className="agent-world-section__stats">
           <Stat label="Agents" value={agents.length} />
           <Stat label="Active" value={active} />
           <Stat label="Asleep" value={homeCount} />
           <Stat label="At desks" value={officeCount} />
+        </div>
+        <div className="agent-world-section__controls">
           <span
             className={`agent-source-chip agent-source-chip--${sourceKind}`}
             title={
@@ -307,7 +276,7 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
             ⚙
           </button>
         </div>
-      </header>
+      </div>
 
       {settings.preview && (
         <p className="agent-banner agent-world-section__banner" role="status">
@@ -323,6 +292,8 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
                 ? 'Connecting to the agent runtime…'
                 : 'Reconnecting to the agent runtime…'}
             </p>
+          ) : settings.preview ? (
+            <p>Preparing the preview agents…</p>
           ) : (
             <>
               <p>
@@ -330,15 +301,13 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
                 turn on Preview to see the buildings populated.
               </p>
               <div className="agent-world-section__notice-actions">
-                {!settings.preview && (
-                  <button
-                    type="button"
-                    className="agent-primary-button"
-                    onClick={() => world.updateSettings({ preview: true })}
-                  >
-                    Preview sample agents
-                  </button>
-                )}
+                <button
+                  type="button"
+                  className="agent-primary-button"
+                  onClick={() => world.updateSettings({ preview: true })}
+                >
+                  Preview sample agents
+                </button>
                 <button
                   type="button"
                   className="agent-secondary-button"
