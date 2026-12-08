@@ -24,21 +24,33 @@ Nevatal is an independent AI studio. This repository contains the self-hosted
 file plus a static `html/` build snapshot). The repo is the source of truth; do
 not treat `nevatal_app/html` as source.
 
-## Deployment comparison (checked 2026-12-08)
+## Deployment comparison (updated 2026-12-08 after the Agent World deploy)
 
-- Local `HEAD` and `origin/main` both point at `c45aef8` (`fix: resolve auth
-  validation, key slot shifting, and CORS headers`), with a clean working tree.
-- The current homelab (`homelab`, `100.103.187.52`) is running:
-  - `nevatal_frontend` — `thirzq258/nevatal-frontend:c45aef864f34…` on port `5176`
-  - `nevatal_backend` — `thirzq258/nevatal-backend:c45aef864f34…`
-  - `nevatal_hub` — `thirzq258/nevatal-hub:c45aef864f34…` on port `5181`
-- Therefore the deployed stack is built from the same commit as the local
-  project at the time of this check. The image tag is the **git commit SHA**;
-  a deployment matches the repo only when the tags match.
-- Live surfaces: `https://chat.nevatal.id` (frontend) and `https://nevatal.id`
-  (hub). The public site is the Christmas theme from `c272ddc`.
-- The Agent World changes are in the working tree and are **not deployed**
-  until the frontend image is rebuilt with a new commit SHA.
+- Local `HEAD` and `origin/main` were at `5aa9dde` (`feat(agent-world): add 2D
+  pixel-art apartment and office section`) when the stack was deployed. Any
+  later docs-only commits may sit ahead of the deployed image; the image tag is
+  what matters.
+- The current homelab (`homelab`, `100.103.187.52`) runs:
+  - `nevatal_frontend` — `thirzq258/nevatal-frontend:5aa9dde0d8a3aa1b2868c361972a30ac8d78a1ab` on port `5176`
+  - `nevatal_backend` — `thirzq258/nevatal-backend:5aa9dde0d8a3aa1b2868c361972a30ac8d78a1ab`
+  - `nevatal_hub` — `thirzq258/nevatal-hub:5aa9dde0d8a3aa1b2868c361972a30ac8d78a1ab` on port `5181`
+- The image tag is the **git commit SHA**; a deployment matches the repo only
+  when the tags match. The Agent World section is deployed: `/agents` serves the
+  SPA on `chat.nevatal.id`, and `AgentWorldPage-*.js` is present in the frontend
+  image.
+- Live surfaces: `https://chat.nevatal.id` (frontend — the current link) and
+  `https://nevatal.id` (hub). `chat.nevatal.tech` is the older hostname.
+- **Host allowlist**: the server's `~/nevatal_app/.env` must include
+  `chat.nevatal.id` in `ALLOWED_HOSTS`, and both `https://chat.nevatal.id` and
+  `https://chat.nevatal.tech` in `CORS_ALLOWED_ORIGINS` and
+  `CSRF_TRUSTED_ORIGINS`. It previously had only `.tech`, which made every
+  `.id` API call return 400 (Django `DisallowedHost`). Keep both hosts unless
+  the old domain is retired.
+- **CI deploy step is broken**: `deploy.sh` is copied to the server over SSH,
+  and that step has failed on recent runs. The build jobs succeed and push the
+  SHA-tagged images to Docker Hub; deploy the homelab manually with
+  `cd ~/nevatal_app && IMAGE_TAG=<sha> ./deploy.sh`. Do not assume a green
+  workflow means the stack was updated.
 
 ## Commands
 
