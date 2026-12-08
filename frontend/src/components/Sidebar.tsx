@@ -1,7 +1,7 @@
 import React from 'react';
 import { NavLink } from 'react-router-dom';
 import type { HistoryEntry } from '../interface';
-import { SESSION_PAGES, TOOL_GROUPS } from '../tools';
+import { SESSION_PAGES, TOOL_GROUPS, WORKSPACE_PAGES } from '../tools';
 import { historyDateGroup, historyPreview, historyToolName } from '../services/history';
 import { useTheme } from '../context/ThemeContext';
 
@@ -64,6 +64,21 @@ const Sidebar: React.FC<SidebarProps> = ({
         className="flex-shrink-0 max-h-[55%] overflow-y-auto p-4"
         onClick={() => onClose?.()}
       >
+        <div className="mb-4">
+          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide px-2 mb-1">
+            Workspace
+          </p>
+          <ul>
+            {WORKSPACE_PAGES.map((page) => (
+              <li key={page.path}>
+                <NavLink to={page.path} title={page.description} className={linkClasses}>
+                  {page.name}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+        </div>
+
         <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
           Tools
         </h2>

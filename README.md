@@ -33,6 +33,24 @@ The public **Courses** section has six free, self-paced courses covering these
 tools, with eighteen lessons, worked examples, exercises and result checklists.
 Reading needs no API key; practicing in a tool uses the learner's own provider key.
 
+### Agent World
+
+The workspace has a dedicated **Agent World** section at `/agents`. It shows a
+2D pixel-art apartment building and office building side by side. Agents that
+are not working sleep in their apartments; when an execution starts, the
+character wakes, walks through the transit lane, enters the office and works at
+its desk. When the execution finishes, it walks home and goes back to sleep.
+Floor navigation, a project-grouped roster and a details column show status,
+place, project, task, duration, recent activity and links.
+
+Placements are sticky between sessions, floors grow with the roster, and the
+world is driven by real agent events — point `VITE_NEVATAL_AGENT_EVENTS_URL`
+and `VITE_NEVATAL_AGENT_STATE_URL` at your runtime (see the
+[event contract](./frontend/docs/agent-events.md)). Until a source is connected
+the section's empty state offers clearly labelled **Preview** sample data; the
+included [`mock-agent-events.mjs`](./frontend/scripts/mock-agent-events.mjs)
+serves the contract locally.
+
 ## Getting Started
 
 ### Prerequisites

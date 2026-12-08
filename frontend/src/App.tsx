@@ -3,7 +3,7 @@ import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import services, { onHistoryChanged } from './services/services';
 import { clearConversations, clearLegacyApiKey, getLegacyApiKey } from './services/auth';
 import type { HistoryEntry } from './interface';
-import { ALL_TOOLS, DEFAULT_TOOL_PATH } from './tools';
+import { ALL_TOOLS, DEFAULT_TOOL_PATH, WORKSPACE_PAGES } from './tools';
 import { MODEL_STORAGE_KEY, PROVIDER_STORAGE_KEY } from './constant';
 import { applyPageMetadata, isPublicContentPath } from './seo';
 import NavBar from './components/NavBar';
@@ -38,6 +38,7 @@ const BatchPage = lazy(() => import('./pages/ai-service-page/BatchPage'));
 const UsagePage = lazy(() => import('./pages/ai-service-page/UsagePage'));
 const HistoryPage = lazy(() => import('./pages/HistoryPage'));
 const MemoryPage = lazy(() => import('./pages/MemoryPage'));
+const AgentWorldPage = lazy(() => import('./features/agent-world/AgentWorldPage'));
 /** Shown while a tool's chunk is on its way. */
 const ToolLoading = () => (
   <div className="h-full flex items-center justify-center">
@@ -196,8 +197,11 @@ function AppContent() {
   }
 
   // A course exercise can lead through the key form. Only allow known local
-  // tools as the destination, and never send a generation automatically.
-  const returnTo = ALL_TOOLS.find((tool) => tool.path === state?.returnTo)?.path ?? DEFAULT_TOOL_PATH;
+  // tools or workspace sections as the destination, and never send a
+  // generation automatically.
+  const returnTo =
+    [...ALL_TOOLS, ...WORKSPACE_PAGES].find((tool) => tool.path === state?.returnTo)?.path ??
+    DEFAULT_TOOL_PATH;
 
   return (
     <div
@@ -244,6 +248,7 @@ function AppContent() {
             <Route path="/usage" element={<UsagePage />} />
             <Route path="/history/:id" element={<HistoryPage />} />
             <Route path="/memory" element={<MemoryPage />} />
+            <Route path="/agents" element={<AgentWorldPage />} />
             <Route path="/translator" element={<TranslatorPage />} />
             <Route path="/sentiment" element={<SentimentPage />} />
             <Route path="/document-ai" element={<DocumentAIPage />} />

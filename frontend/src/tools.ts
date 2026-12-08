@@ -154,9 +154,23 @@ export const ALL_TOOLS: ToolDefinition[] = TOOL_GROUPS.flatMap(
   (group) => group.tools
 );
 
+/**
+ * Main workspace surfaces that are not tools.
+ *
+ * Agent World is a full section in the workspace, not a chat tool, so it is
+ * kept out of TOOL_GROUPS and the landing page.
+ */
+export const WORKSPACE_PAGES: ToolDefinition[] = [
+  {
+    name: 'Agent World',
+    path: '/agents',
+    description: 'The live 2D apartment and office view of every agent.',
+  },
+];
+
 export const DEFAULT_TOOL_PATH = '/prompt';
 
 export const findToolByPath = (pathname: string): ToolDefinition | undefined =>
   pathname.startsWith('/history/')
     ? { name: 'Saved chat', path: pathname, description: 'Read and reply to a saved exchange.' }
-    : [...ALL_TOOLS, ...SESSION_PAGES].find((tool) => tool.path === pathname);
+    : [...ALL_TOOLS, ...SESSION_PAGES, ...WORKSPACE_PAGES].find((tool) => tool.path === pathname);
