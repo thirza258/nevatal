@@ -24,16 +24,16 @@ Nevatal is an independent AI studio. This repository contains the self-hosted
 file plus a static `html/` build snapshot). The repo is the source of truth; do
 not treat `nevatal_app/html` as source.
 
-## Deployment comparison (updated 2026-12-08 after the Agent World move)
+## Deployment comparison (updated 2026-12-08 after the hub theme)
 
-- Local `HEAD` and `origin/main` were at `1ea1e2d` (`refactor(agent-world): move
-  the pixel-art section to the hub homepage`) when the stack was deployed. Any
-  later docs-only commits may sit ahead of the deployed image; the image tag is
-  what matters.
+- Local `HEAD` and `origin/main` were at `2178eb7` (`style(agent-world): match
+  the hub paper/ink/sun theme`) when the stack was deployed. Any later
+  docs-only commits may sit ahead of the deployed image; the image tag is what
+  matters.
 - The current homelab (`homelab`, `100.103.187.52`) runs:
-  - `nevatal_frontend` — `thirzq258/nevatal-frontend:1ea1e2dc84938ddee4f46349153087651fbc9283` on port `5176`
-  - `nevatal_backend` — `thirzq258/nevatal-backend:1ea1e2dc84938ddee4f46349153087651fbc9283`
-  - `nevatal_hub` — `thirzq258/nevatal-hub:1ea1e2dc84938ddee4f46349153087651fbc9283` on port `5181`
+  - `nevatal_frontend` — `thirzq258/nevatal-frontend:2178eb77a8f785918b3195f5099c4fa46e4c1dd4` on port `5176`
+  - `nevatal_backend` — `thirzq258/nevatal-backend:2178eb77a8f785918b3195f5099c4fa46e4c1dd4`
+  - `nevatal_hub` — `thirzq258/nevatal-hub:2178eb77a8f785918b3195f5099c4fa46e4c1dd4` on port `5181`
 - The image tag is the **git commit SHA**; a deployment matches the repo only
   when the tags match. Agent World is in the **hub** image and renders as the
   homepage section `#agent-world`; the chat frontend image no longer contains
@@ -114,6 +114,11 @@ The hub is public, so with no runtime configured the section starts in a
 clearly labelled **Preview** and the source chip always says `Preview` or the
 live connection state. A configured runtime replaces the sample data with real
 agent state.
+
+Styling follows the hub design system: white/paper-2 cards with ink borders and
+type, sun/cobalt/plum accents, light apartment/office scenes with cobalt
+screens and sun/soft-blue rugs, and Geist Mono labels. Keep new UI inside those
+tokens; do not reintroduce the old navy dark theme.
 
 ### Data flow
 
