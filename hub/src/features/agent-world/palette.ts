@@ -143,6 +143,7 @@ export interface RoomColors {
   windowCity: string;
   white: string;
   metal: string;
+  carpet: string;
   ink: string;
   accent: string;
   rug: string;
@@ -150,30 +151,31 @@ export interface RoomColors {
 }
 
 export const ROOM_COLORS: RoomColors = {
-  wall: '#31405a',
-  wallShade: '#28354b',
-  floor: '#8a6244',
-  floorShade: '#755237',
-  slab: '#1f2937',
-  slabLight: '#334155',
-  wood: '#b07a4f',
-  woodDark: '#7d5436',
-  fabric: '#e8d8c3',
-  fabricDark: '#c7b298',
-  screen: '#2c8ca8',
-  screenGlow: '#8fe3f0',
+  wall: '#f6f5f1',
+  wallShade: '#e7e2d8',
+  floor: '#d8c0a0',
+  floorShade: '#c6a97f',
+  slab: '#0b0b0d',
+  slabLight: '#dcd6ca',
+  wood: '#c99a6b',
+  woodDark: '#9b6e48',
+  fabric: '#fff7e8',
+  fabricDark: '#e7d6bf',
+  screen: '#0069d6',
+  screenGlow: '#8cc8ff',
   plant: '#4f9d69',
   plantDark: '#35704a',
-  window: '#1b2a40',
-  windowSky: '#5c7fa8',
-  windowCity: '#334a66',
-  white: '#e7edf3',
-  metal: '#6b7c92',
-  ink: '#20242f',
-  accent: '#f2b74b',
-  rug: '#a4525d',
-  rugAlt: '#7c6da8',
+  window: '#0b0b0d',
+  windowSky: '#bfe3f2',
+  windowCity: '#9dbad6',
+  white: '#ffffff',
+  metal: '#b9c4cf',
+  carpet: '#dce6ef',
+  ink: '#0b0b0d',
+  accent: '#ffc700',
+  rug: '#ffc700',
+  rugAlt: '#9cc4f0',
 };
 
-export const APARTMENT_WALL_VARIANTS = ['#3a4a63', '#453a55', '#3d5049', '#4c4436'];
-export const OFFICE_WALL_VARIANTS = ['#334155', '#3a4a5c', '#374151', '#3f4657'];
+export const APARTMENT_WALL_VARIANTS = ['#fff3c2', '#f6f5f1', '#fde7a8', '#efeae0'];
+export const OFFICE_WALL_VARIANTS = ['#f6f5f1', '#eaf2fa', '#f0ece3', '#fffbea'];

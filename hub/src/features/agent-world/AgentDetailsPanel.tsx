@@ -133,7 +133,7 @@ export default function AgentDetailsPanel({
           aria-hidden="true"
           title={`${colors.paletteName} appearance`}
         >
-          <PixelCharacter agent={agent} clip="sit" scale={4} />
+          <PixelCharacter agent={agent} clip="sit" scale={3} />
         </span>
         <div className="min-w-0">
           <AgentStatusChip status={agent.status} />

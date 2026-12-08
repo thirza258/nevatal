@@ -39,27 +39,27 @@ export const STATUS_ICONS: Record<AgentStatus, string> = {
 };
 
 /**
- * Badge classes for the dark world surfaces. The icon and the text label next
+ * Badge classes for the hub's paper surfaces. The icon and the text label next
  * to every badge carry the status too, so colour is never the only signal.
  */
 export const STATUS_TONES: Record<AgentStatus, string> = {
-  idle: 'border-slate-600 bg-slate-700/80 text-slate-100',
-  starting: 'border-sky-700 bg-sky-900/70 text-sky-100',
-  working: 'border-emerald-700 bg-emerald-900/70 text-emerald-100',
-  paused: 'border-amber-700 bg-amber-900/70 text-amber-100',
-  completed: 'border-indigo-700 bg-indigo-900/70 text-indigo-100',
-  failed: 'border-rose-700 bg-rose-900/70 text-rose-100',
-  disconnected: 'border-slate-700 bg-slate-800/80 text-slate-400',
+  idle: 'border-ink/15 bg-paper-2 text-ink/70',
+  starting: 'border-sun bg-sun-soft text-ink',
+  working: 'border-cobalt/30 bg-cobalt/10 text-cobalt',
+  paused: 'border-sun bg-sun-soft text-ink',
+  completed: 'border-cobalt/30 bg-cobalt/10 text-cobalt',
+  failed: 'border-plum/30 bg-plum/10 text-plum',
+  disconnected: 'border-ink/10 bg-paper-2 text-ink/40',
 };
 
 export const STATUS_DOT_TONES: Record<AgentStatus, string> = {
-  idle: 'bg-slate-400',
-  starting: 'bg-sky-400 animate-pulse',
-  working: 'bg-emerald-400 animate-pulse',
-  paused: 'bg-amber-400',
-  completed: 'bg-indigo-400',
-  failed: 'bg-rose-400',
-  disconnected: 'bg-slate-600',
+  idle: 'bg-ink/30',
+  starting: 'bg-sun animate-pulse',
+  working: 'bg-cobalt animate-pulse',
+  paused: 'bg-sun',
+  completed: 'bg-cobalt',
+  failed: 'bg-plum',
+  disconnected: 'bg-ink/20',
 };
 
 export const CLIP_LABELS: Record<AgentClip, string> = {

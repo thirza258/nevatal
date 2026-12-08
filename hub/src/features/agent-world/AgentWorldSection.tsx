@@ -118,14 +118,14 @@ function OverviewCard({
       </dl>
       <ul className="agent-overview__legend">
         <li>
-          <span className="agent-status-dot bg-emerald-400" aria-hidden="true" /> Working at an
+          <span className="agent-status-dot bg-cobalt" aria-hidden="true" /> Working at an
           office desk
         </li>
         <li>
-          <span className="agent-status-dot bg-slate-400" aria-hidden="true" /> Sleeping at home
+          <span className="agent-status-dot bg-ink/30" aria-hidden="true" /> Sleeping at home
         </li>
         <li>
-          <span className="agent-status-dot bg-sky-400" aria-hidden="true" /> Walking between
+          <span className="agent-status-dot bg-sun" aria-hidden="true" /> Walking between
           buildings
         </li>
       </ul>
@@ -247,11 +247,18 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
   return (
     <section className="agent-world agent-world-section" aria-label="Nevatal agent world">
       <div className="agent-world-section__toolbar">
-        <div className="agent-world-section__stats">
-          <Stat label="Agents" value={agents.length} />
-          <Stat label="Active" value={active} />
-          <Stat label="Asleep" value={homeCount} />
-          <Stat label="At desks" value={officeCount} />
+        <div className="agent-world-section__toolbar-left">
+          <span className="agent-world-section__dots" aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </span>
+          <div className="agent-world-section__stats">
+            <Stat label="Agents" value={agents.length} />
+            <Stat label="Active" value={active} />
+            <Stat label="Asleep" value={homeCount} />
+            <Stat label="At desks" value={officeCount} />
+          </div>
         </div>
         <div className="agent-world-section__controls">
           <span

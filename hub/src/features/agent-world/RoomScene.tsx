@@ -139,12 +139,12 @@ function OfficeScene({ variant }: { variant: number }) {
   return (
     <>
       <rect x={0} y={0} width={160} height={96} fill={wall} />
-      <rect x={0} y={62} width={160} height={34} fill={ROOM_COLORS.metal} />
+      <rect x={0} y={62} width={160} height={34} fill={ROOM_COLORS.carpet} />
       {[70, 78, 86, 94].map((y) => (
-        <rect key={`carpet-${y}`} x={0} y={y} width={160} height={1} fill={ROOM_COLORS.slab} opacity={0.25} />
+        <rect key={`carpet-${y}`} x={0} y={y} width={160} height={1} fill={ROOM_COLORS.slab} opacity={0.1} />
       ))}
       {[20, 52, 84, 116, 148].map((x) => (
-        <rect key={`carpet-x-${x}`} x={x} y={62} width={1} height={34} fill={ROOM_COLORS.slab} opacity={0.18} />
+        <rect key={`carpet-x-${x}`} x={x} y={62} width={1} height={34} fill={ROOM_COLORS.slab} opacity={0.08} />
       ))}
       <rect x={0} y={59} width={160} height={3} fill={ROOM_COLORS.slabLight} />
       <rect x={0} y={0} width={160} height={3} fill={ROOM_COLORS.slabLight} opacity={0.6} />

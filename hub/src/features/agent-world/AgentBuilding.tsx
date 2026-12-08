@@ -68,13 +68,7 @@ function AgentBuilding({
       className={`agent-building agent-building--${kind}`}
       aria-label={BUILDING_LABELS[kind]}
     >
-      {!compact && (
-        <div className="agent-building__roof" aria-hidden="true">
-          <span className="agent-building__roof-light" />
-          <span className="agent-building__roof-light" />
-          <span className="agent-building__roof-light" />
-        </div>
-      )}
+      {!compact && <div className="agent-building__roof" aria-hidden="true" />}
 
       {!compact && (
         <div className="agent-building__floors-nav" aria-label={`${BUILDING_LABELS[kind]} floor navigation`}>
