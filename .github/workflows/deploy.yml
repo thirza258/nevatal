@@ -142,12 +142,14 @@ jobs:
 
       - name: Copy deploy script to the server
         run: |
-          sshpass -p "${{ secrets.SSH_PASSWORD }}" scp \
+          # Stream the script over SSH instead of scp: the Cloudflare Access
+          # SSH proxy does not reliably support the SFTP subsystem scp needs.
+          sshpass -p "${{ secrets.SSH_PASSWORD }}" ssh \
             -o StrictHostKeyChecking=no \
             -o ServerAliveInterval=30 \
             -o ServerAliveCountMax=5 \
             -o ProxyCommand="/usr/bin/cloudflared access ssh --hostname %h --id ${{ secrets.CF_CLIENT_ID }} --secret ${{ secrets.CF_CLIENT_SECRET }}" \
-            deploy.sh ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}:deploy.sh
+            ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} 'cat > deploy.sh' < deploy.sh
 
       - name: Deploy via SSH
         run: |
