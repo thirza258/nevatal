@@ -202,7 +202,6 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
             <Stat label="Agents" value={agents.length} />
             <Stat label="Active" value={active} />
             <Stat label="Asleep" value={homeCount} />
-            <Stat label="At desks" value={officeCount} />
           </div>
         </div>
         <div className="agent-world-section__controls">
@@ -229,12 +228,6 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
           </button>
         </div>
       </div>
-
-      {settings.preview && (
-        <p className="agent-banner agent-world-section__banner" role="status">
-          Preview mode: sample agents are shown for inspection and are not live execution data.
-        </p>
-      )}
 
       {agents.length === 0 && (
         <div className="agent-world-section__notice" role="status">
@@ -309,11 +302,6 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
         onSelectAgent={selectAgent}
         placeFor={placeFor}
       />
-
-      <p className="agent-world-section__footnote">
-        Every character and room label is keyboard-selectable, status is written as text as well
-        as colour, and motion follows your reduced-motion preference.
-      </p>
     </section>
   );
 }

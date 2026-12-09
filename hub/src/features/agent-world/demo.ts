@@ -43,7 +43,6 @@ const PALETTES = ['ember', 'ocean', 'moss', 'dusk', 'sand', 'rose', 'slate', 'mi
 type PreviewStatus = 'working' | 'paused' | 'idle' | 'failed' | 'disconnected';
 
 interface PreviewOverride {
-  status: PreviewStatus;
   task: string;
   palette: string;
   accessory?: Accessory;
@@ -78,7 +77,6 @@ interface PreviewProfile {
  */
 const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
   'ai-hub': {
-    status: 'working',
     task: 'Polish the streaming response cards',
     palette: 'ember',
     accessory: 'headphones',
@@ -86,14 +84,12 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 11,
   },
   chattydesk: {
-    status: 'working',
     task: 'Unify the provider picker',
     palette: 'ocean',
     progress: 0.42,
     startedMinutesAgo: 18,
   },
   recommendica: {
-    status: 'paused',
     task: 'Evaluate the citation ranker',
     palette: 'moss',
     accessory: 'glasses',
@@ -101,14 +97,12 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 24,
   },
   noelle: {
-    status: 'working',
     task: 'Profile local models on the test rig',
     palette: 'sand',
     progress: 0.28,
     startedMinutesAgo: 9,
   },
   ragreader: {
-    status: 'idle',
     task: 'Compare the hybrid retrieval runs',
     palette: 'dusk',
     accessory: 'glasses',
@@ -116,21 +110,18 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 46,
   },
   'crag-multihop': {
-    status: 'working',
     task: 'Add a reranking ablation',
     palette: 'slate',
     progress: 0.61,
     startedMinutesAgo: 33,
   },
   divinityai: {
-    status: 'idle',
     task: 'Index the new hadith collection',
     palette: 'rose',
     completedMinutesAgo: 160,
     durationMinutes: 38,
   },
   'furina-ml': {
-    status: 'working',
     task: 'Tune the gradient boosting grid',
     palette: 'mint',
     accessory: 'headphones',
@@ -138,7 +129,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 15,
   },
   'mock-interview': {
-    status: 'failed',
     task: 'Generate the scoring rubric',
     palette: 'ember',
     accessory: 'glasses',
@@ -147,7 +137,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     error: 'The rubric generator returned malformed JSON',
   },
   quanta: {
-    status: 'paused',
     task: 'Backtest the mean-reversion bot',
     palette: 'sand',
     accessory: 'glasses',
@@ -155,21 +144,18 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 41,
   },
   voltquest: {
-    status: 'idle',
     task: 'Record the logic-gate lab',
     palette: 'moss',
     completedMinutesAgo: 210,
     durationMinutes: 34,
   },
   leetbug: {
-    status: 'working',
     task: 'Expand the Rust test cases',
     palette: 'ocean',
     progress: 0.52,
     startedMinutesAgo: 21,
   },
   decalove: {
-    status: 'working',
     task: 'Draft the chapter-two scene',
     palette: 'dusk',
     accessory: 'headphones',
@@ -177,14 +163,12 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 12,
   },
   'english-practice': {
-    status: 'idle',
     task: 'Review the band-8 writing rubric',
     palette: 'rose',
     completedMinutesAgo: 75,
     durationMinutes: 29,
   },
   'gemini-japanese': {
-    status: 'working',
     task: 'Proofread the N3 listening set',
     palette: 'mint',
     accessory: 'headphones',
@@ -192,20 +176,17 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 27,
   },
   'adcontrol-learning': {
-    status: 'disconnected',
     task: 'Draft the GEO course outline',
     palette: 'slate',
   },
   'nevatal-cloud': {
     // cloud.nevatal.id is live on weekends only; a weekday check returns 530.
-    status: 'idle',
     task: 'Ship the billing bridge',
     palette: 'ember',
     completedMinutesAgo: 3 * 24 * 60,
     durationMinutes: 180,
   },
   'sdg-country-profiles': {
-    status: 'idle',
     task: 'Refresh the World Bank indicators',
     palette: 'ocean',
     accessory: 'glasses',
@@ -213,28 +194,24 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 41,
   },
   'uptime-medics': {
-    status: 'working',
     task: 'Tighten the alert backoff',
     palette: 'sand',
     progress: 0.44,
     startedMinutesAgo: 14,
   },
   'url-shortener': {
-    status: 'idle',
     task: 'Audit the click analytics',
     palette: 'moss',
     completedMinutesAgo: 58,
     durationMinutes: 23,
   },
   webisaurus: {
-    status: 'paused',
     task: 'Add the Zig comparison',
     palette: 'dusk',
     progress: 0.31,
     startedMinutesAgo: 37,
   },
   genshinwallcraft: {
-    status: 'failed',
     task: 'Rebuild the wallpaper pipeline',
     palette: 'slate',
     completedMinutesAgo: 180,
@@ -242,7 +219,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     error: 'FFmpeg reported a missing codec',
   },
   'literal-storyboard': {
-    status: 'working',
     task: 'Route the storyteller fallback',
     palette: 'rose',
     accessory: 'headphones',
@@ -250,7 +226,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 23,
   },
   videotex: {
-    status: 'disconnected',
     task: 'Recover the transcoding queue',
     palette: 'mint',
   },
@@ -270,13 +245,43 @@ function agentNameFor(projectName: string): string {
   return projectName.length <= MAX_AGENT_NAME_LENGTH ? projectName : 'Nevatal...';
 }
 
+/**
+ * The preview has no runtime, so each non-pinned agent picks a status at
+ * random. Weighting duplicates keeps the world mostly busy without making the
+ * status distribution look uniform.
+ */
+const PREVIEW_STATUS_WEIGHTS: PreviewStatus[] = [
+  'working',
+  'working',
+  'working',
+  'paused',
+  'idle',
+  'idle',
+  'failed',
+  'disconnected',
+];
+
+/** cloud.nevatal.id is weekend-only; keep it idle even in random preview data. */
+const PINNED_PREVIEW_STATUS: Record<string, PreviewStatus> = {
+  'nevatal-cloud': 'idle',
+};
+
+function randomPreviewStatus(): PreviewStatus {
+  return PREVIEW_STATUS_WEIGHTS[Math.floor(Math.random() * PREVIEW_STATUS_WEIGHTS.length)];
+}
+
+function jitterProgress(value: number): number {
+  const jittered = value + (Math.random() - 0.5) * 0.2;
+  return Math.round(Math.min(0.95, Math.max(0.05, jittered)) * 100) / 100;
+}
+
 function previewProfileFor(project: Project, index: number): PreviewProfile {
   const override = PREVIEW_OVERRIDES[project.slug];
   return {
     slug: project.slug,
     // A project without a curated persona still gets a visible, honest entry.
     name: agentNameFor(project.name),
-    status: override?.status ?? 'idle',
+    status: PINNED_PREVIEW_STATUS[project.slug] ?? randomPreviewStatus(),
     task: override?.task ?? `Review ${project.name}`,
     palette: override?.palette ?? PALETTES[index % PALETTES.length],
     accessory: override?.accessory ?? 'none',
@@ -313,7 +318,7 @@ function buildAgent(profile: PreviewProfile, project: Project, index: number): A
   };
 
   if (profile.status === 'working' || profile.status === 'paused') {
-    const startedOffset = -profile.startedMinutesAgo * MINUTE_MS;
+    const startedOffset = -(profile.startedMinutesAgo + Math.floor(Math.random() * 9)) * MINUTE_MS;
     const recentActivity: ActivityRecord[] = [
       activity(
         `preview-${profile.slug}-started`,
@@ -335,7 +340,7 @@ function buildAgent(profile: PreviewProfile, project: Project, index: number): A
       id: `exec-${profile.slug}-1`,
       task: profile.task,
       projectId: projectRecord.id,
-      progress: profile.progress,
+      progress: jitterProgress(profile.progress),
       startedAt: iso(startedOffset),
     };
 

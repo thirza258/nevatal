@@ -113,10 +113,6 @@
   text-transform: uppercase;
 }
 
-.agent-world-section__banner {
-  margin: 12px 0 0;
-}
-
 .agent-world-section__notice {
   display: flex;
   flex-wrap: wrap;
@@ -180,15 +176,6 @@
 
 .agent-world-aside {
   min-width: 0;
-}
-
-.agent-world-section__footnote {
-  margin: 16px 0 0;
-  border-top: 1px solid var(--aw-line);
-  padding-top: 9px;
-  color: rgba(11, 11, 13, 0.58);
-  font-size: 9.5px;
-  line-height: 1.5;
 }
 
 .agent-icon-button:focus-visible,
@@ -1093,15 +1080,6 @@
 }
 
 /* Shared banner --------------------------------------------------------- */
-
-.agent-banner {
-  border: 1px dashed #ffc700;
-  border-radius: 4px;
-  padding: 6px 9px;
-  background: #fff3c2;
-  color: #0b0b0d;
-  font-size: 10.5px;
-}
 
 .agent-roster {
   margin-top: 16px;

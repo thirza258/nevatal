@@ -135,7 +135,6 @@ describe('agent world section', () => {
     expect(
       screen.getByRole('button', { name: /Maya, Working, typing, in Desk 1A/ }),
     ).toBeTruthy();
-    expect(screen.getByText(/Preview mode: sample agents/)).toBeTruthy();
     expect(screen.getAllByText('Active').length).toBeGreaterThan(0);
     expect(screen.getAllByText('Asleep').length).toBeGreaterThan(0);
   });
