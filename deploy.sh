@@ -91,7 +91,7 @@ services:
     restart: unless-stopped
 
   backend:
-    image: ${DOCKER_USERNAME}/nevatal-backend:${IMAGE_TAG}
+    image: ${DOCKER_USERNAME}/nevatal-backend:\${IMAGE_TAG}
     container_name: nevatal_backend
     command: /app/entrypoint.sh
     environment:
@@ -133,7 +133,7 @@ services:
     restart: unless-stopped
 
   frontend:
-    image: ${DOCKER_USERNAME}/nevatal-frontend:${IMAGE_TAG}
+    image: ${DOCKER_USERNAME}/nevatal-frontend:\${IMAGE_TAG}
     container_name: nevatal_frontend
     ports:
       - "5176:80"
@@ -145,7 +145,7 @@ services:
   # API from the browser, so it has no backend dependency. Point the public
   # hostname at this port at the tunnel when switching over from WordPress.
   hub:
-    image: ${DOCKER_USERNAME}/nevatal-hub:${IMAGE_TAG}
+    image: ${DOCKER_USERNAME}/nevatal-hub:\${IMAGE_TAG}
     container_name: nevatal_hub
     ports:
       - "5181:80"
