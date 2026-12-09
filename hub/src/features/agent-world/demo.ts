@@ -215,11 +215,12 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
   },
   'nevatal-cloud': {
     name: 'Amara',
-    status: 'working',
+    // cloud.nevatal.id is live on weekends only; a weekday check returns 530.
+    status: 'idle',
     task: 'Ship the billing bridge',
     palette: 'ember',
-    progress: 0.58,
-    startedMinutesAgo: 19,
+    completedMinutesAgo: 3 * 24 * 60,
+    durationMinutes: 180,
   },
   'sdg-country-profiles': {
     name: 'Theo',
@@ -408,15 +409,59 @@ function buildAgent(profile: PreviewProfile, project: Project, index: number): A
   };
 }
 
+/**
+ * The public hub is not part of the project catalogue, but it is still part of
+ * the studio. Keep one profile for the site itself so the Agent World shows the
+ * hub alongside the projects it links to.
+ */
+const HUB_PROJECT: ProjectRecord = {
+  id: 'project-nevatal-hub',
+  name: 'Nevatal Hub',
+  url: 'https://nevatal.id',
+};
+
+function buildHubAgent(): AgentRecord {
+  const startedOffset = -7 * MINUTE_MS;
+  return {
+    id: 'agent-nevatal-hub',
+    name: 'Noor',
+    provider: 'claude',
+    profileId: 'hub-maintainer',
+    appearance: { palette: 'dusk', accessory: 'glasses' },
+    project: HUB_PROJECT,
+    status: 'working',
+    location: 'office',
+    currentExecution: {
+      id: 'exec-nevatal-hub-1',
+      task: 'Polish the Agent World section',
+      projectId: HUB_PROJECT.id,
+      progress: 0.62,
+      startedAt: iso(startedOffset),
+    },
+    recentActivity: [
+      activity(
+        'preview-nevatal-hub-started',
+        'Noor started polishing the Agent World section.',
+        startedOffset,
+      ),
+    ],
+    registeredAt: iso(-12 * DAY_MS),
+    updatedAt: iso(-MINUTE_MS),
+  };
+}
+
 export function createDemoSnapshot(): AgentSnapshot {
-  const agents = PROJECTS.map((project, index) =>
-    buildAgent(previewProfileFor(project, index), project, index),
-  );
+  const agents = [
+    ...PROJECTS.map((project, index) =>
+      buildAgent(previewProfileFor(project, index), project, index),
+    ),
+    buildHubAgent(),
+  ];
 
   return {
     version: 1,
     generatedAt: iso(),
-    projects: PROJECTS.map(projectRecordFor),
+    projects: [...PROJECTS.map(projectRecordFor), HUB_PROJECT],
     agents,
   };
 }
@@ -433,19 +478,25 @@ type Emit = (type: AgentEventType, agentId: string, options?: EmitOptions) => vo
 
 const script: Step[] = [
   (emit) => {
+    emit('agent.execution.progress', 'agent-nevatal-hub', {
+      execution: { id: 'exec-nevatal-hub-1', task: 'Polish the Agent World section', progress: 0.8 },
+      message: 'Noor is polishing the Agent World section.',
+    });
+  },
+  (emit) => {
     emit('agent.execution.progress', 'agent-ai-hub', {
       execution: { id: 'exec-ai-hub-1', task: 'Polish the streaming response cards', progress: 0.62 },
       message: 'Maya is polishing the streaming response cards.',
     });
   },
   (emit) => {
-    emit('agent.execution.completed', 'agent-nevatal-cloud', {
-      execution: { id: 'exec-nevatal-cloud-1', task: 'Ship the billing bridge', completedAt: iso() },
-      message: 'Amara finished the billing bridge.',
+    emit('agent.execution.completed', 'agent-noelle', {
+      execution: { id: 'exec-noelle-1', task: 'Profile local models on the test rig', completedAt: iso() },
+      message: 'Tomas finished profiling the local models.',
     });
   },
   (emit) => {
-    emit('agent.idle', 'agent-nevatal-cloud');
+    emit('agent.idle', 'agent-noelle');
   },
   (emit) => {
     emit('agent.execution.progress', 'agent-recommendica', {

@@ -5,11 +5,12 @@ import { createDemoSnapshot } from './demo';
 describe('preview snapshot', () => {
   it('gives every project exactly one Claude profile', () => {
     const snapshot = createDemoSnapshot();
+    const expectedCount = PROJECTS.length + 1; // projects plus the hub itself
 
-    expect(snapshot.agents).toHaveLength(PROJECTS.length);
-    expect(snapshot.projects).toHaveLength(PROJECTS.length);
-    expect(new Set(snapshot.agents.map((agent) => agent.id)).size).toBe(PROJECTS.length);
-    expect(new Set(snapshot.agents.map((agent) => agent.profileId)).size).toBe(PROJECTS.length);
+    expect(snapshot.agents).toHaveLength(expectedCount);
+    expect(snapshot.projects).toHaveLength(expectedCount);
+    expect(new Set(snapshot.agents.map((agent) => agent.id)).size).toBe(expectedCount);
+    expect(new Set(snapshot.agents.map((agent) => agent.profileId)).size).toBe(expectedCount);
 
     for (const project of PROJECTS) {
       const projectId = `project-${project.slug}`;
@@ -21,6 +22,16 @@ describe('preview snapshot', () => {
       expect(agent?.project?.name).toBe(project.name);
       expect(snapshot.projects.some((entry) => entry.id === projectId)).toBe(true);
     }
+
+    const hub = snapshot.agents.find((entry) => entry.id === 'agent-nevatal-hub');
+    expect(hub).toBeDefined();
+    expect(hub?.provider).toBe('claude');
+    expect(hub?.profileId).toBe('hub-maintainer');
+    expect(hub?.project).toEqual({
+      id: 'project-nevatal-hub',
+      name: 'Nevatal Hub',
+      url: 'https://nevatal.id',
+    });
   });
 
   it('keeps every execution tied to its agent project', () => {
