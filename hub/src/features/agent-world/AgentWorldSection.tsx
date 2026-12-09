@@ -17,8 +17,8 @@ import {
   SOURCE_LABELS,
   countActive,
 } from './presentation';
-import { slotByIndex } from './layout';
-import { agentForSlot } from './assignments';
+import { buildLayouts, slotByIndex } from './layout';
+import { agentForSlot, assignAll } from './assignments';
 import AgentBuilding from './AgentBuilding';
 import AgentDetailsPanel from './AgentDetailsPanel';
 import AgentWorldSettings from './AgentWorldSettings';
@@ -84,9 +84,39 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
   const [selectedAgentId, setSelectedAgentId] = useState<string | undefined>();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const asideRef = useRef<HTMLElement | null>(null);
-  const { agents, state, layouts, assignments, settings, reducedMotion } = world;
+  const { agents, state, assignments, settings, reducedMotion } = world;
 
   const selectedAgent = selectedAgentId ? state.agents[selectedAgentId] : undefined;
+
+  // Opening an agent's details narrows the buildings. Drop to two bays per
+  // floor so the rooms stay close to their full-width size, and derive the
+  // placement for that temporary layout. The settings panel keeps the real
+  // density so its controls match the stored value.
+  const detailOpen = Boolean(selectedAgent);
+  const displaySettings = useMemo(
+    () => ({
+      ...settings,
+      apartmentsPerFloor: detailOpen
+        ? Math.min(settings.apartmentsPerFloor, 2)
+        : settings.apartmentsPerFloor,
+      desksPerFloor: detailOpen ? Math.min(settings.desksPerFloor, 2) : settings.desksPerFloor,
+    }),
+    [settings, detailOpen],
+  );
+  const displayLayouts = useMemo(
+    () => buildLayouts(state.order.length, displaySettings),
+    [state.order.length, displaySettings],
+  );
+  const displayAssignments = useMemo(
+    () =>
+      assignAll(state.order, assignments, displayLayouts.apartment, displayLayouts.office)
+        .assignments,
+    [state.order, assignments, displayLayouts],
+  );
+  const displayWorld = useMemo(
+    () => ({ ...world, layouts: displayLayouts, assignments: displayAssignments }),
+    [world, displayLayouts, displayAssignments],
+  );
 
   useEffect(() => {
     if (selectedAgentId && !state.agents[selectedAgentId]) setSelectedAgentId(undefined);
@@ -98,7 +128,7 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
   };
 
   const selectRoom = (slot: RoomSlot, building: BuildingKind) => {
-    const map = building === 'apartment' ? assignments.apartments : assignments.desks;
+    const map = building === 'apartment' ? displayAssignments.apartments : displayAssignments.desks;
     const agentId = agentForSlot(map, slot.index);
     if (agentId) selectAgent(agentId);
   };
@@ -168,10 +198,10 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
   const placeFor = (agent: AgentRecord) => {
     const visual = state.visual[agent.id];
     if (visual?.location === 'office') {
-      return `Desk ${slotByIndex(layouts.office, assignments.desks[agent.id])?.label ?? '—'}`;
+      return `Desk ${slotByIndex(displayLayouts.office, displayAssignments.desks[agent.id])?.label ?? '—'}`;
     }
     if (visual?.location === 'commuting') return 'In transit';
-    return `Apartment ${slotByIndex(layouts.apartment, assignments.apartments[agent.id])?.label ?? '—'}`;
+    return `Apartment ${slotByIndex(displayLayouts.apartment, displayAssignments.apartments[agent.id])?.label ?? '—'}`;
   };
 
   const aside = settingsOpen ? (
@@ -181,9 +211,11 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
       agent={selectedAgent}
       visual={state.visual[selectedAgent.id]}
       apartmentLabel={
-        slotByIndex(layouts.apartment, assignments.apartments[selectedAgent.id])?.label
+        slotByIndex(displayLayouts.apartment, displayAssignments.apartments[selectedAgent.id])
+          ?.label
       }
-      deskLabel={slotByIndex(layouts.office, assignments.desks[selectedAgent.id])?.label}
+      deskLabel={slotByIndex(displayLayouts.office, displayAssignments.desks[selectedAgent.id])
+        ?.label}
       onClose={clearSelection}
       variant="expanded"
     />
@@ -269,9 +301,9 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
       <div className={`agent-world-layout${aside ? ' agent-world-layout--with-aside' : ''}`}>
         <div className="min-w-0">
           <TransitLane commuters={commuters} compact={false} onSelectAgent={selectAgent} />
-          <div className="agent-world-grid">
+          <div className={`agent-world-grid${detailOpen ? ' agent-world-grid--detail' : ''}`}>
             <BuildingPanel
-              world={world}
+              world={displayWorld}
               kind="apartment"
               count={homeCount}
               selectedAgentId={selectedAgentId}
@@ -279,7 +311,7 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
               onSelectRoom={selectRoom}
             />
             <BuildingPanel
-              world={world}
+              world={displayWorld}
               kind="office"
               count={officeCount}
               selectedAgentId={selectedAgentId}
@@ -291,7 +323,7 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
 
         {aside && (
           <aside ref={asideRef} className="agent-world-aside">
-            {aside}
+            <div className="agent-world-aside__inner">{aside}</div>
           </aside>
         )}
       </div>
