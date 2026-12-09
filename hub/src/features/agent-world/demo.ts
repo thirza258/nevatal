@@ -43,7 +43,6 @@ const PALETTES = ['ember', 'ocean', 'moss', 'dusk', 'sand', 'rose', 'slate', 'mi
 type PreviewStatus = 'working' | 'paused' | 'idle' | 'failed' | 'disconnected';
 
 interface PreviewOverride {
-  name: string;
   status: PreviewStatus;
   task: string;
   palette: string;
@@ -79,7 +78,6 @@ interface PreviewProfile {
  */
 const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
   'ai-hub': {
-    name: 'Maya',
     status: 'working',
     task: 'Polish the streaming response cards',
     palette: 'ember',
@@ -88,7 +86,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 11,
   },
   chattydesk: {
-    name: 'Kenji',
     status: 'working',
     task: 'Unify the provider picker',
     palette: 'ocean',
@@ -96,7 +93,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 18,
   },
   recommendica: {
-    name: 'Priya',
     status: 'paused',
     task: 'Evaluate the citation ranker',
     palette: 'moss',
@@ -105,7 +101,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 24,
   },
   noelle: {
-    name: 'Tomas',
     status: 'working',
     task: 'Profile local models on the test rig',
     palette: 'sand',
@@ -113,7 +108,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 9,
   },
   ragreader: {
-    name: 'Noor',
     status: 'idle',
     task: 'Compare the hybrid retrieval runs',
     palette: 'dusk',
@@ -122,7 +116,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 46,
   },
   'crag-multihop': {
-    name: 'Ilya',
     status: 'working',
     task: 'Add a reranking ablation',
     palette: 'slate',
@@ -130,7 +123,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 33,
   },
   divinityai: {
-    name: 'Ada',
     status: 'idle',
     task: 'Index the new hadith collection',
     palette: 'rose',
@@ -138,7 +130,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 38,
   },
   'furina-ml': {
-    name: 'Sora',
     status: 'working',
     task: 'Tune the gradient boosting grid',
     palette: 'mint',
@@ -147,7 +138,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 15,
   },
   'mock-interview': {
-    name: 'Lena',
     status: 'failed',
     task: 'Generate the scoring rubric',
     palette: 'ember',
@@ -157,7 +147,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     error: 'The rubric generator returned malformed JSON',
   },
   quanta: {
-    name: 'Omar',
     status: 'paused',
     task: 'Backtest the mean-reversion bot',
     palette: 'sand',
@@ -166,7 +155,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 41,
   },
   voltquest: {
-    name: 'Mira',
     status: 'idle',
     task: 'Record the logic-gate lab',
     palette: 'moss',
@@ -174,7 +162,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 34,
   },
   leetbug: {
-    name: 'Elias',
     status: 'working',
     task: 'Expand the Rust test cases',
     palette: 'ocean',
@@ -182,7 +169,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 21,
   },
   decalove: {
-    name: 'Ravi',
     status: 'working',
     task: 'Draft the chapter-two scene',
     palette: 'dusk',
@@ -191,7 +177,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 12,
   },
   'english-practice': {
-    name: 'Yuki',
     status: 'idle',
     task: 'Review the band-8 writing rubric',
     palette: 'rose',
@@ -199,7 +184,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 29,
   },
   'gemini-japanese': {
-    name: 'Nia',
     status: 'working',
     task: 'Proofread the N3 listening set',
     palette: 'mint',
@@ -208,13 +192,11 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 27,
   },
   'adcontrol-learning': {
-    name: 'Sven',
     status: 'disconnected',
     task: 'Draft the GEO course outline',
     palette: 'slate',
   },
   'nevatal-cloud': {
-    name: 'Amara',
     // cloud.nevatal.id is live on weekends only; a weekday check returns 530.
     status: 'idle',
     task: 'Ship the billing bridge',
@@ -223,7 +205,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 180,
   },
   'sdg-country-profiles': {
-    name: 'Theo',
     status: 'idle',
     task: 'Refresh the World Bank indicators',
     palette: 'ocean',
@@ -232,7 +213,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 41,
   },
   'uptime-medics': {
-    name: 'Ines',
     status: 'working',
     task: 'Tighten the alert backoff',
     palette: 'sand',
@@ -240,7 +220,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 14,
   },
   'url-shortener': {
-    name: 'Kofi',
     status: 'idle',
     task: 'Audit the click analytics',
     palette: 'moss',
@@ -248,7 +227,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 23,
   },
   webisaurus: {
-    name: 'Zara',
     status: 'paused',
     task: 'Add the Zig comparison',
     palette: 'dusk',
@@ -256,7 +234,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 37,
   },
   genshinwallcraft: {
-    name: 'Luca',
     status: 'failed',
     task: 'Rebuild the wallpaper pipeline',
     palette: 'slate',
@@ -265,7 +242,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     error: 'FFmpeg reported a missing codec',
   },
   'literal-storyboard': {
-    name: 'Ayla',
     status: 'working',
     task: 'Route the storyteller fallback',
     palette: 'rose',
@@ -274,7 +250,6 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     startedMinutesAgo: 23,
   },
   videotex: {
-    name: 'Mateo',
     status: 'disconnected',
     task: 'Recover the transcoding queue',
     palette: 'mint',
@@ -284,12 +259,23 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
 const now = () => Date.now();
 const iso = (offsetMs = 0) => new Date(now() + offsetMs).toISOString();
 
+/**
+ * Project names double as agent names. Long names do not fit the room tag, so
+ * they fall back to the studio name with an ellipsis; the roster and details
+ * still carry the full project name.
+ */
+const MAX_AGENT_NAME_LENGTH = 16;
+
+function agentNameFor(projectName: string): string {
+  return projectName.length <= MAX_AGENT_NAME_LENGTH ? projectName : 'Nevatal...';
+}
+
 function previewProfileFor(project: Project, index: number): PreviewProfile {
   const override = PREVIEW_OVERRIDES[project.slug];
   return {
     slug: project.slug,
     // A project without a curated persona still gets a visible, honest entry.
-    name: override?.name ?? project.name,
+    name: agentNameFor(project.name),
     status: override?.status ?? 'idle',
     task: override?.task ?? `Review ${project.name}`,
     palette: override?.palette ?? PALETTES[index % PALETTES.length],
@@ -424,7 +410,7 @@ function buildHubAgent(): AgentRecord {
   const startedOffset = -7 * MINUTE_MS;
   return {
     id: 'agent-nevatal-hub',
-    name: 'Noor',
+    name: agentNameFor(HUB_PROJECT.name),
     provider: 'claude',
     profileId: 'hub-maintainer',
     appearance: { palette: 'dusk', accessory: 'glasses' },
@@ -441,7 +427,7 @@ function buildHubAgent(): AgentRecord {
     recentActivity: [
       activity(
         'preview-nevatal-hub-started',
-        'Noor started polishing the Agent World section.',
+        'Nevatal Hub started polishing the Agent World section.',
         startedOffset,
       ),
     ],
@@ -480,19 +466,19 @@ const script: Step[] = [
   (emit) => {
     emit('agent.execution.progress', 'agent-nevatal-hub', {
       execution: { id: 'exec-nevatal-hub-1', task: 'Polish the Agent World section', progress: 0.8 },
-      message: 'Noor is polishing the Agent World section.',
+      message: 'Nevatal Hub is polishing the Agent World section.',
     });
   },
   (emit) => {
     emit('agent.execution.progress', 'agent-ai-hub', {
       execution: { id: 'exec-ai-hub-1', task: 'Polish the streaming response cards', progress: 0.62 },
-      message: 'Maya is polishing the streaming response cards.',
+      message: 'Nevatal AI Hub is polishing the streaming response cards.',
     });
   },
   (emit) => {
     emit('agent.execution.completed', 'agent-noelle', {
       execution: { id: 'exec-noelle-1', task: 'Profile local models on the test rig', completedAt: iso() },
-      message: 'Tomas finished profiling the local models.',
+      message: 'Noelle finished profiling the local models.',
     });
   },
   (emit) => {
@@ -502,7 +488,7 @@ const script: Step[] = [
     emit('agent.execution.progress', 'agent-recommendica', {
       status: 'working',
       execution: { id: 'exec-recommendica-1', task: 'Evaluate the citation ranker', progress: 0.8 },
-      message: 'Priya resumed the citation ranker.',
+      message: 'Recommendica resumed the citation ranker.',
     });
   },
   (emit) => {

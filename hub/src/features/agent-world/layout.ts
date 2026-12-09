@@ -13,10 +13,10 @@ export const MIN_FLOORS = 2;
 export const MIN_ROOMS_PER_FLOOR = 1;
 export const MAX_ROOMS_PER_FLOOR = 4;
 export const DEFAULT_SETTINGS: AgentWorldSettings = {
-  apartmentsPerFloor: 2,
-  // Two desks per floor keeps each building legible beside the other; the
-  // settings panel can raise this to four for a denser office.
-  desksPerFloor: 2,
+  // Four bays per floor fill the width: eight rooms across the two buildings.
+  // Narrower rooms still fit the character because the sprite scales down.
+  apartmentsPerFloor: 4,
+  desksPerFloor: 4,
   extraApartmentFloors: 0,
   extraOfficeFloors: 0,
   preview: false,

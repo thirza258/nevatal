@@ -73,7 +73,13 @@ function makeWorld(over: {
   source?: AgentWorldState['source'];
 } = {}): AgentWorldApi {
   const agents = over.agents ?? [maya, kenji, tomas];
-  const settings = over.settings ?? { ...DEFAULT_SETTINGS, preview: true };
+  const settings = over.settings ?? {
+    ...DEFAULT_SETTINGS,
+    // Keep the fixture at two bays per floor so its room labels stay stable.
+    apartmentsPerFloor: 2,
+    desksPerFloor: 2,
+    preview: true,
+  };
   const state: AgentWorldState = {
     ...initialAgentWorldState(),
     agents: Object.fromEntries(agents.map((agent) => [agent.id, agent])),

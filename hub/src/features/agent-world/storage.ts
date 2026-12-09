@@ -56,9 +56,17 @@ function asRecord(value: unknown): Record<string, unknown> | undefined {
 export function loadSettings(): AgentWorldSettings {
   const stored = asRecord(readJson(STORAGE_KEYS.settings));
   if (!stored) return { ...DEFAULT_SETTINGS };
+
+  const apartments = Number(stored.apartmentsPerFloor ?? DEFAULT_SETTINGS.apartmentsPerFloor);
+  const desks = Number(stored.desksPerFloor ?? DEFAULT_SETTINGS.desksPerFloor);
+  // The first build defaulted to two bays per floor. Treat an untouched 2/2
+  // setting as "not chosen" so existing visitors see the new four-bay grid;
+  // an explicit 1/2, 3/2, etc. is kept.
+  const legacyDefaults = apartments === 2 && desks === 2;
+
   return normalizeSettings({
-    apartmentsPerFloor: Number(stored.apartmentsPerFloor ?? DEFAULT_SETTINGS.apartmentsPerFloor),
-    desksPerFloor: Number(stored.desksPerFloor ?? DEFAULT_SETTINGS.desksPerFloor),
+    apartmentsPerFloor: legacyDefaults ? DEFAULT_SETTINGS.apartmentsPerFloor : apartments,
+    desksPerFloor: legacyDefaults ? DEFAULT_SETTINGS.desksPerFloor : desks,
     extraApartmentFloors: Number(
       stored.extraApartmentFloors ?? DEFAULT_SETTINGS.extraApartmentFloors,
     ),

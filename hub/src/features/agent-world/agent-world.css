@@ -318,6 +318,26 @@
   overflow: hidden;
   border: 1px solid rgba(11, 11, 13, 0.18);
   background: #f6f5f1;
+  container-type: inline-size;
+}
+
+/* Four bays per floor make narrow rooms; scale the sprite down rather than
+   clipping it. The name tag and status dot stay at their readable size. */
+.agent-sprite-scale {
+  display: block;
+  transform-origin: 50% 100%;
+}
+
+@container (max-width: 130px) {
+  .agent-sprite-scale {
+    transform: scale(0.8);
+  }
+}
+
+@container (max-width: 100px) {
+  .agent-sprite-scale {
+    transform: scale(0.6);
+  }
 }
 
 .agent-room-scene {
@@ -433,8 +453,10 @@
   bottom: 100%;
   left: 50%;
   z-index: 2;
+  max-width: 92px;
   margin-bottom: 2px;
   transform: translateX(-50%);
+  overflow: hidden;
   border: 1px solid rgba(11, 11, 13, 0.15);
   border-radius: 2px;
   padding: 0 3px;
@@ -442,6 +464,7 @@
   color: #0b0b0d;
   font-size: 9px;
   line-height: 1.4;
+  text-overflow: ellipsis;
   white-space: nowrap;
   pointer-events: none;
 }

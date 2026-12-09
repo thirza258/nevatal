@@ -72,7 +72,9 @@ function AgentCharacter({
         className={`agent-status-dot ${STATUS_DOT_TONES[agent.status]}`}
         aria-hidden="true"
       />
-      <PixelCharacter agent={agent} clip={clip} scale={compact ? 2 : 4} />
+      <span className="agent-sprite-scale">
+        <PixelCharacter agent={agent} clip={clip} scale={compact ? 2 : 4} />
+      </span>
       {agent.status === 'failed' && (
         <span className="agent-alert" aria-hidden="true">
           !

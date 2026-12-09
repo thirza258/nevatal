@@ -34,6 +34,21 @@ describe('preview snapshot', () => {
     });
   });
 
+  it('names agents after their project, with a studio fallback for long names', () => {
+    const snapshot = createDemoSnapshot();
+    const byProject = (slug: string) =>
+      snapshot.agents.find((agent) => agent.project?.id === `project-${slug}`);
+
+    expect(byProject('chattydesk')?.name).toBe('ChattyDesk');
+    expect(byProject('ragreader')?.name).toBe('RAGReader');
+    expect(byProject('genshinwallcraft')?.name).toBe('GenshinWallCraft');
+    expect(byProject('english-practice')?.name).toBe('Nevatal...');
+    expect(byProject('url-shortener')?.name).toBe('Nevatal...');
+    expect(snapshot.agents.find((agent) => agent.id === 'agent-nevatal-hub')?.name).toBe(
+      'Nevatal Hub',
+    );
+  });
+
   it('keeps every execution tied to its agent project', () => {
     const snapshot = createDemoSnapshot();
 
