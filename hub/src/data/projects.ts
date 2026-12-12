@@ -128,6 +128,17 @@ export const PROJECTS: Project[] = [
     url: 'https://interview.nevatal.id',
   },
   {
+    name: 'PasalVA',
+    slug: 'pasalva',
+    tagline: 'Indonesian legal research, cited statute by statute.',
+    description:
+      'A legal intelligence workbench for Indonesian law: hierarchical LawRAG retrieval, a legal knowledge graph, multi-agent verification and the ILR-Bench evaluation — every opinion tied to the provisions it cites.',
+    category: 'AI & Research',
+    ai: true,
+    tags: ['FastAPI', 'RAG', 'Legal tech'],
+    url: 'https://law.nevatal.id',
+  },
+  {
     name: 'Quanta',
     slug: 'quanta',
     tagline: 'An investment learning workspace that runs.',
@@ -189,6 +200,16 @@ export const PROJECTS: Project[] = [
     category: 'Learning',
     tags: ['React', 'Education'],
     url: 'https://hira.nevatal.id',
+  },
+  {
+    name: 'Linghwa',
+    slug: 'linghwa',
+    tagline: 'A curriculum-first Mandarin academy, HSK 1–9.',
+    description:
+      'Twenty courses and 180 lessons across pinyin, characters, vocabulary, grammar, listening, speaking, reading and writing — with 25 mock exam formats, spaced repetition and teacher and admin studios.',
+    category: 'Learning',
+    tags: ['Angular', 'FastAPI', 'Education'],
+    url: 'https://linghwa.nevatal.id',
   },
   {
     name: 'AdControl Learning',
@@ -274,6 +295,26 @@ export const PROJECTS: Project[] = [
     ai: true,
     tags: ['OpenRouter', 'Games'],
     url: 'https://story.nevatal.id',
+  },
+  {
+    name: 'Endorbit',
+    slug: 'endorbit',
+    tagline: 'A guest-first marketplace where every purchase is a simulation.',
+    description:
+      'Publish listings, browse other sellers, fill a multi-seller cart and complete a realistic simulated checkout — with seller order management and verified reviews. No real money moves and nothing ships.',
+    category: 'Creative',
+    tags: ['Django', 'Marketplace', 'Simulation'],
+    url: 'https://endorbit.nevatal.id',
+  },
+  {
+    name: 'DinnerBits',
+    slug: 'dinnerbits',
+    tagline: 'A cozy pixel-art restaurant game about balancing six flavours.',
+    description:
+      'Read the dining room’s cravings, cook against the clock and grow a tiny kitchen into a neighbourhood favourite — with a deterministic flavour engine, employees, events and a leaderboard.',
+    category: 'Creative',
+    tags: ['React', 'Django', 'Game'],
+    url: 'https://dinnerbits.nevatal.id',
   },
   {
     name: 'VideoTex',

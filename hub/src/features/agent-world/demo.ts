@@ -136,6 +136,13 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     durationMinutes: 52,
     error: 'The rubric generator returned malformed JSON',
   },
+  pasalva: {
+    task: 'Re-verify the statute citations',
+    palette: 'rose',
+    accessory: 'glasses',
+    progress: 0.44,
+    startedMinutesAgo: 19,
+  },
   quanta: {
     task: 'Backtest the mean-reversion bot',
     palette: 'sand',
@@ -174,6 +181,13 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     accessory: 'headphones',
     progress: 0.68,
     startedMinutesAgo: 27,
+  },
+  linghwa: {
+    task: 'Proofread the HSK 4 listening set',
+    palette: 'mint',
+    accessory: 'headphones',
+    progress: 0.58,
+    startedMinutesAgo: 26,
   },
   'adcontrol-learning': {
     task: 'Draft the GEO course outline',
@@ -224,6 +238,18 @@ const PREVIEW_OVERRIDES: Record<string, PreviewOverride> = {
     accessory: 'headphones',
     progress: 0.73,
     startedMinutesAgo: 23,
+  },
+  endorbit: {
+    task: 'Stress-test the multi-seller checkout',
+    palette: 'ocean',
+    completedMinutesAgo: 84,
+    durationMinutes: 33,
+  },
+  dinnerbits: {
+    task: 'Balance the six-flavour engine',
+    palette: 'sand',
+    progress: 0.36,
+    startedMinutesAgo: 13,
   },
   videotex: {
     task: 'Recover the transcoding queue',

@@ -21,6 +21,26 @@ const TABS = [
   { id: 'screenshot', label: 'Screenshot', icon: ImageIcon },
 ] as const
 
+// These sites send `X-Frame-Options: DENY`/`SAMEORIGIN` or a CSP
+// `frame-ancestors` policy that forbids nevatal.id. Start them on the
+// screenshot so the dialog never shows the browser's "content is blocked"
+// frame; Live stays available for anyone who wants to try.
+const FRAME_BLOCKED = new Set([
+  'ai-hub',
+  'divinityai',
+  'adcontrol-learning',
+  'sdg-country-profiles',
+  'uptime-medics',
+  'nevatal-cloud',
+  'webisaurus',
+  'videotex',
+  'url-shortener',
+  'noelle',
+  'english-practice',
+  'linghwa',
+  'endorbit',
+])
+
 const ProjectPreview = ({
   project,
   url,
@@ -30,8 +50,7 @@ const ProjectPreview = ({
   url: string
   onClose: () => void
 }) => {
-  // english.nevatal.id sends X-Frame-Options: DENY, so start on the screenshot there.
-  const [tab, setTab] = useState<Tab>(project.slug === 'english-practice' ? 'screenshot' : 'live')
+  const [tab, setTab] = useState<Tab>(FRAME_BLOCKED.has(project.slug) ? 'screenshot' : 'live')
   const [liveReady, setLiveReady] = useState(false)
   const [liveTimedOut, setLiveTimedOut] = useState(false)
   const [shotMode, setShotMode] = useState<'local' | 'remote'>('local')

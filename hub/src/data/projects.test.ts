@@ -33,4 +33,19 @@ describe('project catalog', () => {
     expect(cloud?.demoUrl).toBe('https://demo.nevatal.id/')
     expect(cloud?.note).toContain('weekends')
   })
+
+  it('registers the newer studio projects on their live hosts', () => {
+    const live: Record<string, string> = {
+      pasalva: 'https://law.nevatal.id',
+      linghwa: 'https://linghwa.nevatal.id',
+      endorbit: 'https://endorbit.nevatal.id',
+      dinnerbits: 'https://dinnerbits.nevatal.id',
+    }
+
+    for (const [slug, url] of Object.entries(live)) {
+      const project = PROJECTS.find((entry) => entry.slug === slug)
+      expect(project, slug).toBeDefined()
+      expect(project?.url).toBe(url)
+    }
+  })
 })
