@@ -11,6 +11,7 @@ import type { AgentRecord } from './types';
 import { STATUS_DOT_TONES } from './presentation';
 import { groupAgentsByProject } from './services';
 import AgentStatusChip from './AgentStatusChip';
+import { useTranslation } from 'react-i18next';
 
 interface ProjectRosterProps {
   agents: AgentRecord[];
@@ -25,6 +26,7 @@ export default function ProjectRoster({
   onSelectAgent,
   placeFor,
 }: ProjectRosterProps) {
+  const { t } = useTranslation('agentWorld');
   const [open, setOpen] = useState(false);
   const panelId = useId();
   const { groups, unassigned } = useMemo(() => groupAgentsByProject(agents), [agents]);
@@ -46,7 +48,7 @@ export default function ProjectRoster({
   );
 
   return (
-    <section className="agent-roster" aria-label="Agents by project">
+    <section className="agent-roster" aria-label={t('agentsByProject')}>
       <button
         type="button"
         className="agent-roster__summary"
@@ -57,7 +59,7 @@ export default function ProjectRoster({
         <span className="agent-roster__chevron" aria-hidden="true">
           {open ? '▾' : '▸'}
         </span>
-        <span>Agents by project</span>
+        <span>{t('agentsByProject')}</span>
         <span className="agent-hint">
           {agents.length} {agents.length === 1 ? 'agent' : 'agents'} · {groups.length}{' '}
           {groups.length === 1 ? 'project' : 'projects'}
@@ -77,7 +79,7 @@ export default function ProjectRoster({
           ))}
           {unassigned.length > 0 && (
             <div className="agent-roster__group">
-              <h4>No project</h4>
+              <h4>{t('noProject')}</h4>
               <ul>{unassigned.map(row)}</ul>
             </div>
           )}

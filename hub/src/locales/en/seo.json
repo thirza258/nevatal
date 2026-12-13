@@ -1,0 +1,30 @@
+{
+  "home": {
+    "title": "Nevatal — Independent AI Studio by Thirza Ahmad Tsaqif",
+    "description": "Nevatal is an independent AI studio building AI workspaces, RAG tools, learning platforms and developer utilities."
+  },
+  "about": {
+    "title": "About — Nevatal",
+    "description": "Nevatal is an independent personal open-source software project developed in Indonesia."
+  },
+  "projects": {
+    "title": "Projects — Nevatal",
+    "description": "Explore Nevatal's live AI, learning, creative and developer projects."
+  },
+  "blog": {
+    "title": "Writing — Nevatal",
+    "description": "Technical articles, engineering notes and lessons from the Nevatal workshop."
+  },
+  "privacy": {
+    "title": "Privacy Policy — Nevatal",
+    "description": "Privacy policy for Nevatal, an independent personal open-source software project."
+  },
+  "terms": {
+    "title": "Terms of Service — Nevatal",
+    "description": "Terms of service for Nevatal's personal and educational software projects."
+  },
+  "notFound": {
+    "title": "Page not found — Nevatal",
+    "description": "This page could not be found. Explore the Nevatal portfolio or read the blog."
+  }
+}

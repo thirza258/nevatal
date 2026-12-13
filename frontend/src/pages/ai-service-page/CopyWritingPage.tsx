@@ -10,6 +10,7 @@ import {
   TextAreaField,
   type Option,
 } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 
 const CHANNELS: Option[] = [
   { value: 'a landing page hero section', label: 'Landing page' },
@@ -28,6 +29,7 @@ const TONES: Option[] = [
 ];
 
 const CopyWritingPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [product, setProduct] = useState('');
   const [goals, setGoals] = useState('');
   const [audience, setAudience] = useState('');
@@ -136,7 +138,7 @@ const CopyWritingPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Copywriting"
+      title={t('copywriting', { ns: 'tools' })}
       description="Generate marketing copy shaped for the channel it will run on — headline, subheadline, body, and call to action."
       onClear={handleClear}
       error={error}

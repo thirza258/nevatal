@@ -6,6 +6,7 @@ import InputPanel from '../../components/InputPanel';
 import ResultDisplay from '../../components/ResultDisplay';
 import TwoColumnLayout from '../../components/TwoColumnLayout';
 import { SelectField, SubmitButton, type Option } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 
 const DEPTHS: Option[] = [
   { value: 'overall', label: 'Overall sentiment' },
@@ -14,6 +15,7 @@ const DEPTHS: Option[] = [
 ];
 
 const SentimentPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [inputText, setInputText] = useState('');
   const [depth, setDepth] = useState(DEPTHS[0].value);
 
@@ -63,7 +65,7 @@ const SentimentPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Sentiment Analysis"
+      title={t('sentiment', { ns: 'tools' })}
       description="Judge the tone of feedback, reviews, or messages — overall, broken down by topic, or one verdict per line."
       onClear={handleClear}
       error={error}

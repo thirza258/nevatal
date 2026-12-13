@@ -1,5 +1,6 @@
 import React from 'react';
 import { useTheme } from '../context/ThemeContext';
+import { useTranslation } from 'react-i18next';
 
 interface PageLayoutProps {
   title: string;
@@ -28,6 +29,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({
   children,
 }) => {
   const { isChristmas } = useTheme();
+  const { t } = useTranslation('common');
 
   return (
     <div className="h-full overflow-y-auto flex flex-col gap-4 pb-2">
@@ -56,7 +58,7 @@ const PageLayout: React.FC<PageLayoutProps> = ({
               onClick={onClear}
               className="flex-shrink-0 px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 rounded-md text-gray-700 border border-gray-200"
             >
-              Clear
+              {t('clear')}
             </button>
           )}
         </div>

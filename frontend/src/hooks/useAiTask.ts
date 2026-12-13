@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { toApiError } from "../services/services";
+import i18n from "../i18n";
 
 /**
  * State for a single-result AI page: one request in flight at a time, with a
@@ -51,7 +52,7 @@ export function useAiTask() {
   const { run, ...state } = useAsyncTask("");
   const runText = useCallback(
     (task: () => Promise<string>) => run(async () => (
-      await task() || "The service returned an empty response."
+      await task() || i18n.t("emptyResponse", { defaultValue: "The service returned an empty response." })
     )),
     [run]
   );

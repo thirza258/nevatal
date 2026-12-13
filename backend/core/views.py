@@ -16,6 +16,8 @@ from datetime import timedelta
 from django.db.models import Count, Sum
 from django.db.models.functions import TruncDate
 from django.utils import timezone
+from django.conf import settings
+from core.localized_messages import localized_message
 from core.helper import (
     clear_api_key_cookie,
     encrypt_api_key,
@@ -52,6 +54,35 @@ from ai_service.tool_context import tool_instruction
 
 
 logger = logging.getLogger(__name__)
+
+
+class LocalePreferenceView(APIView):
+    """Persist the UI locale for anonymous sessions and emit it in the cookie."""
+
+    def post(self, request):
+        locale = str(request.data.get("locale", "")).strip().lower().replace("_", "-")
+        supported = {code.lower() for code, _name in settings.LANGUAGES}
+        if locale not in supported:
+            return Response({"error": localized_message(request, "unsupported_locale")}, status=400)
+        request.session["nevatal_locale"] = locale
+        response = Response({"locale": locale})
+        response.set_cookie(
+            "django_language",
+            locale,
+            max_age=365 * 24 * 60 * 60,
+            httponly=False,
+            samesite="Strict",
+            secure=not settings.DEBUG,
+        )
+        return response
+
+    def get(self, request):
+        locale = (
+            request.session.get("nevatal_locale")
+            or request.COOKIES.get("django_language")
+            or "en"
+        )
+        return Response({"locale": locale if locale in {code.lower() for code, _ in settings.LANGUAGES} else "en"})
 
 
 class PublicKeyView(APIView):
@@ -232,7 +263,7 @@ class PromptView(AIServiceMixin, APIView):
             )
         if not api_key:
             return Response(
-                {"error": "Authorization header is required."},
+                {"error": localized_message(request, "authorization_required")},
                 status=status.HTTP_401_UNAUTHORIZED
             )
 
@@ -283,7 +314,7 @@ class ExplainerView(APIView):
             )
         if not api_key:
             return Response(
-                {"error": "Authorization header is required."},
+                {"error": localized_message(request, "authorization_required")},
                 status=status.HTTP_401_UNAUTHORIZED
             )
         try:
@@ -332,7 +363,7 @@ class CodeGeneratorView(APIView):
             )
         if not api_key:
             return Response(
-                {"error": "Authorization header is required."},
+                {"error": localized_message(request, "authorization_required")},
                 status=status.HTTP_401_UNAUTHORIZED
             )
         try:
@@ -381,7 +412,7 @@ class CodeReviewerView(APIView):
             )
         if not api_key:
             return Response(
-                {"error": "Authorization header is required."},
+                {"error": localized_message(request, "authorization_required")},
                 status=status.HTTP_401_UNAUTHORIZED
             )
         try:
@@ -454,7 +485,7 @@ class HistoryView(APIView):
             api_key = resolve_api_key_from_request(request)
             if not api_key:
                 return Response(
-                    {"error": "Authorization header is required."},
+                    {"error": localized_message(request, "authorization_required")},
                     status=status.HTTP_401_UNAUTHORIZED
                 )
 
@@ -481,7 +512,7 @@ class HistoryView(APIView):
     def delete(self, request):
         api_key = resolve_api_key_from_request(request)
         if not api_key:
-            return Response({"error": "Authorization header is required."}, status=401)
+            return Response({"error": localized_message(request, "authorization_required")}, status=401)
         count = _erase_history(ChatRecord.objects.filter(
             api_key_hash=fingerprint_api_key(api_key), history_deleted=False,
         ))
@@ -492,19 +523,19 @@ class HistoryDetailView(APIView):
     def get(self, request, record_id):
         api_key = resolve_api_key_from_request(request)
         if not api_key:
-            return Response({"error": "Authorization header is required."}, status=401)
+            return Response({"error": localized_message(request, "authorization_required")}, status=401)
         record = _history_for_key(api_key).filter(pk=record_id).first()
         if record is None:
-            return Response({"error": "This saved exchange is no longer available."}, status=404)
+            return Response({"error": localized_message(request, "saved_exchange_missing")}, status=404)
         return Response({"status": 200, "message": "success", "data": _history_entry(record, full=True)})
 
     def delete(self, request, record_id):
         api_key = resolve_api_key_from_request(request)
         if not api_key:
-            return Response({"error": "Authorization header is required."}, status=401)
+            return Response({"error": localized_message(request, "authorization_required")}, status=401)
         count = _erase_history(_history_for_key(api_key).filter(pk=record_id))
         if not count:
-            return Response({"error": "This saved exchange is no longer available."}, status=404)
+            return Response({"error": localized_message(request, "saved_exchange_missing")}, status=404)
         return Response({"status": 200, "message": "success", "data": {"deleted": count}})
 
 
@@ -512,13 +543,13 @@ class HistoryReplyView(APIView):
     def post(self, request, record_id):
         api_key = resolve_api_key_from_request(request)
         if not api_key:
-            return Response({"error": "Authorization header is required."}, status=401)
+            return Response({"error": localized_message(request, "authorization_required")}, status=401)
         record = _history_for_key(api_key).filter(pk=record_id).first()
         if record is None:
-            return Response({"error": "This saved exchange is no longer available."}, status=404)
+            return Response({"error": localized_message(request, "saved_exchange_missing")}, status=404)
         prompt = request.data.get("prompt")
         if not isinstance(prompt, str) or not prompt.strip():
-            return Response({"error": "A reply is required."}, status=400)
+            return Response({"error": localized_message(request, "reply_required")}, status=400)
 
         conversation = normalize_conversation(resolve_conversation_from_request(request))
         if not conversation:
@@ -546,7 +577,7 @@ class HistoryReplyView(APIView):
             return Response({"status": 200, "message": "success", "data": text})
         except Exception:
             logger.exception("Could not reply to saved history")
-            return Response({"error": "Could not generate the reply. Please try again."}, status=500)
+            return Response({"error": localized_message(request, "reply_failed")}, status=500)
 
 
 def _slots_response(slots, active_index, message="success", http_status=status.HTTP_200_OK):

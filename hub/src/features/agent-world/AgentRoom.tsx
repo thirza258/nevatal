@@ -8,6 +8,7 @@ import { memo } from 'react';
 import type { AgentRecord, BuildingKind, RoomSlot, VisualState } from './types';
 import RoomScene from './RoomScene';
 import AgentCharacter from './AgentCharacter';
+import { useTranslation } from 'react-i18next';
 
 interface AgentRoomProps {
   kind: BuildingKind;
@@ -30,11 +31,14 @@ function AgentRoom({
   onSelectAgent,
   onSelectRoom,
 }: AgentRoomProps) {
-  const noun = kind === 'apartment' ? 'Apartment' : 'Desk';
+  const { t } = useTranslation('agentWorld');
+  const noun = kind === 'apartment'
+    ? t('apartmentPlace', { defaultValue: 'Apartment' })
+    : 'Desk';
   const placeLabel = `${noun} ${slot.label}`;
   const roomLabel = agent
     ? `${placeLabel}, occupied by ${agent.name}`
-    : `${placeLabel}, vacant`;
+    : `${placeLabel}, ${t('vacant')}`;
 
   return (
     <div
@@ -56,7 +60,7 @@ function AgentRoom({
           onSelect={onSelectAgent}
         />
       )}
-      {!agent && !compact && <span className="agent-vacant">vacant</span>}
+      {!agent && !compact && <span className="agent-vacant">{t('vacant')}</span>}
       {onSelectRoom ? (
         <button
           type="button"

@@ -57,6 +57,14 @@ describe('app shell', () => {
     expect(renderAt('/missing-page')).toContain('404')
   })
 
+  it.each(['zh-CN', 'ja', 'hi', 'id', 'es', 'ru', 'en'])(
+    'renders the localized %s route',
+    (locale) => {
+      const path = locale === 'en' ? '/about' : `/${locale}/about`
+      expect(renderAt(path)).toContain('Independent')
+    }
+  )
+
   it('keeps the excluded telenursing work out of the portfolio', () => {
     expect(renderAt('/projects').toLowerCase()).not.toContain('telenursing')
   })

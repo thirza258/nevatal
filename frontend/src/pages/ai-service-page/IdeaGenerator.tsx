@@ -13,6 +13,7 @@ import {
   TextField,
   type Option,
 } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 import type { OutputFormat } from '../../interface';
 
 const KINDS: Option[] = [
@@ -29,6 +30,7 @@ const KINDS: Option[] = [
  * genuinely different options rather than one polished answer.
  */
 const IdeaGeneratorPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [inputText, setInputText] = useState('');
   const [kind, setKind] = useState(KINDS[0].value);
   const [count, setCount] = useState(10);
@@ -92,7 +94,7 @@ const IdeaGeneratorPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Idea Generator"
+      title={t('ideas', { ns: 'tools' })}
       description="Brainstorm on demand: business ideas, project and product names, content topics or angles — a numbered list of distinct options, each with a line on why it could work."
       onClear={handleClear}
       error={error}

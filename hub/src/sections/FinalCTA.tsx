@@ -11,12 +11,14 @@ import { AI_HUB_URL } from '../lib/constants'
 import { useWide } from '../lib/hooks'
 import type { PolarShape } from '../lib/shapes'
 import { scrollToSection } from '../lib/scroll'
+import { useTranslation } from 'react-i18next'
 
 /**
  * The call to action lives inside one big yellow shape: it swells into place
  * as it scrolls up, turns slowly, and changes form under each button.
  */
 const FinalCTA = () => {
+  const { t } = useTranslation('marketing')
   const ref = useRef<HTMLDivElement>(null)
   const reduce = useReducedMotion()
   const wide = useWide()
@@ -41,15 +43,15 @@ const FinalCTA = () => {
 
           <div className="relative max-w-sm px-6 text-center md:max-w-md">
             <p className="eyebrow justify-center text-ink">
-              <Shape kind="sparkle" color="paper" className="h-4 w-4" /> Start here
+              <Shape kind="sparkle" color="paper" className="h-4 w-4" /> {t('ctaEyebrow')}
             </p>
             <Heading
-              text="Put the portfolio to work."
+              text={t('ctaTitle')}
               accent="work."
               className="mt-5 font-display text-[clamp(2.3rem,5vw,4rem)] font-semibold leading-[0.98] tracking-[-0.045em]"
             />
             <p className="mx-auto mt-5 max-w-xs text-ink/80 sm:max-w-sm">
-              Explore the products, experiment with the AI Hub, and discover what Nevatal is building.
+              {t('ctaBody')}
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Magnetic>
@@ -61,7 +63,7 @@ const FinalCTA = () => {
                   onMouseEnter={() => setShape('sparkle')}
                   onMouseLeave={() => setShape('blob')}
                 >
-                  Open the AI Hub <ArrowUpRight className="h-4 w-4" />
+                  {t('openHub')} <ArrowUpRight className="h-4 w-4" />
                 </a>
               </Magnetic>
               <Magnetic>
@@ -71,7 +73,7 @@ const FinalCTA = () => {
                   onMouseEnter={() => setShape('flower')}
                   onMouseLeave={() => setShape('blob')}
                 >
-                  See all projects <ArrowRight className="h-4 w-4" />
+                  {t('seeProjects')} <ArrowRight className="h-4 w-4" />
                 </Link>
               </Magnetic>
               <Magnetic>
@@ -82,7 +84,7 @@ const FinalCTA = () => {
                   onMouseEnter={() => setShape('circle')}
                   onMouseLeave={() => setShape('blob')}
                 >
-                  Explore ecosystem <ArrowDown className="h-4 w-4" />
+                  {t('exploreEcosystemShort')} <ArrowDown className="h-4 w-4" />
                 </button>
               </Magnetic>
             </div>

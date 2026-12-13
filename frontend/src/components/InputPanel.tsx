@@ -1,6 +1,7 @@
 import React from 'react';
 import { countWords } from '../utils/text';
 import TemplateLibrary from './TemplateLibrary';
+import { useTranslation } from 'react-i18next';
 
 interface InputPanelProps {
   value: string;
@@ -21,11 +22,12 @@ const InputPanel: React.FC<InputPanelProps> = ({
   value,
   onChange,
   placeholder = 'Enter your text here...',
-  title = 'Input',
+  title,
   disabled,
   controls,
   minHeight = 'min-h-[16rem]',
 }) => {
+  const { t } = useTranslation('common');
   const handlePaste = async () => {
     try {
       const text = await navigator.clipboard.readText();
@@ -39,7 +41,7 @@ const InputPanel: React.FC<InputPanelProps> = ({
     <div className="bg-white rounded-lg shadow-sm border border-gray-200 flex flex-col min-h-[20rem]">
       <div className="flex justify-between items-center px-4 py-2.5 border-b border-gray-200">
         <h2 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-          {title}
+          {title ?? t('input')}
         </h2>
         <div className="flex items-center gap-2">
           {/* Scoped to the current route, so each tool has its own prompts. */}
@@ -50,7 +52,7 @@ const InputPanel: React.FC<InputPanelProps> = ({
             className="px-2 py-1 text-sm bg-gray-100 hover:bg-gray-200 rounded-md text-gray-700"
             disabled={disabled}
           >
-            Paste
+            {t('paste')}
           </button>
         </div>
       </div>
@@ -70,8 +72,8 @@ const InputPanel: React.FC<InputPanelProps> = ({
       />
 
       <div className="px-4 py-2 text-xs text-gray-500 border-t border-gray-200 flex justify-between">
-        <span>{countWords(value)} words</span>
-        <span>{value.length} characters</span>
+        <span>{countWords(value)} {t('words')}</span>
+        <span>{value.length} {t('characters')}</span>
       </div>
     </div>
   );

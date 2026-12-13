@@ -11,6 +11,7 @@ import {
   SubmitButton,
   type Option,
 } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 
 const MODES: Option[] = [
   { value: 'spelling, grammar, and punctuation only, leaving the wording untouched', label: 'Spelling & grammar only' },
@@ -25,6 +26,7 @@ const VARIANTS: Option[] = [
 ];
 
 const ProofreaderPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [inputText, setInputText] = useState('');
   const [mode, setMode] = useState(MODES[1].value);
   const [variant, setVariant] = useState(VARIANTS[0].value);
@@ -93,7 +95,7 @@ const ProofreaderPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Proofreader"
+      title={t('proofreader', { ns: 'tools' })}
       description="Catch errors without losing your voice. Choose how deep the pass should go and get the corrected text back — optionally with every change explained."
       onClear={handleClear}
       error={error}

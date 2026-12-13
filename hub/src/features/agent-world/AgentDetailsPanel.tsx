@@ -11,8 +11,6 @@ import type { ReactNode } from 'react';
 import type { AgentRecord, VisualState } from './types';
 import {
   CLIP_LABELS,
-  LOCATION_LABELS,
-  STATUS_LABELS,
   formatClock,
   formatDuration,
   safeUrl,
@@ -21,6 +19,7 @@ import { characterColorsForAgent } from './palette';
 import { useNow } from './useAgentAnimation';
 import AgentStatusChip from './AgentStatusChip';
 import PixelCharacter from './PixelCharacter';
+import { useTranslation } from 'react-i18next';
 
 interface AgentDetailsPanelProps {
   agent: AgentRecord;
@@ -80,6 +79,7 @@ export default function AgentDetailsPanel({
   onClose,
   variant,
 }: AgentDetailsPanelProps) {
+  const { t } = useTranslation('agentWorld');
   const now = useNow(true);
   const colors = characterColorsForAgent(agent);
   const current = agent.currentExecution;
@@ -113,14 +113,14 @@ export default function AgentDetailsPanel({
     >
       <div className="agent-details__head">
         <div>
-          <p className="agent-eyebrow">Agent profile</p>
+          <p className="agent-eyebrow">{t('status')}</p>
           <h3 className="agent-details__name">{agent.name}</h3>
         </div>
         <button
           type="button"
           onClick={onClose}
           className="agent-icon-button"
-          aria-label="Close agent details"
+          aria-label={t('closeDetails')}
           autoFocus={variant === 'compact'}
         >
           ×
@@ -170,40 +170,40 @@ export default function AgentDetailsPanel({
 
       <dl className="agent-details__grid">
         <div>
-          <dt>Status</dt>
-          <dd>{STATUS_LABELS[agent.status]}</dd>
+          <dt>{t('status')}</dt>
+          <dd>{t(agent.status === 'working' ? 'working' : agent.status)}</dd>
         </div>
         <div>
-          <dt>Now</dt>
+          <dt>{t('now')}</dt>
           <dd>
             {place}
             {visual ? ` · ${CLIP_LABELS[visual.clip]}` : ''}
           </dd>
         </div>
         <div>
-          <dt>Location</dt>
-          <dd>{LOCATION_LABELS[location]}</dd>
+          <dt>{t('location')}</dt>
+          <dd>{location === 'apartment' ? t('apartment') : location === 'office' ? t('office') : t('inTransit')}</dd>
         </div>
         <div>
-          <dt>Placement</dt>
+          <dt>{t('placement')}</dt>
           <dd>
             Apartment {apartmentLabel ?? '—'} · Desk {deskLabel ?? '—'}
           </dd>
         </div>
         <div>
-          <dt>Project</dt>
+          <dt>{t('project')}</dt>
           <dd>{project?.name ?? current?.projectId ?? 'None reported'}</dd>
         </div>
         <div>
-          <dt>Running for</dt>
+          <dt>{t('runningFor')}</dt>
           <dd>{running ?? (lastDuration ? `Last run ${lastDuration}` : '—')}</dd>
         </div>
       </dl>
 
       {task && (
-        <section className="agent-details__section" aria-label="Current task">
+        <section className="agent-details__section" aria-label={t('currentTask')}>
           <div className="agent-details__section-head">
-            <h4>Current task</h4>
+            <h4>{t('currentTask')}</h4>
             {progress != null && <span className="agent-mono">{progress}%</span>}
           </div>
           <p className="agent-details__task">{task}</p>
@@ -220,7 +220,7 @@ export default function AgentDetailsPanel({
               <span className="agent-progress__fill" style={{ width: `${progress}%` }} />
             </div>
           ) : (
-            <p className="agent-hint">Progress is not reported by this runtime.</p>
+            <p className="agent-hint">{t('progressMissing')}</p>
           )}
         </section>
       )}
@@ -231,10 +231,10 @@ export default function AgentDetailsPanel({
         </p>
       )}
 
-      <section className="agent-details__section" aria-label="Recent activity">
-        <h4>Recent activity</h4>
+      <section className="agent-details__section" aria-label={t('recentActivity')}>
+        <h4>{t('recentActivity')}</h4>
         {activity.length === 0 ? (
-          <p className="agent-hint">No activity recorded yet.</p>
+          <p className="agent-hint">{t('noActivity')}</p>
         ) : (
           <ol className="agent-activity">
             {activity.map((entry) => (
@@ -260,10 +260,10 @@ export default function AgentDetailsPanel({
       )}
 
       <div className="agent-details__actions">
-        <ActionLink href={agent.conversationUrl}>Open conversation</ActionLink>
-        <ActionLink href={project?.url}>Open project</ActionLink>
-        <ActionLink href={current?.logsUrl ?? last?.logsUrl}>View execution logs</ActionLink>
-        <ActionLink href={agent.profileUrl}>Inspect profile settings</ActionLink>
+        <ActionLink href={agent.conversationUrl}>{t('openConversation')}</ActionLink>
+        <ActionLink href={project?.url}>{t('openProject')}</ActionLink>
+        <ActionLink href={current?.logsUrl ?? last?.logsUrl}>{t('viewLogs')}</ActionLink>
+        <ActionLink href={agent.profileUrl}>{t('inspectProfile')}</ActionLink>
       </div>
 
       <p className="agent-hint agent-details__privacy">

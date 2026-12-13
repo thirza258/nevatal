@@ -1,0 +1,9 @@
+{
+  "home": {"title": "Nevatal — Studio AI Mandiri oleh Thirza Ahmad Tsaqif", "description": "Nevatal adalah studio AI mandiri yang membangun ruang kerja AI, alat RAG, platform pembelajaran, dan utilitas pengembang."},
+  "about": {"title": "Tentang — Nevatal", "description": "Nevatal adalah proyek perangkat lunak sumber terbuka pribadi yang dikembangkan secara mandiri di Indonesia."},
+  "projects": {"title": "Proyek — Nevatal", "description": "Jelajahi proyek AI, pembelajaran, kreatif, dan pengembang Nevatal yang aktif."},
+  "blog": {"title": "Tulisan — Nevatal", "description": "Artikel teknis, catatan rekayasa, dan pembelajaran dari workshop Nevatal."},
+  "privacy": {"title": "Kebijakan Privasi — Nevatal", "description": "Kebijakan privasi untuk proyek perangkat lunak sumber terbuka pribadi Nevatal."},
+  "terms": {"title": "Ketentuan Layanan — Nevatal", "description": "Ketentuan layanan untuk proyek perangkat lunak pribadi dan edukasi Nevatal."},
+  "notFound": {"title": "Halaman tidak ditemukan — Nevatal", "description": "Halaman ini tidak dapat ditemukan. Jelajahi portofolio Nevatal atau baca tulisannya."}
+}

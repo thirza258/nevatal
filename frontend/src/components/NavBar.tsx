@@ -1,5 +1,8 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
+import { changeLocale, LANGUAGE_NAMES, LOCALES, resolveLocale } from '../i18n';
+import { TOOL_NAME_KEYS } from '../i18n';
 import { findToolByPath } from '../tools';
 import ModelPicker from './ModelPicker';
 import { useTheme } from '../context/ThemeContext';
@@ -21,13 +24,14 @@ const PROVIDER_LABELS: Record<string, string> = {
 
 const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSidebar }) => {
   const { pathname } = useLocation();
+  const { t, i18n } = useTranslation(['common', 'tools']);
   const activeTool = findToolByPath(pathname);
   const isAboutPage = pathname === '/about';
   const { isChristmas } = useTheme();
 
   const handleClearApiKey = async () => {
     const confirmed = window.confirm(
-      'Remove your API key from this browser? You will need to enter it again to keep using Nevatal.'
+      t('removeApiKey')
     );
     if (!confirmed) return;
     await onClearApiKey();
@@ -72,11 +76,31 @@ const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSideba
           </span>
         )}
         <span className="font-medium text-blue-300 truncate">
-          {activeTool?.name ?? (isAboutPage ? 'About' : '')}
+          {pathname.startsWith('/history/')
+            ? t('savedChat', { ns: 'tools' })
+            : activeTool && TOOL_NAME_KEYS[pathname]
+              ? t(TOOL_NAME_KEYS[pathname], { ns: 'tools' })
+              : (isAboutPage ? t('about') : '')}
         </span>
       </div>
 
       <div className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
+        <label className="sr-only" htmlFor="workspace-language">{t('language')}</label>
+        <select
+          id="workspace-language"
+          aria-label={t('language')}
+          value={resolveLocale(i18n.resolvedLanguage)}
+          onChange={(event) => {
+            void changeLocale(resolveLocale(event.target.value)).catch((error: unknown) => {
+              console.error('Failed to change the workspace language:', error)
+            })
+          }}
+          className="max-w-[7.5rem] rounded-md border border-gray-700 bg-gray-800 px-2 py-1.5 text-xs text-white"
+        >
+          {LOCALES.map((locale) => (
+            <option key={locale} value={locale}>{LANGUAGE_NAMES[locale]}</option>
+          ))}
+        </select>
         {provider && (
           <span
             className="hidden sm:inline text-xs bg-gray-800 border border-gray-700 rounded-full px-3 py-1 text-gray-300"
@@ -93,7 +117,7 @@ const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSideba
           to="/about"
           className="hidden sm:inline-block px-3 py-1.5 bg-gray-700 hover:bg-gray-600 rounded-md text-sm"
         >
-          About
+          {t('about')}
         </Link>
 
         <button
@@ -101,8 +125,8 @@ const NavBar: React.FC<NavBarProps> = ({ provider, onClearApiKey, onToggleSideba
           className="px-3 py-1.5 bg-red-600 hover:bg-red-700 rounded-md text-sm whitespace-nowrap"
           onClick={handleClearApiKey}
         >
-          <span className="hidden sm:inline">Clear API key</span>
-          <span className="sm:hidden">Sign out</span>
+          <span className="hidden sm:inline">{t('clearApiKey')}</span>
+          <span className="sm:hidden">{t('signOut')}</span>
         </button>
       </div>
     </nav>

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import MarkdownContent from './MarkdownContent';
+import { useTranslation } from 'react-i18next';
 
 export interface ChatMessage {
   id: string;
@@ -47,6 +48,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
   onClearMemory,
   requireReply = false,
 }) => {
+  const { t } = useTranslation('common');
   const [input, setInput] = useState('');
   const endRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -108,7 +110,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
                   }`}
                 >
                   <div className={`flex items-center justify-between gap-4 mb-1.5 text-xs ${message.role === 'user' ? 'text-blue-100' : 'text-gray-500'}`}>
-                    <span className="font-semibold">{message.role === 'user' ? 'You' : 'AI'}</span>
+                    <span className="font-semibold">{message.role === 'user' ? t('you') : t('ai')}</span>
                     {!message.isError && (
                       <div className="flex gap-3">
                         {onToggleMemory && (
@@ -116,13 +118,13 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
                             aria-pressed={Boolean(message.remembered)}
                             aria-label={`${message.remembered ? 'Forget' : 'Remember'} message`}
                             className="underline-offset-2 hover:underline disabled:opacity-50">
-                            {message.remembered ? 'Remembered' : 'Remember'}
+                            {message.remembered ? t('remember') : t('remember')}
                           </button>
                         )}
                         {message.role === 'assistant' && onReply && (
                           <button type="button" onClick={() => onReply(message.id)} disabled={isLoading}
                             aria-label="Reply to message" className="font-medium underline-offset-2 hover:underline disabled:opacity-50">
-                            Reply
+                            {t('reply')}
                           </button>
                         )}
                       </div>
@@ -130,7 +132,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
                   </div>
                   {message.replyTo && (
                     <p className="mb-2 border-l-2 border-blue-200 pl-2 text-xs text-blue-100 line-clamp-2 break-words">
-                      Replying to: {messages.find((entry) => entry.id === message.replyTo)?.text ?? 'an earlier message'}
+                      Replying to: {messages.find((entry) => entry.id === message.replyTo)?.text ?? t('earlierMessage')}
                     </p>
                   )}
                   {message.role === 'user' ? (
@@ -146,7 +148,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
               <div className="flex justify-start">
                 <div className="rounded-lg px-4 py-2.5 bg-gray-50 border border-gray-200 text-gray-500 text-sm flex items-center gap-2">
                   <span className="h-3.5 w-3.5 rounded-full border-2 border-gray-300 border-t-blue-600 animate-spin" />
-                  Thinking...
+                  {t('thinking')}
                 </div>
               </div>
             )}
@@ -158,17 +160,17 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
       <div className="flex-shrink-0 border-t border-gray-200 bg-white p-3">
         {onToggleMemory && (
           <div className="mb-2 flex items-center justify-between gap-3 text-xs text-gray-500">
-            <span>{rememberedCount} remembered message{rememberedCount === 1 ? '' : 's'} · Replies use the selected exchange.</span>
-            {rememberedCount > 0 && <button type="button" onClick={onClearMemory} disabled={isLoading} className="text-blue-600 hover:underline">Forget all</button>}
+            <span>{rememberedCount} {t('rememberCount')}{rememberedCount === 1 ? '' : 's'} · {t('rememberingHelp')}</span>
+            {rememberedCount > 0 && <button type="button" onClick={onClearMemory} disabled={isLoading} className="text-blue-600 hover:underline">{t('forgetAll')}</button>}
           </div>
         )}
         {replyTarget && (
           <div className="mb-3 flex items-start gap-3 rounded-md border-l-4 border-blue-500 bg-blue-50 p-2.5">
             <div className="min-w-0 flex-1 text-xs text-gray-700">
-              <p className="font-semibold text-blue-700 mb-1">Replying to AI</p>
+              <p className="font-semibold text-blue-700 mb-1">{t('replyingToAI')}</p>
               <p className="line-clamp-2 break-words">{replyTarget.text}</p>
             </div>
-            <button type="button" onClick={onCancelReply} className="text-xs text-blue-700 hover:underline">Cancel reply</button>
+            <button type="button" onClick={onCancelReply} className="text-xs text-blue-700 hover:underline">{t('cancel')}</button>
           </div>
         )}
         {composerHeader && <div className="mb-2">{composerHeader}</div>}
@@ -184,7 +186,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
             disabled={disabled || isLoading}
             className="px-3 py-2.5 bg-gray-100 hover:bg-gray-200 rounded-md text-gray-700 text-sm border border-gray-300 disabled:opacity-50"
           >
-            Paste
+            {t('paste')}
           </button>
           <textarea
             ref={inputRef}
@@ -192,7 +194,7 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={requireReply && !replyTarget ? 'Choose Reply on an answer to respond...' : replyTarget ? 'Write your reply...' : placeholder}
+            placeholder={requireReply && !replyTarget ? t('chooseReply') : replyTarget ? t('writeReply') : placeholder}
             disabled={disabled || isLoading}
             rows={2}
           />
@@ -202,11 +204,11 @@ const ChatPanel: React.FC<ChatPanelProps> = ({
             onClick={handleSend}
             disabled={!canSend}
           >
-            {isLoading ? '...' : replyTarget ? 'Send reply' : sendLabel}
+            {isLoading ? '...' : replyTarget ? t('sendReply') : sendLabel}
           </button>
         </div>
         <p className="mt-1.5 text-xs text-gray-400">
-          Enter to send, Shift+Enter for a new line. New messages use only remembered context.
+          {t('enterToSend')} {t('rememberContextHelp')}
         </p>
       </div>
     </div>

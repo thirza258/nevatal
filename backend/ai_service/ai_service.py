@@ -48,6 +48,24 @@ OUTPUT_FORMAT_DIRECTIVES = {
 }
 
 SUPPORTED_OUTPUT_FORMATS = frozenset(OUTPUT_FORMAT_DIRECTIVES)
+LOCALE_OUTPUT_DIRECTIVES = {
+    "en": "Respond in English.",
+    "zh-cn": "请始终使用简体中文回答。",
+    "ja": "回答は自然な日本語で行ってください。",
+    "hi": "उत्तर हमेशा मानक हिन्दी में दें।",
+    "id": "Jawab selalu dalam Bahasa Indonesia yang alami dan profesional.",
+    "es": "Responde siempre en español neutro.",
+    "ru": "Всегда отвечайте на естественном современном русском языке.",
+}
+
+
+def locale_output_directive(language: Optional[str]) -> str:
+    normalized = (language or "en").lower().replace("_", "-")
+    if normalized.startswith("zh-"):
+        normalized = "zh-cn"
+    else:
+        normalized = normalized.split("-", 1)[0]
+    return LOCALE_OUTPUT_DIRECTIVES.get(normalized, LOCALE_OUTPUT_DIRECTIVES["en"])
 
 
 def get_ai_service(provider: Optional[str] = None, api_key: Optional[str] = None):
@@ -134,6 +152,18 @@ def generate_response_with_usage(
     None for a provider that publishes none.
     """
     service = _resolve_service(api_key, provider)
+    try:
+        from django.utils import translation
+        locale = (translation.get_language() or "en").lower().replace("_", "-")
+    except ImportError:
+        locale = "en"
+    localized_instruction = locale_output_directive(locale)
+    system_instruction_string = (
+        f"{system_instruction_string.rstrip()}\n\n"
+        f"{localized_instruction}\n"
+        "Keep API fields, code identifiers, URLs and source text unchanged "
+        "unless the requested task explicitly requires a translation."
+    )
     schema_fields = response_schema_param or ["response"]
 
     text = service.generate_response(

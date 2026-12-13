@@ -9,6 +9,7 @@ from .views import (
     KeyRotateView,
     KeySwitchView,
     KeysView,
+    LocalePreferenceView,
     ModelListView,
     PromptView,
     PublicKeyView,
@@ -16,6 +17,7 @@ from .views import (
 )
 
 urlpatterns = [
+    path("locale/", LocalePreferenceView.as_view(), name="locale-preference"),
     path("prompt/", PromptView.as_view(), name="prompt"),
     path("explainer/", ExplainerView.as_view(), name="explainer"),
     path("public-key/", PublicKeyView.as_view(), name="public-key"),

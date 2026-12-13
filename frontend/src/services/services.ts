@@ -36,6 +36,8 @@ const client = axios.create({
  */
 client.interceptors.request.use((config) => {
   const model = localStorage.getItem(MODEL_STORAGE_KEY);
+  const locale = localStorage.getItem('nevatal_hub_language');
+  if (locale) config.headers.set('X-Nevatal-Locale', locale);
   if (model) {
     config.headers.set(AI_MODEL_HEADER, model);
   }

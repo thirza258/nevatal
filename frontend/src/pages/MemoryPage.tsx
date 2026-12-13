@@ -6,6 +6,7 @@ import { historyPreview } from '../services/history';
 import { CONVERSATION_PREFIX, forgetConversationMemory, listConversationMemory, readMessages } from '../services/memory';
 import services, { toApiError } from '../services/services';
 import { findToolByPath } from '../tools';
+import { useTranslation } from 'react-i18next';
 
 const memoryName = (key: string) => {
   const path = key.slice(CONVERSATION_PREFIX.length);
@@ -15,6 +16,7 @@ const memoryName = (key: string) => {
 };
 
 export default function MemoryPage() {
+  const { t } = useTranslation('common');
   const [threads, setThreads] = useState(listConversationMemory);
   const [status, setStatus] = useState('');
   const [error, setError] = useState('');
@@ -49,21 +51,21 @@ export default function MemoryPage() {
     <div className="h-full overflow-y-auto">
       <div className="mx-auto max-w-3xl space-y-5 pb-4">
         <header>
-          <h1 className="text-2xl font-bold text-gray-900">Memory & history</h1>
+          <h1 className="text-2xl font-bold text-gray-900">{t('memoryHistoryTitle')}</h1>
           <p className="mt-2 text-sm text-gray-600">Choose what the AI remembers in each chat. New messages use only remembered context; Reply also includes the selected exchange.</p>
         </header>
         {error && <p role="alert" className="rounded-md bg-red-50 p-3 text-sm text-red-700">{error}</p>}
         {status && <p role="status" className="rounded-md bg-green-50 p-3 text-sm text-green-800">{status}</p>}
         <section className="rounded-lg border border-gray-200 bg-white p-4 sm:p-5 shadow-sm">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 className="text-lg font-semibold text-gray-900">Remembered messages</h2>
+            <h2 className="text-lg font-semibold text-gray-900">{t('rememberedMessages')}</h2>
             <button type="button" disabled={threads.length === 0 || isDeleting}
               onClick={() => {
                 if (window.confirm('Clear all chats and remembered selections in this browser? Saved history will still be available.')) updateBrowser(clearConversations);
-              }} className="text-sm text-red-700 hover:underline disabled:opacity-40">Clear browser chats</button>
+              }} className="text-sm text-red-700 hover:underline disabled:opacity-40">{t('clearBrowserChats')}</button>
           </div>
           <p className="mt-2 text-sm text-gray-600">Selections stay in this browser and apply only to their chat. Remembered answers include their question and earlier replies. Long context is limited to the latest 20 messages that fit.</p>
-          {threads.length === 0 ? <p className="mt-5 text-sm text-gray-500">No browser chats yet. Choose Remember beside a message in a chat to keep it in context.</p> : (
+          {threads.length === 0 ? <p className="mt-5 text-sm text-gray-500">{t('noBrowserChats')}</p> : (
             <div className="mt-4 space-y-3">
               {threads.map((thread) => (
                 <details key={thread.key} className="rounded-md border border-gray-200">

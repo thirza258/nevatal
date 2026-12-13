@@ -1,6 +1,7 @@
 import React from 'react';
 import type { OutputFormat } from '../interface';
 import { OUTPUT_FORMATS, describeFormat } from '../utils/formats';
+import { useTranslation } from 'react-i18next';
 
 const baseControl =
   'w-full rounded-md border border-gray-300 px-3 py-2 text-sm text-gray-900 ' +
@@ -180,20 +181,23 @@ export const OutputFormatField: React.FC<OutputFormatFieldProps> = ({
   onChange,
   disabled,
   id = 'output-format',
-}) => (
-  <SelectField
-    id={id}
-    label="Output format"
-    value={value}
-    options={OUTPUT_FORMATS.map((format) => ({
-      value: format.value,
-      label: format.label,
-    }))}
-    onChange={(next) => onChange(next as OutputFormat)}
-    hint={describeFormat(value).hint}
-    disabled={disabled}
-  />
-);
+}) => {
+  const { t } = useTranslation('common');
+  return (
+    <SelectField
+      id={id}
+      label={t('outputFormat', { defaultValue: 'Output format' })}
+      value={value}
+      options={OUTPUT_FORMATS.map((format) => ({
+        value: format.value,
+        label: format.label,
+      }))}
+      onChange={(next) => onChange(next as OutputFormat)}
+      hint={describeFormat(value).hint}
+      disabled={disabled}
+    />
+  );
+};
 
 interface CheckboxFieldProps {
   id: string;
@@ -237,15 +241,18 @@ export const SubmitButton: React.FC<SubmitButtonProps> = ({
   onClick,
   disabled,
   isLoading,
-  loadingLabel = 'Working...',
+  loadingLabel,
   children,
-}) => (
+}) => {
+  const { t } = useTranslation('common');
+  return (
   <button
     type="button"
     className="min-w-[12rem] bg-blue-600 text-white px-6 py-2.5 rounded-md font-medium hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:bg-blue-300 disabled:cursor-not-allowed transition-colors"
     onClick={onClick}
     disabled={disabled || isLoading}
   >
-    {isLoading ? loadingLabel : children}
+    {isLoading ? (loadingLabel ?? t('working', { defaultValue: 'Working...' })) : children}
   </button>
-);
+  );
+};

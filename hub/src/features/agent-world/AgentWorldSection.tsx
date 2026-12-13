@@ -24,6 +24,7 @@ import AgentDetailsPanel from './AgentDetailsPanel';
 import AgentWorldSettings from './AgentWorldSettings';
 import ProjectRoster from './ProjectRoster';
 import TransitLane from './TransitLane';
+import { useTranslation } from 'react-i18next';
 
 interface AgentWorldSectionProps {
   world: AgentWorldApi;
@@ -54,12 +55,13 @@ function BuildingPanel({
   onSelectRoom: (slot: RoomSlot, building: BuildingKind) => void;
 }) {
   const { layouts, assignments, state, reducedMotion } = world;
+  const { t } = useTranslation('agentWorld');
   return (
     <section className={`agent-world-panel agent-world-panel--${kind}`} aria-label={BUILDING_LABELS[kind]}>
       <div className="agent-world-panel__head">
-        <h3>{BUILDING_LABELS[kind]}</h3>
+        <h3>{kind === 'apartment' ? t('apartment') : t('office')}</h3>
         <span className="agent-hint">
-          {count} {kind === 'apartment' ? 'asleep' : 'working'}
+          {count} {kind === 'apartment' ? t('asleep') : t('working')}
         </span>
       </div>
       <AgentBuilding
@@ -81,6 +83,7 @@ function BuildingPanel({
 
 
 export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
+  const { t } = useTranslation('agentWorld');
   const [selectedAgentId, setSelectedAgentId] = useState<string | undefined>();
   const [settingsOpen, setSettingsOpen] = useState(false);
   const asideRef = useRef<HTMLElement | null>(null);
@@ -232,7 +235,7 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
           </span>
           <div className="agent-world-section__stats">
             <Stat label="Agents" value={agents.length} />
-            <Stat label="Active" value={active} />
+            <Stat label={t('active')} value={active} />
             <Stat label="Asleep" value={homeCount} />
           </div>
         </div>
@@ -253,7 +256,7 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
             type="button"
             className="agent-icon-button"
             onClick={openSettings}
-            aria-label="Environment settings"
+            aria-label={t('environmentSettings')}
             aria-expanded={settingsOpen}
           >
             ⚙
@@ -270,7 +273,7 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
                 : 'Reconnecting to the agent runtime…'}
             </p>
           ) : settings.preview ? (
-            <p>Preparing the preview agents…</p>
+            <p>{t('preparing')}</p>
           ) : (
             <>
               <p>

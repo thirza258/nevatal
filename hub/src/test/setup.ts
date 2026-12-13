@@ -1,4 +1,5 @@
 import { beforeEach } from 'vitest';
+import '../i18n';
 
 // React 19 refuses to flush updates outside act() without this.
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;

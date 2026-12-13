@@ -9,6 +9,7 @@
 import type { AgentRecord, VisualState } from './types';
 import { PHASE_LABELS } from './presentation';
 import PixelCharacter from './PixelCharacter';
+import { useTranslation } from 'react-i18next';
 
 export interface Commuter {
   agent: AgentRecord;
@@ -22,10 +23,11 @@ interface TransitLaneProps {
 }
 
 export default function TransitLane({ commuters, compact, onSelectAgent }: TransitLaneProps) {
+  const { t } = useTranslation('agentWorld');
   if (commuters.length === 0) return null;
   return (
-    <div className="agent-transit" role="group" aria-label="Agents in transit">
-      <span className="agent-transit__label">{compact ? 'Transit' : 'In transit'}</span>
+    <div className="agent-transit" role="group" aria-label={t('inTransit')}>
+      <span className="agent-transit__label">{compact ? t('inTransit') : t('inTransit')}</span>
       <div className="agent-transit__lane">
         {commuters.map(({ agent, visual }, index) => {
           const goingHome = visual.journey === 'to-home';

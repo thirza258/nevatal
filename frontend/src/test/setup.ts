@@ -1,4 +1,5 @@
 import { beforeEach } from 'vitest';
+import i18n from '../i18n';
 
 // React 19 refuses to flush updates outside act() without this.
 (globalThis as unknown as { IS_REACT_ACT_ENVIRONMENT: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
@@ -45,7 +46,8 @@ for (const name of ['localStorage', 'sessionStorage'] as const) {
 }
 
 // Each test starts from an empty browser.
-beforeEach(() => {
+beforeEach(async () => {
   localStorage.clear();
   sessionStorage.clear();
+  await i18n.changeLanguage('en');
 });

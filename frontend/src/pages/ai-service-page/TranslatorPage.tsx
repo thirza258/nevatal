@@ -6,6 +6,7 @@ import InputPanel from '../../components/InputPanel';
 import ResultDisplay from '../../components/ResultDisplay';
 import TwoColumnLayout from '../../components/TwoColumnLayout';
 import { SelectField, SubmitButton, type Option } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 
 const AUTO_DETECT = 'auto';
 
@@ -42,6 +43,7 @@ const REGISTERS: Option[] = [
 ];
 
 const TranslatorPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [inputText, setInputText] = useState('');
   const [sourceLang, setSourceLang] = useState(AUTO_DETECT);
   const [targetLang, setTargetLang] = useState('Indonesian');
@@ -91,7 +93,7 @@ const TranslatorPage: React.FC = () => {
     <>
       <SelectField
         id="translate-source"
-        label="From"
+        label={t('from', { defaultValue: 'From' })}
         value={sourceLang}
         options={SOURCE_LANGUAGES}
         onChange={setSourceLang}
@@ -99,7 +101,7 @@ const TranslatorPage: React.FC = () => {
       />
       <SelectField
         id="translate-target"
-        label="To"
+        label={t('to', { defaultValue: 'To' })}
         value={targetLang}
         options={LANGUAGES}
         onChange={setTargetLang}
@@ -107,7 +109,7 @@ const TranslatorPage: React.FC = () => {
       />
       <SelectField
         id="translate-register"
-        label="Register"
+        label={t('register', { defaultValue: 'Register' })}
         value={register}
         options={REGISTERS}
         onChange={setRegister}
@@ -131,8 +133,8 @@ const TranslatorPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Translator"
-      description="Translate between languages with the source detected for you, and control how formal the result should sound."
+      title={t('translator', { ns: 'tools' })}
+      description={t('translatorDescription', { defaultValue: 'Translate between languages with the source detected for you, and control how formal the result should sound.' })}
       onClear={handleClear}
       error={error}
       actions={
@@ -140,19 +142,19 @@ const TranslatorPage: React.FC = () => {
           onClick={handleTranslate}
           disabled={!inputText.trim()}
           isLoading={isLoading}
-          loadingLabel="Translating..."
+          loadingLabel={t('generating')}
         >
-          Translate
+          {t('translate', { defaultValue: 'Translate' })}
         </SubmitButton>
       }
     >
       <TwoColumnLayout
         inputComponent={
           <InputPanel
-            title="Source text"
+            title={t('sourceText', { defaultValue: 'Source text' })}
             value={inputText}
             onChange={setInputText}
-            placeholder="Type or paste the text to translate..."
+            placeholder={t('translatePlaceholder', { defaultValue: 'Type or paste the text to translate...' })}
             disabled={isLoading}
             controls={controls}
           />
@@ -161,8 +163,8 @@ const TranslatorPage: React.FC = () => {
           <ResultDisplay
             isLoading={isLoading}
             resultText={result}
-            title={`Translation — ${targetLang}`}
-            loadingLabel="Translating..."
+            title={`${t('translation', { defaultValue: 'Translation' })} — ${targetLang}`}
+            loadingLabel={t('generating')}
             downloadName="translation"
             placeholderText="The translation will appear here."
           />

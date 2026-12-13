@@ -3,8 +3,10 @@ import services from '../../services/services';
 import ChatPanel from '../../components/ChatPanel';
 import { useChat } from '../../hooks/useChat';
 import { conversationStorageKey } from '../../constant';
+import { useTranslation } from 'react-i18next';
 
 const PromptPage: React.FC = () => {
+  const { t } = useTranslation('common');
   const { messages, isLoading, sendMessage, clearMessages, controls, contextCount } = useChat(
     services.postPrompt,
     conversationStorageKey('/prompt')
@@ -16,9 +18,9 @@ const PromptPage: React.FC = () => {
     <div className="h-full flex flex-col gap-3">
       <header className="flex-shrink-0 bg-white rounded-lg shadow-sm border border-gray-200 px-5 py-3 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Prompt</h1>
+          <h1 className="text-xl font-bold text-gray-900">{t('prompt', { ns: 'tools' })}</h1>
           <p className="text-sm text-gray-600 mt-0.5">
-            A direct line to the model — ask anything, in your own words.
+            {t('askAnythingDescription')}
           </p>
         </div>
         <div className="flex-shrink-0 flex items-center gap-3">
@@ -36,7 +38,7 @@ const PromptPage: React.FC = () => {
             disabled={messages.length === 0 || isLoading}
             className="px-3 py-1.5 text-sm bg-gray-100 hover:bg-gray-200 rounded-md text-gray-700 border border-gray-200 disabled:opacity-50"
           >
-            Clear chat
+            {t('clearChat')}
           </button>
         </div>
       </header>
@@ -47,12 +49,12 @@ const PromptPage: React.FC = () => {
           messages={messages}
           isLoading={isLoading}
           onSend={sendMessage}
-          placeholder="Ask anything..."
+          placeholder={t('askAnything')}
           emptyState={
             <div>
-              <p className="text-3xl font-bold text-gray-400">Ask me anything</p>
+              <p className="text-3xl font-bold text-gray-400">{t('askMeAnything')}</p>
               <p className="text-gray-400 mt-2">
-                Questions, ideas, drafts, explanations — start typing below.
+                {t('askAnythingDescription')}
               </p>
             </div>
           }

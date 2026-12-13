@@ -4,6 +4,8 @@ import type { HistoryEntry } from '../interface';
 import { SESSION_PAGES, TOOL_GROUPS } from '../tools';
 import { historyDateGroup, historyPreview, historyToolName } from '../services/history';
 import { useTheme } from '../context/ThemeContext';
+import { useTranslation } from 'react-i18next';
+import { TOOL_NAME_KEYS } from '../i18n';
 
 interface SidebarProps {
   history: HistoryEntry[];
@@ -42,6 +44,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   onClose,
 }) => {
   const { isChristmas } = useTheme();
+  const { t } = useTranslation(['common', 'tools']);
   return (
     <>
       {/* On a phone the sidebar slides over the content instead of taking a
@@ -65,19 +68,26 @@ const Sidebar: React.FC<SidebarProps> = ({
         onClick={() => onClose?.()}
       >
         <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-3">
-          Tools
+          {t('tools')}
         </h2>
 
         {TOOL_GROUPS.map((group) => (
           <div key={group.name} className="mb-4">
             <p className="text-xs font-medium text-gray-400 uppercase tracking-wide px-2 mb-1">
-              {group.name}
+              {t(
+                ({ 'Ask & explain': 'ask', 'Write & edit': 'write', Business: 'business',
+                  'Language & analysis': 'language', 'Documents & media': 'documents',
+                  'Data & bulk': 'data' } as Record<string, string>)[group.name],
+                { ns: 'tools' }
+              )}
             </p>
             <ul>
               {group.tools.map((tool) => (
                 <li key={tool.path}>
                   <NavLink to={tool.path} title={tool.description} className={linkClasses}>
-                    {tool.name}
+                    {TOOL_NAME_KEYS[tool.path]
+                      ? t(TOOL_NAME_KEYS[tool.path], { ns: 'tools' })
+                      : tool.name}
                   </NavLink>
                 </li>
               ))}
@@ -86,19 +96,21 @@ const Sidebar: React.FC<SidebarProps> = ({
         ))}
 
         <div className="mb-4">
-          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide px-2 mb-1">Learn</p>
-          <NavLink to="/courses" className={linkClasses}>Courses</NavLink>
+          <p className="text-xs font-medium text-gray-400 uppercase tracking-wide px-2 mb-1">{t('learn')}</p>
+          <NavLink to="/courses" className={linkClasses}>{t('courses')}</NavLink>
         </div>
 
         <div className="mb-2">
           <p className="text-xs font-medium text-gray-400 uppercase tracking-wide px-2 mb-1">
-            Session
+            {t('session')}
           </p>
           <ul>
             {SESSION_PAGES.map((page) => (
               <li key={page.path}>
                 <NavLink to={page.path} title={page.description} className={linkClasses}>
-                  {page.name}
+                  {page.path === '/memory'
+                    ? t('memory', { ns: 'tools' })
+                    : t('usage', { ns: 'tools' })}
                 </NavLink>
               </li>
             ))}
@@ -121,18 +133,18 @@ const Sidebar: React.FC<SidebarProps> = ({
       <div className="flex-1 min-h-0 border-t border-gray-200 flex flex-col">
         <div className="flex-shrink-0 flex items-center justify-between px-4 py-3">
           <h2 className="text-xs font-semibold text-gray-500 uppercase tracking-wide">
-            Chat history
+            {t('history')}
           </h2>
           <div className="flex items-center gap-1">
           <NavLink to="/memory" onClick={onClose} aria-label="Manage memory and history"
-            className="rounded-md px-2 py-1 text-xs text-blue-600 hover:bg-blue-50">Memory</NavLink>
+            className="rounded-md px-2 py-1 text-xs text-blue-600 hover:bg-blue-50">{t('memory')}</NavLink>
           <button
             type="button"
             onClick={onRefreshHistory}
             disabled={isHistoryLoading}
             className="text-xs px-2 py-1 rounded-md text-gray-600 hover:bg-gray-100 disabled:opacity-50"
           >
-            {isHistoryLoading ? 'Loading' : 'Refresh'}
+            {isHistoryLoading ? t('loading') : t('refresh')}
           </button>
           </div>
         </div>

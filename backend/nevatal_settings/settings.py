@@ -137,6 +137,7 @@ CORS_ALLOW_HEADERS = [
     "x-csrftoken",
     "x-nevatal-batch",
     "x-requested-with",
+    "x-nevatal-locale",
 ]
 
 REST_FRAMEWORK = {
@@ -181,6 +182,8 @@ MIDDLEWARE = [
     "corsheaders.middleware.CorsMiddleware",
     "django.middleware.security.SecurityMiddleware",
     "django.contrib.sessions.middleware.SessionMiddleware",
+    "django.middleware.locale.LocaleMiddleware",
+    "core.middleware.LocaleHeaderMiddleware",
     "core.middleware.CookieAuthorizationMiddleware",
     "django.middleware.common.CommonMiddleware",
     "django.middleware.csrf.CsrfViewMiddleware",
@@ -253,6 +256,15 @@ AUTH_PASSWORD_VALIDATORS = [
 # https://docs.djangoproject.com/en/5.2/topics/i18n/
 
 LANGUAGE_CODE = "en-us"
+LANGUAGES = [
+    ("en", "English"),
+    ("zh-cn", "Simplified Chinese"),
+    ("ja", "Japanese"),
+    ("hi", "Hindi"),
+    ("id", "Indonesian"),
+    ("es", "Spanish"),
+    ("ru", "Russian"),
+]
 
 TIME_ZONE = "UTC"
 

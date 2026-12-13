@@ -1,4 +1,28 @@
 from core.helper import API_KEY_COOKIE_NAME
+from django.utils import translation
+
+SUPPORTED_LOCALES = {"en", "zh-cn", "ja", "hi", "id", "es", "ru"}
+
+
+class LocaleHeaderMiddleware:
+    """Activate a validated locale header or Django locale cookie."""
+
+    def __init__(self, get_response):
+        self.get_response = get_response
+
+    def __call__(self, request):
+        requested = request.headers.get("X-Nevatal-Locale", "").strip().lower()
+        if requested not in SUPPORTED_LOCALES:
+            requested = request.COOKIES.get("django_language", "").strip().lower()
+        if requested in SUPPORTED_LOCALES:
+            translation.activate(requested)
+            request.NEVATAL_LOCALE = requested
+        else:
+            request.NEVATAL_LOCALE = "en"
+        try:
+            return self.get_response(request)
+        finally:
+            translation.deactivate()
 
 
 class CookieAuthorizationMiddleware:

@@ -6,6 +6,7 @@ import InputPanel from '../../components/InputPanel';
 import ResultDisplay from '../../components/ResultDisplay';
 import TwoColumnLayout from '../../components/TwoColumnLayout';
 import { SelectField, SubmitButton, type Option } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 
 const GOALS: Option[] = [
   { value: 'keep the meaning but make it clearer and better written', label: 'Improve clarity' },
@@ -26,6 +27,7 @@ const TONES: Option[] = [
 ];
 
 const RewriterPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [inputText, setInputText] = useState('');
   const [goal, setGoal] = useState(GOALS[0].value);
   const [tone, setTone] = useState(TONES[0].value);
@@ -79,7 +81,7 @@ const RewriterPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Rewriter"
+      title={t('rewriter', { ns: 'tools' })}
       description="Rework existing text towards a specific goal — shorter, clearer, simpler, or in a different tone — with the original kept alongside for comparison."
       onClear={handleClear}
       error={error}

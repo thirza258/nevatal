@@ -37,3 +37,13 @@ Free practical courses are available at https://chat.nevatal.id/courses.
 ## Source
 
 The project is open source: https://github.com/thirza258/nevatal
+
+## Localized application documentation
+
+- [English](https://chat.nevatal.id/index.md)
+- [简体中文](https://nevatal.id/docs/zh-CN/application.md)
+- [日本語](https://nevatal.id/docs/ja/application.md)
+- [हिन्दी](https://nevatal.id/docs/hi/application.md)
+- [Bahasa Indonesia](https://nevatal.id/docs/id/application.md)
+- [Español](https://nevatal.id/docs/es/application.md)
+- [Русский](https://nevatal.id/docs/ru/application.md)

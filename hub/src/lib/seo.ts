@@ -1,5 +1,8 @@
 import { useEffect } from 'react'
+import { useTranslation } from 'react-i18next'
 import { SITE_NAME, SITE_URL } from './constants'
+import { LOCALES, resolveLocale } from '../i18n'
+import { getLocaleFromPath, stripLocaleFromPath } from './locales'
 
 interface PageMeta {
   title: string
@@ -31,6 +34,17 @@ const upsertCanonical = (href: string) => {
   element.href = href
 }
 
+const upsertAlternate = (locale: string, href: string) => {
+  let element = document.head.querySelector<HTMLLinkElement>(`link[rel="alternate"][hreflang="${locale}"]`)
+  if (!element) {
+    element = document.createElement('link')
+    element.rel = 'alternate'
+    element.setAttribute('hreflang', locale)
+    document.head.appendChild(element)
+  }
+  element.href = href
+}
+
 export const usePageMeta = ({
   title,
   description,
@@ -40,13 +54,27 @@ export const usePageMeta = ({
   jsonLd,
   noindex = false,
 }: PageMeta) => {
+  const { t, i18n } = useTranslation('seo')
   const jsonLdString = jsonLd ? JSON.stringify(jsonLd) : ''
 
   useEffect(() => {
-    const canonical = `${SITE_URL}${path}`
-    document.title = title
+    const locale = getLocaleFromPath(window.location.pathname) ?? resolveLocale(i18n.resolvedLanguage)
+    const strippedPath = stripLocaleFromPath(path)
+    const staticKey = strippedPath === '/' ? 'home'
+      : strippedPath === '/about' ? 'about'
+      : strippedPath === '/projects' ? 'projects'
+      : strippedPath === '/blog' ? 'blog'
+      : strippedPath === '/privacy' ? 'privacy'
+      : strippedPath === '/terms' ? 'terms'
+      : null
+    const localizedTitle = staticKey ? t(`${staticKey}.title`, { defaultValue: title }) : title
+    const localizedDescription = staticKey ? t(`${staticKey}.description`, { defaultValue: description }) : description
+    const canonicalPath = locale === 'en' ? strippedPath : `/${locale}${strippedPath === '/' ? '' : strippedPath}`
+    const canonical = `${SITE_URL}${canonicalPath}`
+    document.title = localizedTitle
+    document.documentElement.lang = locale
     upsertCanonical(canonical)
-    upsertMeta('name', 'description', description)
+    upsertMeta('name', 'description', localizedDescription)
     upsertMeta(
       'name',
       'robots',
@@ -54,14 +82,26 @@ export const usePageMeta = ({
     )
     upsertMeta('property', 'og:site_name', SITE_NAME)
     upsertMeta('property', 'og:type', type)
-    upsertMeta('property', 'og:title', title)
-    upsertMeta('property', 'og:description', description)
+    upsertMeta('property', 'og:title', localizedTitle)
+    upsertMeta('property', 'og:description', localizedDescription)
     upsertMeta('property', 'og:url', canonical)
+    upsertMeta('property', 'og:locale', ({
+      en: 'en_US', 'zh-CN': 'zh_CN', ja: 'ja_JP', hi: 'hi_IN',
+      id: 'id_ID', es: 'es_ES', ru: 'ru_RU',
+    } as const)[locale])
     upsertMeta('property', 'og:image', image)
     upsertMeta('name', 'twitter:card', 'summary_large_image')
-    upsertMeta('name', 'twitter:title', title)
-    upsertMeta('name', 'twitter:description', description)
+    upsertMeta('name', 'twitter:title', localizedTitle)
+    upsertMeta('name', 'twitter:description', localizedDescription)
     upsertMeta('name', 'twitter:image', image)
+
+    for (const alternateLocale of LOCALES) {
+      const alternatePath = alternateLocale === 'en'
+        ? strippedPath
+        : `/${alternateLocale}${strippedPath === '/' ? '' : strippedPath}`
+      upsertAlternate(alternateLocale, `${SITE_URL}${alternatePath}`)
+    }
+    upsertAlternate('x-default', `${SITE_URL}${strippedPath}`)
 
     const existing = document.getElementById('page-jsonld')
     if (!jsonLdString) {
@@ -77,5 +117,5 @@ export const usePageMeta = ({
       document.head.appendChild(script)
     }
     script.textContent = jsonLdString
-  }, [title, description, path, type, image, jsonLdString, noindex])
+  }, [title, description, path, type, image, jsonLdString, noindex, i18n.resolvedLanguage, t])
 }

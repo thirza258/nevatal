@@ -15,6 +15,7 @@ import StudioIntroduction from '../sections/StudioIntroduction'
 import { GITHUB_PROFILE_URL, LINKEDIN_URL, PORTFOLIO_URL, SITE_URL } from '../lib/constants'
 import { usePageMeta } from '../lib/seo'
 import { getCategories, getPosts, type WPPost } from '../lib/wp'
+import { useTranslation } from 'react-i18next'
 
 const ORGANIZATION_LD = {
   '@context': 'https://schema.org',
@@ -35,6 +36,8 @@ const ORGANIZATION_LD = {
 }
 
 const HomePage = () => {
+  const { i18n } = useTranslation()
+  const locale = i18n.resolvedLanguage ?? 'en'
   const [posts, setPosts] = useState<WPPost[]>([])
   const [categoryNames, setCategoryNames] = useState<Record<string, string>>({})
   const [postsState, setPostsState] = useState<'loading' | 'ready' | 'error'>('loading')
@@ -51,7 +54,7 @@ const HomePage = () => {
   useEffect(() => {
     let alive = true
 
-    Promise.allSettled([getPosts({ perPage: 3 }), getCategories()]).then(([postsResult, categoriesResult]) => {
+    Promise.allSettled([getPosts({ perPage: 3, locale }), getCategories(locale)]).then(([postsResult, categoriesResult]) => {
       if (!alive) return
       if (postsResult.status === 'fulfilled') {
         setPosts(postsResult.value.posts)
@@ -70,7 +73,7 @@ const HomePage = () => {
     return () => {
       alive = false
     }
-  }, [])
+  }, [locale])
 
   return (
     <>

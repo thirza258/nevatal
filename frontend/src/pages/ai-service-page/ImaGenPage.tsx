@@ -4,6 +4,7 @@ import { useAsyncTask } from '../../hooks/useAiTask';
 import type { GeneratedImage } from '../../interface';
 import PageLayout from '../../components/PageLayout';
 import { SelectField, SubmitButton, type Option } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 
 const STYLES: Option[] = [
   { value: '', label: 'No particular style' },
@@ -23,6 +24,7 @@ const ASPECTS: Option[] = [
 ];
 
 const ImaGenPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [prompt, setPrompt] = useState('');
   const [style, setStyle] = useState('');
   const [aspect, setAspect] = useState('');
@@ -74,7 +76,7 @@ const ImaGenPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Image Generation"
+      title={t('imageGeneration', { ns: 'tools' })}
       description="Describe an image and generate it. Be specific about subject, setting, and lighting — vague prompts give vague pictures."
       onClear={handleClear}
       error={error}

@@ -10,6 +10,7 @@ import {
   type Option,
 } from '../../components/FormControls';
 import type { OutputFormat } from '../../interface';
+import { useTranslation } from 'react-i18next';
 
 /**
  * A batch run is the ordinary endpoints, one request per item. Nothing new
@@ -82,6 +83,7 @@ const download = (content: string, filename: string, mime: string) => {
 };
 
 const BatchPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [tool, setTool] = useState(TOOLS[0].value);
   const [rawText, setRawText] = useState('');
   const [splitMode, setSplitMode] = useState(SPLIT_MODES[0].value);
@@ -255,7 +257,7 @@ const BatchPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Batch Runner"
+      title={t('batch', { ns: 'tools' })}
       description="Run one tool over many inputs — a hundred lines, or a hundred files — with the results in a table you can export. Each item is a normal request on your own key, so a batch costs what doing it one at a time would."
       onClear={handleClear}
       error={error}

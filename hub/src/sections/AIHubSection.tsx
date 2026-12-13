@@ -11,6 +11,7 @@ import { ArrowDown, ArrowUpRight } from '../components/icons'
 import { AI_HUB_COURSES_URL, AI_HUB_URL } from '../lib/constants'
 import { spring } from '../lib/motion'
 import { scrollToSection } from '../lib/scroll'
+import { useTranslation } from 'react-i18next'
 
 interface DemoTool {
   id: string
@@ -99,6 +100,7 @@ const FEATURES: Array<{ title: string; body: string; shape: ShapeKind; color: Sh
 ]
 
 const AIHubSection = () => {
+  const { t } = useTranslation('marketing')
   const [activeId, setActiveId] = useState(DEMO_TOOLS[0].id)
   const active = DEMO_TOOLS.find((tool) => tool.id === activeId) ?? DEMO_TOOLS[0]
 
@@ -109,17 +111,16 @@ const AIHubSection = () => {
         <div>
           <Reveal>
             <p className="eyebrow text-ink">
-              <Shape kind="sparkle" color="sun" className="h-4 w-4" /> The flagship
+              <Shape kind="sparkle" color="sun" className="h-4 w-4" /> {t('aiEyebrow')}
             </p>
             <Heading
-              text="One hub. More ways to work with AI."
+              text={t('aiTitle')}
               accent="More ways"
               squiggle
               className="h-section mt-6"
             />
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-ink/80">
-              A single workspace for prompting, writing, translation, documents and data — each
-              tool asks for exactly what it needs, on the key you bring.
+              {t('aiBody')}
             </p>
           </Reveal>
 
@@ -140,12 +141,12 @@ const AIHubSection = () => {
           <Reveal delay={0.1} className="mt-10 flex flex-wrap gap-3">
             <Magnetic>
               <a href={AI_HUB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
-                Open the AI Hub <ArrowUpRight className="h-4 w-4" />
+                {t('openHub')} <ArrowUpRight className="h-4 w-4" />
               </a>
             </Magnetic>
             <Magnetic>
               <a href={AI_HUB_COURSES_URL} className="btn btn-line">
-                Browse free courses
+                {t('browseCourses')}
               </a>
             </Magnetic>
           </Reveal>

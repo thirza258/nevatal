@@ -13,6 +13,7 @@ import {
   TextField,
   type Option,
 } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 
 /**
  * Each platform has its own conventions — length, tone, how hashtags read —
@@ -46,6 +47,7 @@ const LENGTHS: Option[] = [
 ];
 
 const PostGeneratorPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [inputText, setInputText] = useState('');
   const [platform, setPlatform] = useState(PLATFORMS[0].value);
   const [tone, setTone] = useState(TONES[0].value);
@@ -167,7 +169,7 @@ const PostGeneratorPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Social Caption Generator"
+      title={t('socialCaption', { ns: 'tools' })}
       description="Captions and posts shaped for the platform they are going on — TikTok, Instagram, LinkedIn, X and the rest — with the hashtags, emojis and call to action you want."
       onClear={handleClear}
       error={error}

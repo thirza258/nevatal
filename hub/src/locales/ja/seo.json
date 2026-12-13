@@ -1,0 +1,9 @@
+{
+  "home": {"title": "Nevatal — Thirza Ahmad Tsaqifによる独立AIスタジオ", "description": "Nevatalは、AIワークスペース、RAGツール、学習プラットフォーム、開発者向けツールを開発する独立AIスタジオです。"},
+  "about": {"title": "紹介 — Nevatal", "description": "Nevatalはインドネシアで開発された個人によるオープンソースソフトウェアプロジェクトです。"},
+  "projects": {"title": "プロジェクト — Nevatal", "description": "NevatalのAI、学習、クリエイティブ、開発者向けプロジェクトを紹介します。"},
+  "blog": {"title": "記事 — Nevatal", "description": "Nevatalワークショップの技術記事、エンジニアリングノート、学習記録です。"},
+  "privacy": {"title": "プライバシーポリシー — Nevatal", "description": "個人のオープンソースソフトウェアプロジェクトであるNevatalのプライバシーポリシーです。"},
+  "terms": {"title": "利用規約 — Nevatal", "description": "Nevatalの個人および教育向けソフトウェアプロジェクトの利用規約です。"},
+  "notFound": {"title": "ページが見つかりません — Nevatal", "description": "このページは見つかりませんでした。プロジェクト一覧または記事をご覧ください。"}
+}

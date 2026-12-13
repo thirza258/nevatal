@@ -4,6 +4,7 @@ import ChatPanel from '../../components/ChatPanel';
 import { useChat } from '../../hooks/useChat';
 import { SelectField, type Option } from '../../components/FormControls';
 import { conversationStorageKey } from '../../constant';
+import { useTranslation } from 'react-i18next';
 
 const LEVELS: Option[] = [
   { value: 'a curious ten-year-old', label: 'Explain to a 10-year-old' },
@@ -20,6 +21,7 @@ const STYLES: Option[] = [
 ];
 
 const ExplainerPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [level, setLevel] = useState(LEVELS[1].value);
   const [style, setStyle] = useState(STYLES[0].value);
 
@@ -43,7 +45,7 @@ const ExplainerPage: React.FC = () => {
     <div className="h-full flex flex-col gap-3">
       <header className="flex-shrink-0 bg-white rounded-lg shadow-sm border border-gray-200 px-5 py-3 flex items-start justify-between gap-4">
         <div>
-          <h1 className="text-xl font-bold text-gray-900">Explainer</h1>
+          <h1 className="text-xl font-bold text-gray-900">{t('explainer', { ns: 'tools' })}</h1>
           <p className="text-sm text-gray-600 mt-0.5">
             Get any concept explained at the depth you choose — ask follow-up
             questions to go deeper.

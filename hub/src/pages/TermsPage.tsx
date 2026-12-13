@@ -1,10 +1,15 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { getLocaleFromPath, localizedPath } from '../lib/locales'
+import { useTranslation } from 'react-i18next'
 import { ArrowLeft, ArrowRight, ArrowUpRight } from '../components/icons'
 import PageHero from '../components/PageHero'
 import Reveal from '../components/motion/Reveal'
 import { usePageMeta } from '../lib/seo'
 
 const TermsPage = () => {
+  const { pathname } = useLocation()
+  const { t } = useTranslation('legal')
+  const locale = getLocaleFromPath(pathname) ?? 'en'
   usePageMeta({
     title: 'Terms of Service — Nevatal',
     description:
@@ -15,11 +20,11 @@ const TermsPage = () => {
   return (
     <>
       <PageHero
-        eyebrow="Legal & Terms"
+        eyebrow={t('termsEyebrow')}
         shape="arch"
         shapeColor="plum"
-        title="Terms of Service"
-        accent="of Service"
+        title={t('termsTitle')}
+        accent={t('termsAccent')}
         seed="terms-hero"
         lead={
           <p className="font-mono text-sm uppercase tracking-[0.08em] text-ink/75">
@@ -120,10 +125,10 @@ const TermsPage = () => {
           </Reveal>
 
           <Reveal className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 text-sm font-semibold">
-            <Link to="/" className="inline-flex items-center gap-2 text-ink/70 hover:text-ink">
+            <Link to={localizedPath('/', locale)} className="inline-flex items-center gap-2 text-ink/70 hover:text-ink">
               <ArrowLeft className="h-4 w-4" /> Back to Home
             </Link>
-            <Link to="/privacy" className="inline-flex items-center gap-2 text-cobalt hover:text-ink">
+            <Link to={localizedPath('/privacy', locale)} className="inline-flex items-center gap-2 text-cobalt hover:text-ink">
               Privacy Policy <ArrowRight className="h-4 w-4" />
             </Link>
           </Reveal>

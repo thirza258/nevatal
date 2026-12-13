@@ -6,8 +6,10 @@ import { useChat } from '../hooks/useChat';
 import type { SavedExchange } from '../interface';
 import { historyToolName } from '../services/history';
 import services, { toApiError } from '../services/services';
+import { useTranslation } from 'react-i18next';
 
 function SavedChat({ entry }: { entry: SavedExchange }) {
+  const { t } = useTranslation('common');
   const navigate = useNavigate();
   const [isDeleting, setIsDeleting] = useState(false);
   const [error, setError] = useState('');
@@ -52,23 +54,24 @@ function SavedChat({ entry }: { entry: SavedExchange }) {
           </div>
           <button type="button" onClick={deleteExchange} disabled={isDeleting || chat.isLoading}
             className="rounded-md border border-red-200 px-3 py-1.5 text-sm text-red-700 hover:bg-red-50 disabled:opacity-50">
-            {isDeleting ? 'Deleting...' : 'Delete saved chat'}
+            {isDeleting ? t('deleting') : t('deleteSavedChat')}
           </button>
         </div>
-        <p className="mt-2 text-sm text-gray-600">Choose Reply on an answer to respond. Use Remember to include a message in future replies here.</p>
+        <p className="mt-2 text-sm text-gray-600">{t('savedChatDescription')}</p>
         {entry.method === 'rag_chat' && <p className="mt-1 text-xs text-gray-500">Replies here use saved text. Open <Link to="/document-ai" className="text-blue-600 underline">Document AI</Link> to search your current documents.</p>}
         {error && <p role="alert" className="mt-2 text-sm text-red-700">{error}</p>}
       </header>
       <div className="flex-1 min-h-0">
         <ChatPanel {...chat.controls} messages={chat.messages} isLoading={chat.isLoading}
           onSend={chat.sendMessage} requireReply disabled={isDeleting}
-          emptyState={<p className="text-gray-500">This exchange has no messages.</p>} />
+          emptyState={<p className="text-gray-500">{t('exchangeNoMessages')}</p>} />
       </div>
     </div>
   );
 }
 
 export default function HistoryPage() {
+  const { t } = useTranslation('common');
   const { id } = useParams();
   const [loaded, setLoaded] = useState<{ id: string; entry?: SavedExchange; error?: string }>();
   const [attempt, setAttempt] = useState(0);
@@ -82,14 +85,14 @@ export default function HistoryPage() {
     return () => { active = false; };
   }, [id, attempt]);
 
-  if (!id || !/^\d+$/.test(id)) return <p role="alert">This saved chat could not be found.</p>;
-  if (loaded?.id !== id) return <p role="status" className="text-sm text-gray-500">Loading saved chat...</p>;
+  if (!id || !/^\d+$/.test(id)) return <p role="alert">{t('savedChatNotFound')}</p>;
+  if (loaded?.id !== id) return <p role="status" className="text-sm text-gray-500">{t('loadingSavedChat')}</p>;
   if (!loaded.entry) return (
     <div className="rounded-lg border border-gray-200 bg-white p-5">
       <p role="alert" className="text-red-700">{loaded.error}</p>
       <button type="button" className="mt-3 text-blue-600 hover:underline" onClick={() => {
         setLoaded(undefined); setAttempt((value) => value + 1);
-      }}>Try again</button>
+      }}>{t('tryAgain')}</button>
     </div>
   );
   return <SavedChat key={loaded.entry.id} entry={loaded.entry} />;

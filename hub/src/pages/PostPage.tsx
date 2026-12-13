@@ -9,6 +9,7 @@ import { ArrowLeft, ArrowUpRight } from '../components/icons'
 import { SITE_URL, WP_SITE_URL } from '../lib/constants'
 import { easeOut } from '../lib/motion'
 import { usePageMeta } from '../lib/seo'
+import { useTranslation } from 'react-i18next'
 import { decodeHtml, excerptText, formatDate, readingTime } from '../lib/text'
 import {
   getAuthorName,
@@ -46,6 +47,8 @@ const FeaturedImage = ({ src }: { src: string }) => {
 
 const PostPage = () => {
   const { slug = '' } = useParams()
+  const { i18n } = useTranslation()
+  const locale = i18n.resolvedLanguage ?? 'en'
   const [post, setPost] = useState<WPPost | null>(null)
   const [status, setStatus] = useState<'loading' | 'ready' | 'missing' | 'error'>('loading')
   const [retryToken, setRetryToken] = useState(0)
@@ -56,7 +59,7 @@ const PostPage = () => {
     let alive = true
     setStatus('loading')
 
-    getPostBySlug(slug)
+    getPostBySlug(slug, locale)
       .then((result) => {
         if (!alive) return
         if (!result) {
@@ -73,11 +76,11 @@ const PostPage = () => {
     return () => {
       alive = false
     }
-  }, [slug, retryToken])
+  }, [slug, retryToken, locale])
 
   useEffect(() => {
     let alive = true
-    getCategories()
+    getCategories(locale)
       .then((categories) => {
         if (!alive) return
         setCategoryNames(
@@ -88,12 +91,12 @@ const PostPage = () => {
     return () => {
       alive = false
     }
-  }, [])
+  }, [locale])
 
   useEffect(() => {
     if (!post) return
     let alive = true
-    getPosts({ category: post.categories[0], perPage: 4 })
+    getPosts({ category: post.categories[0], perPage: 4, locale })
       .then((result) => {
         if (!alive) return
         setRelated(result.posts.filter((item) => item.slug !== post.slug).slice(0, 2))
@@ -102,7 +105,7 @@ const PostPage = () => {
     return () => {
       alive = false
     }
-  }, [post])
+  }, [post, locale])
 
   const title = post ? decodeHtml(post.title.rendered) : 'Writing — Nevatal'
   const summary = post ? excerptText(post.excerpt.rendered) : ''

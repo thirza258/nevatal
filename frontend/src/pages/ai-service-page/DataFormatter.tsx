@@ -11,6 +11,7 @@ import {
   TextField,
   type Option,
 } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 import type { OutputFormat } from '../../interface';
 
 const TARGETS: Option[] = [
@@ -46,6 +47,7 @@ const RESULT_FORMATS: Record<string, OutputFormat> = {
  * them produces an answer that is neither.
  */
 const DataFormatterPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [inputText, setInputText] = useState('');
   const [target, setTarget] = useState(TARGETS[0].value);
   const [mode, setMode] = useState(MODES[0].value);
@@ -108,7 +110,7 @@ const DataFormatterPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Data Formatter"
+      title={t('dataFormatter', { ns: 'tools' })}
       description="Paste messy data — JSON, CSV, a copied table, a log — and get it cleaned and converted, or checked over and told exactly what is wrong with it."
       onClear={handleClear}
       error={error}

@@ -8,6 +8,7 @@ import type { AgentWorldApi } from './useAgentWorld';
 import { CONNECTION_LABELS, SOURCE_LABELS } from './presentation';
 import { MAX_ROOMS_PER_FLOOR, MIN_ROOMS_PER_FLOOR } from './layout';
 import { TRANSPORT_ENV_KEYS } from './transport';
+import { useTranslation } from 'react-i18next';
 
 interface AgentWorldSettingsProps {
   world: AgentWorldApi;
@@ -56,6 +57,7 @@ function Stepper({
 }
 
 export default function AgentWorldSettings({ world, onClose }: AgentWorldSettingsProps) {
+  const { t } = useTranslation('agentWorld');
   const { settings, state, liveConfig, updateSettings, resetAssignments, clearSavedSnapshot } = world;
   const source =
     settings.preview ? 'preview' : liveConfig.kind === 'none' ? 'none' : 'live';
@@ -63,8 +65,8 @@ export default function AgentWorldSettings({ world, onClose }: AgentWorldSetting
   return (
     <div className="agent-settings" role="dialog" aria-label="Agent world settings">
       <div className="agent-settings__head">
-        <h3>Environment settings</h3>
-        <button type="button" className="agent-icon-button" onClick={onClose} aria-label="Close settings">
+        <h3>{t('environmentSettings')}</h3>
+        <button type="button" className="agent-icon-button" onClick={onClose} aria-label={t('closeSettings')}>
           ×
         </button>
       </div>
@@ -80,7 +82,7 @@ export default function AgentWorldSettings({ world, onClose }: AgentWorldSetting
           type="button"
           role="switch"
           aria-checked={settings.preview}
-          aria-label="Use preview data"
+          aria-label={t('usePreview')}
           className={`agent-switch${settings.preview ? ' agent-switch--on' : ''}`}
           onClick={() => updateSettings({ preview: !settings.preview })}
         >
@@ -88,7 +90,7 @@ export default function AgentWorldSettings({ world, onClose }: AgentWorldSetting
         </button>
       </div>
 
-      <div className="agent-settings__group" aria-label="Building layout">
+      <div className="agent-settings__group" aria-label={t('buildingLayout')}>
         <Stepper
           label="Apartments per floor"
           value={settings.apartmentsPerFloor}
@@ -120,7 +122,7 @@ export default function AgentWorldSettings({ world, onClose }: AgentWorldSetting
       </div>
 
       <div className="agent-settings__group">
-        <p className="agent-eyebrow">Event source</p>
+        <p className="agent-eyebrow">{t('eventSource')}</p>
         <p className="agent-setting-value">
           <span className="agent-chip">Source: {SOURCE_LABELS[source]}</span>
           <span className="agent-chip">Connection: {CONNECTION_LABELS[state.connection]}</span>
@@ -135,18 +137,18 @@ export default function AgentWorldSettings({ world, onClose }: AgentWorldSetting
           <>
             <dl className="agent-settings__source">
               <div>
-                <dt>Transport</dt>
+                <dt>{t('transport')}</dt>
                 <dd>{liveConfig.kind === 'none' ? 'snapshot only' : liveConfig.kind}</dd>
               </div>
               {liveConfig.eventsUrl && (
                 <div>
-                  <dt>Events</dt>
+                  <dt>{t('events')}</dt>
                   <dd className="agent-mono">{liveConfig.eventsUrl}</dd>
                 </div>
               )}
               {liveConfig.stateUrl && (
                 <div>
-                  <dt>Snapshot</dt>
+                  <dt>{t('snapshot')}</dt>
                   <dd className="agent-mono">{liveConfig.stateUrl}</dd>
                 </div>
               )}
@@ -163,7 +165,7 @@ export default function AgentWorldSettings({ world, onClose }: AgentWorldSetting
       </div>
 
       <div className="agent-settings__group">
-        <p className="agent-eyebrow">Placement</p>
+        <p className="agent-eyebrow">{t('placementTitle')}</p>
         <p className="agent-hint">
           Apartments and desks are sticky and saved between sessions. Resetting only clears the
           saved slots; agents are re-seated by roster order.

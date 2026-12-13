@@ -1,7 +1,10 @@
 import { useEffect, useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink, useLocation, useNavigate } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
 import { AI_HUB_URL, NAV_LINKS, portfolioUrl } from '../lib/constants'
+import { changeLanguage, LANGUAGE_NAMES, LOCALES, resolveLocale } from '../i18n'
+import { getLocaleFromPath, localizedPath, stripLocaleFromPath } from '../lib/locales'
 import { easeOut, spring } from '../lib/motion'
 import ShapeField from './decor/ShapeField'
 import LogoMark from './LogoMark'
@@ -16,8 +19,11 @@ const Header = () => {
   const [scrolled, setScrolled] = useState(false)
   const [hovered, setHovered] = useState<string | null>(null)
   const { pathname } = useLocation()
+  const navigate = useNavigate()
   const { scrollY } = useScroll()
   const { isChristmas } = useTheme()
+  const { t, i18n } = useTranslation('navigation')
+  const locale = getLocaleFromPath(pathname) ?? resolveLocale(i18n.resolvedLanguage)
 
   useEffect(() => {
     setIsOpen(false)
@@ -93,7 +99,7 @@ const Header = () => {
         onFocusCapture={() => setHidden(false)}
       >
         <nav
-          aria-label="Main"
+          aria-label={t('mainNavigation')}
           className={`pointer-events-auto relative mx-auto flex h-14 max-w-6xl items-center justify-between gap-4 rounded-full border bg-paper/85 px-2 backdrop-blur-xl transition-[box-shadow,border-color] duration-300 overflow-visible ${
             scrolled
               ? 'border-ink/10 shadow-[0_20px_44px_-26px_rgba(11,11,13,0.45)]'
@@ -103,7 +109,7 @@ const Header = () => {
           {/* Festive Christmas lights along floating navbar */}
           <ChristmasLights className="bottom-0" />
 
-          <Link to="/" className="flex items-center gap-2.5 rounded-full pr-2" aria-label="Nevatal home">
+          <Link to={localizedPath('/', locale)} className="flex items-center gap-2.5 rounded-full pr-2" aria-label="Nevatal home">
             <motion.span whileHover={{ rotate: 360 }} transition={{ duration: 0.9, ease: easeOut }}>
               <LogoMark />
             </motion.span>
@@ -121,7 +127,7 @@ const Header = () => {
                   />
                 )}
                 <NavLink
-                  to={link.to}
+                  to={localizedPath(link.to, locale)}
                   className={({ isActive }) =>
                     `relative block rounded-full px-4 py-2 transition-colors ${
                       isActive ? 'text-ink' : 'text-ink/75 hover:text-ink'
@@ -130,7 +136,7 @@ const Header = () => {
                 >
                   {({ isActive }) => (
                     <>
-                      {link.label}
+                      {t(link.key)}
                       {isActive && (
                         <motion.span
                           layoutId="nav-active"
@@ -146,6 +152,25 @@ const Header = () => {
           </ul>
 
           <div className="flex items-center gap-1.5">
+            <label className="sr-only" htmlFor="language-select">{t('language')}</label>
+            <select
+              id="language-select"
+              aria-label={t('language')}
+              value={resolveLocale(i18n.resolvedLanguage)}
+              onChange={(event) => {
+                const nextLocale = resolveLocale(event.target.value)
+                void changeLanguage(nextLocale).then(() => {
+                  navigate(localizedPath(stripLocaleFromPath(pathname), nextLocale))
+                }).catch((error: unknown) => {
+                  console.error('Failed to change the display language:', error)
+                })
+              }}
+              className="max-w-[7.5rem] rounded-full border border-ink/10 bg-paper px-2.5 py-2 text-xs text-ink focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+            >
+              {LOCALES.map((locale) => (
+                <option key={locale} value={locale}>{LANGUAGE_NAMES[locale]}</option>
+              ))}
+            </select>
             <Magnetic className="hidden lg:inline-flex">
               <a
                 href={portfolioUrl('about_builder')}
@@ -215,13 +240,13 @@ const Header = () => {
                     transition={{ delay: 0.15 + index * 0.07, duration: 0.6, ease: easeOut }}
                   >
                     <NavLink
-                      to={link.to}
+                      to={localizedPath(link.to, locale)}
                       className="flex items-baseline justify-between gap-4 border-b border-ink/15 py-4 font-display text-[clamp(2.5rem,11vw,3.25rem)] font-semibold tracking-[-0.045em] text-ink sm:py-5"
                     >
                       {({ isActive }) => (
                         <>
                           <span className="flex items-center gap-3">
-                            {link.label}
+                            {t(link.key)}
                             {isActive && <span className="h-2.5 w-2.5 rounded-full bg-cobalt" />}
                           </span>
                           <span className="font-mono text-xs font-medium tracking-normal">0{index + 1}</span>

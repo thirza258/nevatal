@@ -1,0 +1,9 @@
+{
+  "home": {"title": "Nevatal — Thirza Ahmad Tsaqif 的独立 AI 工作室", "description": "Nevatal 是由 Thirza Ahmad Tsaqif 创建的独立 AI 工作室，专注于 AI 工作区、RAG 工具、学习平台和开发者工具。"},
+  "about": {"title": "关于 — Nevatal", "description": "Nevatal 是在印度尼西亚开发的独立个人开源软件项目。"},
+  "projects": {"title": "项目 — Nevatal", "description": "探索 Nevatal 正在运营的 AI、学习、创意和开发者项目。"},
+  "blog": {"title": "文章 — Nevatal", "description": "来自 Nevatal 工作室的技术文章、工程笔记和学习心得。"},
+  "privacy": {"title": "隐私政策 — Nevatal", "description": "Nevatal 独立个人开源软件项目的隐私政策。"},
+  "terms": {"title": "服务条款 — Nevatal", "description": "Nevatal 个人及教育软件项目的服务条款。"},
+  "notFound": {"title": "页面未找到 — Nevatal", "description": "无法找到此页面。请浏览 Nevatal 项目或阅读文章。"}
+}

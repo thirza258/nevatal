@@ -17,6 +17,7 @@ const staticPages = [
 ]
 
 const posts = []
+const locales = ['en', 'zh-CN', 'ja', 'hi', 'id', 'es', 'ru']
 
 try {
   let page = 1
@@ -57,12 +58,32 @@ const entries = [
   })),
 ]
 
+const localizedEntries = staticPages.flatMap((entry) =>
+  locales.map((locale) => ({
+    loc: `${site}${locale === 'en' ? entry.path : `/${locale}${entry.path === '/' ? '' : entry.path}`}`,
+    lastmod: entry.lastmod,
+    path: entry.path,
+  }))
+)
+
+const sitemapEntries = [...localizedEntries, ...posts.map((post) => ({
+  loc: `${site}/blog/${encodeURIComponent(post.slug)}`,
+  lastmod: post.lastmod,
+}))]
+
+const alternates = (path) => locales.map((locale) => {
+  const href = `${site}${locale === 'en' ? path : `/${locale}${path === '/' ? '' : path}`}`
+  return `    <xhtml:link rel="alternate" hreflang="${locale}" href="${escapeXml(href)}" />`
+}).concat([
+  `    <xhtml:link rel="alternate" hreflang="x-default" href="${escapeXml(`${site}${path}`)}" />`,
+]).join('\n')
+
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${entries
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${sitemapEntries
   .map(
     (entry) => `  <url>
-    <loc>${escapeXml(entry.loc)}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ''}
+    <loc>${escapeXml(entry.loc)}</loc>${entry.lastmod ? `\n    <lastmod>${entry.lastmod}</lastmod>` : ''}${entry.path ? `\n${alternates(entry.path)}` : ''}
   </url>`
   )
   .join('\n')}

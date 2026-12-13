@@ -9,13 +9,16 @@
     "indexnow": "node scripts/submit-indexnow.mjs",
     "preview": "vite preview",
     "test": "vitest run",
+    "i18n:check": "node scripts/check-translations.mjs",
     "audit:badges": "vitest run src/data/badges.test.tsx"
   },
   "dependencies": {
     "dompurify": "^3.2.7",
     "framer-motion": "^14.7.1",
+    "i18next": "^27.2.12",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
+    "react-i18next": "^18.0.3",
     "react-router-dom": "^7.9.4"
   },
   "devDependencies": {

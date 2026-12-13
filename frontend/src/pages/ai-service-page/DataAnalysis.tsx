@@ -6,6 +6,7 @@ import PageLayout from '../../components/PageLayout';
 import DataChart from '../../components/DataChart';
 import { SubmitButton, TextField } from '../../components/FormControls';
 import type { ColumnProfile, DataAnalysis } from '../../interface';
+import { useTranslation } from 'react-i18next';
 
 const number = (value?: number | null) =>
   value == null ? '—' : Number.isInteger(value) ? value.toLocaleString() : value.toFixed(2);
@@ -35,6 +36,7 @@ const ColumnRow: React.FC<{ column: ColumnProfile }> = ({ column }) => (
  * a chart is never a guess about data the model only partly saw.
  */
 const DataAnalysisPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [file, setFile] = useState<File | null>(null);
   const [pasted, setPasted] = useState('');
   const [question, setQuestion] = useState('');
@@ -95,7 +97,7 @@ const DataAnalysisPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Data Analysis"
+      title={t('dataAnalysis', { ns: 'tools' })}
       description="Upload a CSV and get it read back to you: what each column holds, what the data shows, and charts of the parts worth a look. The charts are computed from your whole file, not from a sample."
       onClear={handleClear}
       error={error}

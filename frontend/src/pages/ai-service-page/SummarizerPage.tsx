@@ -11,6 +11,7 @@ import {
   TextField,
   type Option,
 } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 import { countWords } from '../../utils/text';
 
 const LENGTHS: Option[] = [
@@ -27,6 +28,7 @@ const FORMATS: Option[] = [
 ];
 
 const SummarizerPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [inputText, setInputText] = useState('');
   const [length, setLength] = useState(LENGTHS[1].value);
   const [format, setFormat] = useState(FORMATS[0].value);
@@ -95,7 +97,7 @@ const SummarizerPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Summarizer"
+      title={t('summarizer', { ns: 'tools' })}
       description="Condense long text into the shape you actually need — a paragraph, a bullet list, or a set of key takeaways."
       onClear={handleClear}
       error={error}

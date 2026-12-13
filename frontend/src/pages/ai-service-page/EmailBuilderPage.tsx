@@ -11,6 +11,7 @@ import {
   TextField,
   type Option,
 } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 
 const TONES: Option[] = [
   { value: 'professional', label: 'Professional' },
@@ -27,6 +28,7 @@ const LENGTHS: Option[] = [
 ];
 
 const EmailBuilderPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [context, setContext] = useState('');
   const [recipients, setRecipients] = useState('');
   const [sender, setSender] = useState('');
@@ -138,7 +140,7 @@ const EmailBuilderPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Email Builder"
+      title={t('emailBuilder', { ns: 'tools' })}
       description="Draft an email from its context — who it is going to, who it is from, and what it needs to accomplish."
       onClear={handleClear}
       error={error}

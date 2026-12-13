@@ -4,6 +4,7 @@ import ChatPanel from '../../components/ChatPanel';
 import { useChat } from '../../hooks/useChat';
 import { conversationStorageKey } from '../../constant';
 import type { RagDocument } from '../../interface';
+import { useTranslation } from 'react-i18next';
 
 interface RAGPageProps {
   documents: RagDocument[];
@@ -18,6 +19,7 @@ const RAGPage: React.FC<RAGPageProps> = ({
   onAddDocument,
   onRemoveDocument,
 }) => {
+  const { t } = useTranslation(['common', 'tools']);
   // Folder numbers can be reused after deletion; the upload timestamp keeps a
   // replacement file from inheriting answers about the previous document.
   const documentContext = JSON.stringify(
@@ -39,7 +41,7 @@ const RAGPage: React.FC<RAGPageProps> = ({
       <header className="flex-shrink-0 bg-white rounded-lg shadow-sm border border-gray-200 px-5 py-3">
         <div className="flex items-start justify-between gap-4">
           <div className="min-w-0">
-            <h1 className="text-xl font-bold text-gray-900">Document AI</h1>
+            <h1 className="text-xl font-bold text-gray-900">{t('documentAi', { ns: 'tools' })}</h1>
             <p className="text-sm text-gray-600 mt-0.5">
               Answering from{' '}
               <span className="font-medium text-gray-800">

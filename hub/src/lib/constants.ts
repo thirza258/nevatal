@@ -48,9 +48,9 @@ export const WP_API_BASES = [
 ].filter((value): value is string => Boolean(value))
 
 export const NAV_LINKS = [
-  { to: '/about', label: 'About' },
-  { to: '/projects', label: 'Projects' },
-  { to: '/blog', label: 'Writing' },
+  { to: '/about', key: 'about' },
+  { to: '/projects', key: 'projects' },
+  { to: '/blog', key: 'writing' },
 ]
 
 export const THEME_STORAGE_KEY = 'nevatal_hub_theme'

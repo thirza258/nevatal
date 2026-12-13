@@ -38,6 +38,7 @@ export interface PostQuery {
   perPage?: number
   category?: number
   search?: string
+  locale?: string
 }
 
 interface CacheEntry<T> {
@@ -110,9 +111,10 @@ const basesInOrder = (): string[] => {
 
 const getJson = async <T>(
   path: string,
-  ttl: number = DEFAULT_POSTS_TTL
+  ttl: number = DEFAULT_POSTS_TTL,
+  locale?: string
 ): Promise<{ data: T; headers: Headers }> => {
-  const cacheKey = path
+  const cacheKey = locale ? `${locale}:${path}` : path
 
   // Tier 1: In-memory cache
   const memoryHit = memoryCache.get(cacheKey) as CacheEntry<T> | undefined
@@ -135,7 +137,10 @@ const getJson = async <T>(
     const timer = setTimeout(() => controller.abort(), REQUEST_TIMEOUT)
     try {
       const response = await fetch(url, {
-        headers: { Accept: 'application/json' },
+        headers: {
+          Accept: 'application/json',
+          ...(locale ? { 'Accept-Language': locale } : {}),
+        },
         signal: controller.signal,
       })
       if (!response.ok) {
@@ -187,7 +192,11 @@ export const getPosts = async (query: PostQuery = {}): Promise<PostPage> => {
   if (query.category) params.set('categories', String(query.category))
   if (query.search) params.set('search', query.search)
 
-  const { data, headers } = await getJson<WPPost[]>(`/posts?${params.toString()}`, DEFAULT_POSTS_TTL)
+  const { data, headers } = await getJson<WPPost[]>(
+    `/posts?${params.toString()}`,
+    DEFAULT_POSTS_TTL,
+    query.locale,
+  )
   return {
     posts: data,
     total: Number(headers.get('x-wp-total') ?? data.length),
@@ -195,23 +204,31 @@ export const getPosts = async (query: PostQuery = {}): Promise<PostPage> => {
   }
 }
 
-export const getCategories = async (): Promise<WPCategory[]> => {
+export const getCategories = async (locale?: string): Promise<WPCategory[]> => {
   const params = new URLSearchParams({
     per_page: '100',
     orderby: 'count',
     order: 'desc',
     _fields: 'id,name,slug,count',
   })
-  const { data } = await getJson<WPCategory[]>(`/categories?${params.toString()}`, CATEGORIES_TTL)
+  const { data } = await getJson<WPCategory[]>(
+    `/categories?${params.toString()}`,
+    CATEGORIES_TTL,
+    locale,
+  )
   return data.filter((category) => category.count > 0 && category.slug !== 'uncategorized')
 }
 
-export const getPostBySlug = async (slug: string): Promise<WPPost | null> => {
+export const getPostBySlug = async (slug: string, locale?: string): Promise<WPPost | null> => {
   const params = new URLSearchParams({
     slug,
     _embed: 'wp:featuredmedia,author',
   })
-  const { data } = await getJson<WPPost[]>(`/posts?${params.toString()}`, SINGLE_POST_TTL)
+  const { data } = await getJson<WPPost[]>(
+    `/posts?${params.toString()}`,
+    SINGLE_POST_TTL,
+    locale,
+  )
   return data[0] ?? null
 }
 

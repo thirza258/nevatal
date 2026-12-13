@@ -10,10 +10,13 @@ import { easeOut, spring } from '../lib/motion'
 import { usePageMeta } from '../lib/seo'
 import { decodeHtml, formatNumber } from '../lib/text'
 import { getCategories, getPosts, WpError, type WPCategory, type WPPost } from '../lib/wp'
+import { useTranslation } from 'react-i18next'
 
 const PER_PAGE = 9
 
 const BlogPage = () => {
+  const { i18n } = useTranslation()
+  const locale = i18n.resolvedLanguage ?? 'en'
   const [searchParams, setSearchParams] = useSearchParams()
   const pageValue = Number(searchParams.get('page') ?? '1')
   const page = Number.isFinite(pageValue) && pageValue > 0 ? Math.floor(pageValue) : 1
@@ -42,7 +45,7 @@ const BlogPage = () => {
 
   useEffect(() => {
     let alive = true
-    getCategories()
+    getCategories(locale)
       .then((data) => {
         if (alive) setCategories(data)
       })
@@ -52,7 +55,7 @@ const BlogPage = () => {
     return () => {
       alive = false
     }
-  }, [])
+  }, [locale])
 
   useEffect(() => {
     if (!categories) return
@@ -63,7 +66,7 @@ const BlogPage = () => {
       ? categories.find((item) => item.slug === categorySlug)?.id
       : undefined
 
-    getPosts({ page, perPage: PER_PAGE, category, search: query || undefined })
+    getPosts({ page, perPage: PER_PAGE, category, search: query || undefined, locale })
       .then((result) => {
         if (!alive) return
         setPosts(result.posts)
@@ -85,7 +88,7 @@ const BlogPage = () => {
     return () => {
       alive = false
     }
-  }, [categories, categorySlug, page, query, retryToken])
+  }, [categories, categorySlug, page, query, retryToken, locale])
 
   const categoryNames = useMemo(() => {
     const map: Record<string, string> = {}

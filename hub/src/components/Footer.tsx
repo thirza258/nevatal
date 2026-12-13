@@ -1,4 +1,5 @@
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
+import { getLocaleFromPath, localizedPath } from '../lib/locales'
 import { motion, type Variants } from 'framer-motion'
 import {
   AI_HUB_COURSES_URL,
@@ -23,6 +24,19 @@ const FooterColumn = ({
   title: string
   links: Array<{ label: string; href: string; external?: boolean }>
 }) => (
+  <LocalizedFooterColumn title={title} links={links} />
+)
+
+const LocalizedFooterColumn = ({
+  title,
+  links,
+}: {
+  title: string
+  links: Array<{ label: string; href: string; external?: boolean }>
+}) => {
+  const { pathname } = useLocation()
+  const locale = getLocaleFromPath(pathname) ?? 'en'
+  return (
   <div>
     <h3 className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-ink/75">{title}</h3>
     <ul className="mt-5 space-y-3 text-[15px]">
@@ -39,7 +53,7 @@ const FooterColumn = ({
               <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           ) : (
-            <Link to={link.href} className="link-underline text-ink">
+            <Link to={localizedPath(link.href, locale)} className="link-underline text-ink">
               {link.label}
             </Link>
           )}
@@ -47,7 +61,8 @@ const FooterColumn = ({
       ))}
     </ul>
   </div>
-)
+  )
+}
 
 const LETTERS = 'NEVATAL'.split('')
 // The plum dots of the logo, hung off a few of the letters.
@@ -114,7 +129,10 @@ const Wordmark = () => {
   )
 }
 
-const Footer = () => (
+const Footer = () => {
+  const { pathname } = useLocation()
+  const locale = getLocaleFromPath(pathname) ?? 'en'
+  return (
   <footer className="relative overflow-clip rounded-t-[36px] bg-sun text-ink sm:rounded-t-[64px]">
     <div className="container-x pt-20 sm:pt-24">
       <div className="mb-12 flex justify-center border-b border-ink/15 pb-10">
@@ -226,7 +244,7 @@ const Footer = () => (
       <div className="mt-6 flex flex-col gap-3 border-t border-ink/15 pt-6 text-xs text-ink/75 sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} Nevatal. MIT Licensed. This project is under nevatal.id for educational purposes.</p>
         <div className="flex flex-wrap items-center gap-4">
-          <Link to="/about" className="hover:text-ink hover:underline">
+          <Link to={localizedPath('/about', locale)} className="hover:text-ink hover:underline">
             About
           </Link>
           <a
@@ -245,10 +263,10 @@ const Footer = () => (
           >
             For recruiters <span aria-hidden="true">→</span>
           </a>
-          <Link to="/privacy" className="hover:text-ink hover:underline">
+          <Link to={localizedPath('/privacy', locale)} className="hover:text-ink hover:underline">
             Privacy Policy
           </Link>
-          <Link to="/terms" className="hover:text-ink hover:underline">
+          <Link to={localizedPath('/terms', locale)} className="hover:text-ink hover:underline">
             Terms of Service
           </Link>
           <span>
@@ -261,6 +279,7 @@ const Footer = () => (
       </div>
     </div>
   </footer>
-)
+  )
+}
 
 export default Footer

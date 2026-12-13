@@ -11,6 +11,7 @@ import {
   TextField,
   type Option,
 } from '../../components/FormControls';
+import { useTranslation } from 'react-i18next';
 
 const CONTENT_TYPES: Option[] = [
   { value: 'article', label: 'Article' },
@@ -51,6 +52,7 @@ const STRUCTURES: Option[] = [
 ];
 
 const WriterPage: React.FC = () => {
+  const { t } = useTranslation(['common', 'tools']);
   const [topic, setTopic] = useState('');
   const [contentType, setContentType] = useState(CONTENT_TYPES[0].value);
   const [tone, setTone] = useState(TONES[0].value);
@@ -174,7 +176,7 @@ const WriterPage: React.FC = () => {
 
   return (
     <PageLayout
-      title="Writer"
+      title={t('writer', { ns: 'tools' })}
       description="Turn a brief into a finished draft. Describe the topic, pick the format and tone, and the model writes the piece for you."
       onClear={handleClear}
       error={error}
