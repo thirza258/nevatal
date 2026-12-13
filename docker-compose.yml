@@ -20,7 +20,6 @@ services:
     container_name: nevatal_backend
     command: /app/entrypoint.sh
     volumes:
-      - ./backend:/app
       - media_data:/app/media
     # Also not published: reaching Django directly would bypass nginx, and with
     # it the request size limit and the security headers. The frontend proxies
