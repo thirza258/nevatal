@@ -15,6 +15,7 @@ import { CATEGORY_SHAPE } from '../lib/categories'
 import { AI_HUB_URL, SITE_URL } from '../lib/constants'
 import { easeOut, spring } from '../lib/motion'
 import { usePageMeta } from '../lib/seo'
+import { useTranslation } from 'react-i18next'
 
 type Filter = 'All' | ProjectCategory
 
@@ -62,6 +63,7 @@ const PROJECTS_LD = {
 }
 
 const ProjectsPage = () => {
+  const { t } = useTranslation('home')
   const [filter, setFilter] = useState<Filter>('All')
   const [query, setQuery] = useState('')
 
@@ -92,8 +94,8 @@ const ProjectsPage = () => {
         eyebrow="Portfolio"
         shape="circle"
         shapeColor="cobalt"
-        title="Work that ships."
-        accent="ships."
+        title={t('workThatShips')}
+        accent={t('workThatShipsAccent')}
         seed="projects-hero"
         lead={
           <p>
@@ -164,11 +166,11 @@ const ProjectsPage = () => {
 
             <label className="flex w-full items-center gap-2 rounded-full border border-ink/15 bg-paper px-4 py-2.5 transition-colors focus-within:border-ink lg:w-72">
               <Search className="h-4 w-4 flex-none text-ink/75" />
-              <span className="sr-only">Search projects</span>
+              <span className="sr-only">{t('searchProjects')}</span>
               <input
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
-                placeholder="Search the portfolio…"
+                placeholder={t('searchPortfolio')}
                 className="w-full min-w-0 bg-transparent text-sm text-ink placeholder:text-ink/70 focus:outline-none"
               />
             </label>
@@ -178,7 +180,7 @@ const ProjectsPage = () => {
         <div className="container-x relative">
           <div className="mt-8 flex items-center justify-between gap-4 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/75">
             <p className="flex items-baseline gap-1.5">
-              Showing
+              {t('showing')}
               <motion.span
                 key={visible.length}
                 initial={{ opacity: 0, y: -6 }}
@@ -187,9 +189,9 @@ const ProjectsPage = () => {
               >
                 {visible.length}
               </motion.span>
-              of {PROJECTS.length} projects
+              {t('of')} {PROJECTS.length} projects
             </p>
-            <p className="hidden sm:block">{filter === 'All' ? 'All categories' : filter}</p>
+            <p className="hidden sm:block">{filter === 'All' ? t('allCategories') : filter}</p>
           </div>
 
           <motion.div

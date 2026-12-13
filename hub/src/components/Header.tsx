@@ -76,7 +76,7 @@ const Header = () => {
             ) : (
               <>
                 <span className="truncate sm:hidden">Nevatal AI Hub is live — 17 tools</span>
-                <span className="hidden truncate sm:inline">Nevatal AI Hub is live — seventeen tools, your own key</span>
+                    <span className="hidden truncate sm:inline">Nevatal AI Hub is live — seventeen tools, your own key</span>
               </>
             )}
           </span>

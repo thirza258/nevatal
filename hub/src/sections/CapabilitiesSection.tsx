@@ -9,6 +9,7 @@ import { ArrowDown, ArrowRight, ArrowUpRight } from '../components/icons'
 import type { PolarShape } from '../lib/shapes'
 import { spring } from '../lib/motion'
 import { scrollToSection } from '../lib/scroll'
+import { useTranslation } from 'react-i18next'
 
 interface CapabilityLink {
   label: string
@@ -78,6 +79,7 @@ const CAPABILITIES: Capability[] = [
 ]
 
 const CapabilitiesSection = () => {
+  const { t } = useTranslation('home')
   const [activeId, setActiveId] = useState(CAPABILITIES[0].id)
   const active = CAPABILITIES.find((capability) => capability.id === activeId) ?? CAPABILITIES[0]
 
@@ -86,11 +88,11 @@ const CapabilitiesSection = () => {
       <div className="container-x relative grid grid-cols-1 gap-16 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
         <Reveal>
           <p className="eyebrow text-ink">
-            <Shape kind="half" color="cobalt" className="h-3.5 w-3.5" /> How we work
+            <Shape kind="half" color="cobalt" className="h-3.5 w-3.5" /> {t('howWeWork')}
           </p>
           <Heading
-            text="A studio built across disciplines."
-            accent="disciplines."
+            text={t('studioDisciplines')}
+            accent={t('disciplinesAccent')}
             squiggle
             className="h-section mt-6"
           />
@@ -125,7 +127,7 @@ const CapabilitiesSection = () => {
           </div>
 
           <Link to="/about" className="btn btn-line mt-10">
-            Inside the studio <ArrowRight className="h-4 w-4" />
+            {t('insideStudio')} <ArrowRight className="h-4 w-4" />
           </Link>
         </Reveal>
 
@@ -175,14 +177,14 @@ const CapabilitiesSection = () => {
           onClick={() => scrollToSection('writing')}
           className="btn btn-ink"
         >
-          Read latest writing <ArrowDown className="h-4 w-4" />
+          {t('readWriting')} <ArrowDown className="h-4 w-4" />
         </button>
         <button
           type="button"
           onClick={() => scrollToSection('final-cta')}
           className="btn btn-line"
         >
-          Get in touch <ArrowDown className="h-4 w-4" />
+          {t('getInTouch')} <ArrowDown className="h-4 w-4" />
         </button>
       </div>
     </section>

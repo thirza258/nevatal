@@ -11,12 +11,14 @@ import { PROJECT_CATEGORIES, PROJECTS, type ProjectCategory } from '../data/proj
 import { CATEGORY_SHAPE } from '../lib/categories'
 import { spring } from '../lib/motion'
 import { scrollToSection } from '../lib/scroll'
+import { useTranslation } from 'react-i18next'
 
 type Filter = 'All' | ProjectCategory
 
 const FILTERS: Filter[] = ['All', ...PROJECT_CATEGORIES]
 
 const FeaturedProjects = () => {
+  const { t } = useTranslation('home')
   const [filter, setFilter] = useState<Filter>('All')
 
   const visible = useMemo(
@@ -31,16 +33,16 @@ const FeaturedProjects = () => {
         <Reveal className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
           <div>
             <p className="eyebrow text-ink">
-              <Shape kind="burst" color="plum" className="h-3.5 w-3.5" /> Selected projects
+              <Shape kind="burst" color="plum" className="h-3.5 w-3.5" /> {t('featured')}
             </p>
-            <Heading text="Made to be explored." accent="explored." squiggle className="h-section mt-6" />
+            <Heading text={t('featuredTitle')} accent={t('featuredAccent')} squiggle className="h-section mt-6" />
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/65">
               Every project below is live, maintained and openable — filter by discipline, preview
               the interface, or jump straight into the product.
             </p>
           </div>
           <Link to="/projects" className="btn btn-line flex-none">
-            All {PROJECTS.length} projects <ArrowRight className="h-4 w-4" />
+            {t('allProjects', { count: PROJECTS.length })} <ArrowRight className="h-4 w-4" />
           </Link>
         </Reveal>
 
@@ -79,7 +81,7 @@ const FeaturedProjects = () => {
         </Reveal>
 
         <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-ink/75">
-          Showing {visible.length} of {PROJECTS.length} projects
+          {t('showingProjects', { visible: visible.length, total: PROJECTS.length })}
         </p>
 
         <motion.div layout className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -92,14 +94,14 @@ const FeaturedProjects = () => {
 
         <div className="mt-14 flex flex-wrap items-center justify-center gap-3">
           <Link to="/projects" className="btn btn-ink">
-            View full portfolio ({PROJECTS.length} projects) <ArrowRight className="h-4 w-4" />
+            {t('viewPortfolio', { count: PROJECTS.length })} <ArrowRight className="h-4 w-4" />
           </Link>
           <button
             type="button"
             onClick={() => scrollToSection('learning')}
             className="btn btn-line"
           >
-            Explore learning platforms <ArrowDown className="h-4 w-4" />
+            {t('exploreLearning')} <ArrowDown className="h-4 w-4" />
           </button>
         </div>
       </div>

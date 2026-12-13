@@ -9,6 +9,7 @@ import Typewriter from '../components/motion/Typewriter'
 import { ArrowDown } from '../components/icons'
 import { spring } from '../lib/motion'
 import { scrollToSection } from '../lib/scroll'
+import { useTranslation } from 'react-i18next'
 
 const LAYERS: Array<{
   id: string
@@ -95,6 +96,7 @@ LIMIT 20;`,
 ]
 
 const EngineeringShowcase = () => {
+  const { t } = useTranslation('home')
   const [activeId, setActiveId] = useState(LAYERS[0].id)
   const active = LAYERS.find((layer) => layer.id === activeId) ?? LAYERS[0]
 
@@ -104,11 +106,11 @@ const EngineeringShowcase = () => {
       <div className="container-x relative">
         <Reveal>
           <p className="eyebrow text-ink">
-            <Shape kind="square" color="ink" className="h-3 w-3" /> Product engineering
+            <Shape kind="square" color="ink" className="h-3 w-3" /> {t('productEngineering')}
           </p>
           <Heading
-            text="From an idea to a working product."
-            accent="working product."
+            text={t('ideaToProduct')}
+            accent={t('ideaToProductAccent')}
             className="h-section mt-6 max-w-4xl"
           />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
@@ -212,14 +214,14 @@ const EngineeringShowcase = () => {
             onClick={() => scrollToSection('featured-projects')}
             className="btn btn-ink"
           >
-            Browse selected projects <ArrowDown className="h-4 w-4" />
+            {t('browseProjects')} <ArrowDown className="h-4 w-4" />
           </button>
           <button
             type="button"
             onClick={() => scrollToSection('infrastructure')}
             className="btn btn-line"
           >
-            Infrastructure details <ArrowDown className="h-4 w-4" />
+            {t('infrastructureDetails')} <ArrowDown className="h-4 w-4" />
           </button>
         </Reveal>
       </div>

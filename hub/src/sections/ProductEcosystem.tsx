@@ -13,6 +13,7 @@ import { useInViewport } from '../lib/inview'
 import { easeOut, spring } from '../lib/motion'
 import { shuffle } from '../lib/random'
 import { scrollToSection } from '../lib/scroll'
+import { useTranslation } from 'react-i18next'
 
 const AUTO_ADVANCE_MS = 5200
 
@@ -22,6 +23,7 @@ const AUTO_ADVANCE_MS = 5200
  * project hands control to the visitor, and Shuffle deals again.
  */
 const ProductEcosystem = () => {
+  const { t } = useTranslation('home')
   const [deck] = useState(() => shuffle(LIVE_PROJECTS))
   const [activeSlug, setActiveSlug] = useState(() => deck[0].slug)
   const [autoplay, setAutoplay] = useState(true)
@@ -81,14 +83,14 @@ const ProductEcosystem = () => {
           </Reveal>
           <Reveal delay={0.1} className="flex flex-wrap items-center gap-3">
             <span className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/80">
-              All {deck.length} live products
+              {t('allProjects', { count: deck.length })}
             </span>
             <button
               type="button"
               onClick={() => scrollToSection('ai-hub')}
               className="btn btn-ink !px-4"
             >
-              Next: AI Workspace <ArrowDown className="h-4 w-4" />
+              {t('nextAiWorkspace')} <ArrowDown className="h-4 w-4" />
             </button>
           </Reveal>
         </div>
@@ -153,7 +155,7 @@ const ProductEcosystem = () => {
               <button
                 type="button"
                 onClick={() => setAutoplay((value) => !value)}
-                aria-label={autoplay ? 'Pause the project slideshow' : 'Play the project slideshow'}
+                aria-label={autoplay ? t('pauseSlideshow') : t('playSlideshow')}
                 className="grid h-9 w-9 flex-none place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:h-8 sm:w-8"
               >
                 {autoplay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}

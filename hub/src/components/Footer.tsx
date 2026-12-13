@@ -1,5 +1,6 @@
 import { Link, useLocation } from 'react-router-dom'
 import { getLocaleFromPath, localizedPath } from '../lib/locales'
+import { useTranslation } from 'react-i18next'
 import { motion, type Variants } from 'framer-motion'
 import {
   AI_HUB_COURSES_URL,
@@ -80,6 +81,7 @@ const letter: Variants = {
 
 const Wordmark = () => {
   const { isChristmas } = useTheme()
+  const { t } = useTranslation('home')
 
   return (
     <div className="relative mt-16 select-none px-2 sm:mt-20">
@@ -122,7 +124,7 @@ const Wordmark = () => {
         className="absolute right-5 top-0 z-20 flex items-center gap-2 rounded-full border border-ink/20 bg-sun px-3.5 py-1.5 font-mono text-[11px] font-medium uppercase tracking-[0.14em] text-ink shadow-sm transition-all hover:border-ink hover:bg-ink hover:text-sun"
         aria-label="Scroll back to top"
       >
-        <span>Back to top</span>
+        <span>{t('backTop')}</span>
         <ArrowUp className="h-3.5 w-3.5" />
       </button>
     </div>
@@ -131,6 +133,7 @@ const Wordmark = () => {
 
 const Footer = () => {
   const { pathname } = useLocation()
+  const { t } = useTranslation(['home', 'navigation'])
   const locale = getLocaleFromPath(pathname) ?? 'en'
   return (
   <footer className="relative overflow-clip rounded-t-[36px] bg-sun text-ink sm:rounded-t-[64px]">
@@ -193,18 +196,18 @@ const Footer = () => {
         </div>
 
         <FooterColumn
-          title="Explore"
+          title={t('explore')}
           links={[
-            { label: 'About', href: '/about' },
-            { label: 'Projects', href: '/projects' },
-            { label: 'Writing', href: '/blog' },
-            { label: 'Privacy Policy', href: '/privacy' },
-            { label: 'Terms of Service', href: '/terms' },
+            { label: t('about', { ns: 'navigation' }), href: '/about' },
+            { label: t('projects', { ns: 'navigation' }), href: '/projects' },
+            { label: t('writing', { ns: 'navigation' }), href: '/blog' },
+            { label: t('privacy', { ns: 'seo', defaultValue: 'Privacy Policy' }), href: '/privacy' },
+            { label: t('terms', { ns: 'seo', defaultValue: 'Terms of Service' }), href: '/terms' },
           ]}
         />
 
         <FooterColumn
-          title="Products"
+          title={t('products')}
           links={[
             { label: 'Nevatal AI Hub', href: AI_HUB_URL, external: true },
             { label: 'Free AI courses', href: AI_HUB_COURSES_URL, external: true },
@@ -218,12 +221,12 @@ const Footer = () => {
         />
 
         <FooterColumn
-          title="Elsewhere"
+          title={t('elsewhere')}
           links={[
-            { label: 'Portfolio', href: portfolioUrl('about_builder'), external: true },
-            { label: 'GitHub profile', href: GITHUB_PROFILE_URL, external: true },
-            { label: 'Nevatal source', href: GITHUB_URL, external: true },
-            { label: 'WordPress archive', href: WP_SITE_URL, external: true },
+            { label: t('portfolio'), href: portfolioUrl('about_builder'), external: true },
+            { label: t('githubProfile'), href: GITHUB_PROFILE_URL, external: true },
+            { label: t('nevatalSource'), href: GITHUB_URL, external: true },
+            { label: t('wpArchive'), href: WP_SITE_URL, external: true },
           ]}
         />
       </div>

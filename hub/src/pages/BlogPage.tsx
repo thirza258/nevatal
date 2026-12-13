@@ -15,7 +15,7 @@ import { useTranslation } from 'react-i18next'
 const PER_PAGE = 9
 
 const BlogPage = () => {
-  const { i18n } = useTranslation()
+  const { i18n, t } = useTranslation(['home', 'seo'])
   const locale = i18n.resolvedLanguage ?? 'en'
   const [searchParams, setSearchParams] = useSearchParams()
   const pageValue = Number(searchParams.get('page') ?? '1')
@@ -130,18 +130,18 @@ const BlogPage = () => {
     resultsRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
   }
 
-  const chips = [{ slug: '', label: 'All writing' }].concat(
+  const chips = [{ slug: '', label: t('allWritingFilter') }].concat(
     (categories ?? []).slice(0, 8).map((category) => ({ slug: category.slug, label: decodeHtml(category.name) }))
   )
 
   return (
     <>
       <PageHero
-        eyebrow="Writing"
+        eyebrow={t('latestWriting')}
         shape="squiggle"
         shapeColor="cobalt"
-        title="Notes from the workshop."
-        accent="workshop."
+        title={t('writingTitle')}
+        accent={t('writingAccent')}
         seed="blog-hero"
         lead={
           <p>
@@ -161,12 +161,12 @@ const BlogPage = () => {
           <input
             value={searchInput}
             onChange={(event) => setSearchInput(event.target.value)}
-            placeholder="Search the archive…"
-            aria-label="Search articles"
+            placeholder={t('searchArchive')}
+            aria-label={t('searchArticles')}
             className="min-w-0 flex-1 bg-transparent px-1 py-2 text-sm text-ink placeholder:text-ink/70 focus:outline-none"
           />
           <button type="submit" className="btn btn-ink !px-5 !py-2.5">
-            Search
+            {t('search')}
           </button>
         </motion.form>
       </PageHero>
@@ -176,8 +176,8 @@ const BlogPage = () => {
           <div className="flex flex-col gap-4 border-y border-ink/10 py-6">
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-ink/75">
               {status === 'ready'
-                ? `${formatNumber(total)} article${total === 1 ? '' : 's'}`
-                : 'Loading the archive'}
+                ? `${formatNumber(total)} ${t(total === 1 ? 'article' : 'articles')}`
+                : t('loadingArchive')}
               {query && status === 'ready' ? ` for “${query}”` : ''}
             </p>
 
@@ -247,8 +247,8 @@ const BlogPage = () => {
             {status === 'ready' && posts.length === 0 && (
               <div className="rounded-[30px] border border-ink/10 p-10 text-center sm:col-span-2 lg:col-span-3">
                 <Shape kind="squiggle" color="cobalt" className="mx-auto h-12 w-16" />
-                <p className="mt-5 font-display text-2xl font-semibold tracking-[-0.03em]">No articles found.</p>
-                <p className="mt-2 text-sm text-ink/75">Try a different search term or browse every category.</p>
+                <p className="mt-5 font-display text-2xl font-semibold tracking-[-0.03em]">{t('noArticlesFound')}</p>
+                <p className="mt-2 text-sm text-ink/75">{t('tryDifferentSearch')}</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -258,7 +258,7 @@ const BlogPage = () => {
                   }}
                   className="btn btn-ink mt-6"
                 >
-                  Clear search and filters
+                  {t('clearSearchFilters')}
                 </button>
               </div>
             )}
@@ -273,10 +273,10 @@ const BlogPage = () => {
                 aria-label="Previous page"
                 className="btn btn-line !px-3 disabled:cursor-not-allowed disabled:opacity-40 sm:!px-5"
               >
-                <ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">Previous</span>
+                <ArrowLeft className="h-4 w-4" /> <span className="hidden sm:inline">{t('previous')}</span>
               </button>
               <p className="font-mono text-[11px] text-ink/75 sm:text-xs">
-                Page {page} of {totalPages}
+                {t('page', { page, total: totalPages })}
               </p>
               <button
                 type="button"
@@ -285,7 +285,7 @@ const BlogPage = () => {
                 aria-label="Next page"
                 className="btn btn-line !px-3 disabled:cursor-not-allowed disabled:opacity-40 sm:!px-5"
               >
-                <span className="hidden sm:inline">Next</span> <ArrowRight className="h-4 w-4" />
+                <span className="hidden sm:inline">{t('next')}</span> <ArrowRight className="h-4 w-4" />
               </button>
             </div>
           )}

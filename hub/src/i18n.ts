@@ -5,6 +5,7 @@ import englishSeo from './locales/en/seo.json'
 import englishAgentWorld from './locales/en/agentWorld.json'
 import englishMarketing from './locales/en/marketing.json'
 import englishLegal from './locales/en/legal.json'
+import englishHome from './locales/en/home.json'
 
 export const LOCALES = ['en', 'zh-CN', 'ja', 'hi', 'id', 'es', 'ru'] as const
 export type Locale = (typeof LOCALES)[number]
@@ -64,6 +65,15 @@ const legalLoaders: Partial<Record<Locale, () => Promise<{ default: typeof engli
   ru: () => import('./locales/ru/legal.json'),
 }
 
+const homeLoaders: Partial<Record<Locale, () => Promise<{ default: typeof englishHome }>>> = {
+  'zh-CN': () => import('./locales/zh-CN/home.json'),
+  ja: () => import('./locales/ja/home.json'),
+  hi: () => import('./locales/hi/home.json'),
+  id: () => import('./locales/id/home.json'),
+  es: () => import('./locales/es/home.json'),
+  ru: () => import('./locales/ru/home.json'),
+}
+
 const loadedLocales = new Set<Locale>(['en'])
 
 export const resolveLocale = (language: string | undefined): Locale => {
@@ -98,7 +108,7 @@ const initialized = i18n.use(initReactI18next).init({
   fallbackLng: 'en',
   supportedLngs: [...LOCALES],
   defaultNS: 'navigation',
-  resources: { en: { navigation: english, seo: englishSeo, agentWorld: englishAgentWorld, marketing: englishMarketing, legal: englishLegal } },
+  resources: { en: { navigation: english, seo: englishSeo, agentWorld: englishAgentWorld, marketing: englishMarketing, legal: englishLegal, home: englishHome } },
   interpolation: { escapeValue: false },
   react: { useSuspense: false },
 })
@@ -110,6 +120,7 @@ const loadLocale = async (locale: Locale) => {
   const agentWorldLoader = agentWorldLoaders[locale]
   const marketingLoader = marketingLoaders[locale]
   const legalLoader = legalLoaders[locale]
+  const homeLoader = homeLoaders[locale]
   if (loader) {
     const { default: messages } = await loader()
     i18n.addResourceBundle(locale, 'navigation', messages as Record<string, unknown>, true, true)
@@ -129,6 +140,10 @@ const loadLocale = async (locale: Locale) => {
   if (legalLoader) {
     const { default: messages } = await legalLoader()
     i18n.addResourceBundle(locale, 'legal', messages, true, true)
+  }
+  if (homeLoader) {
+    const { default: messages } = await homeLoader()
+    i18n.addResourceBundle(locale, 'home', messages, true, true)
   }
   loadedLocales.add(locale)
 }

@@ -11,6 +11,7 @@ import { revealProps } from '../lib/inview'
 import { cardIn, spring } from '../lib/motion'
 import { shuffle } from '../lib/random'
 import { scrollToSection } from '../lib/scroll'
+import { useTranslation } from 'react-i18next'
 
 const STAGES = [
   {
@@ -109,6 +110,7 @@ const AICard = ({ project, frame }: { project: Project; frame: string }) => {
 }
 
 const AICapabilities = () => {
+  const { t } = useTranslation('home')
   const [activeId, setActiveId] = useState('reranking')
   const [deck] = useState(deal)
   const active = STAGES.find((stage) => stage.id === activeId) ?? STAGES[0]
@@ -130,11 +132,11 @@ const AICapabilities = () => {
       <div className="container-x relative">
         <Reveal>
           <p className="eyebrow text-ink">
-            <Shape kind="sparkle" color="cobalt" className="h-4 w-4" /> Applied AI
+            <Shape kind="sparkle" color="cobalt" className="h-4 w-4" /> {t('appliedAi')}
           </p>
           <Heading
-            text="Beyond the prompt. Into the system."
-            accent="Into the system."
+            text={t('beyondPrompt')}
+            accent={t('beyondPromptAccent')}
             className="h-section mt-6 max-w-4xl"
           />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">

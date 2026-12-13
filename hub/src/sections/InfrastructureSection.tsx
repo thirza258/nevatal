@@ -8,6 +8,7 @@ import Reveal from '../components/motion/Reveal'
 import { ArrowDown, ArrowUpRight } from '../components/icons'
 import { spring } from '../lib/motion'
 import { scrollToSection } from '../lib/scroll'
+import { useTranslation } from 'react-i18next'
 
 const COMPONENTS: Array<{
   id: string
@@ -74,6 +75,7 @@ const COMPONENTS: Array<{
 ]
 
 const InfrastructureSection = () => {
+  const { t } = useTranslation('home')
   const [activeId, setActiveId] = useState('services')
   const active = COMPONENTS.find((component) => component.id === activeId) ?? COMPONENTS[0]
 
@@ -83,11 +85,11 @@ const InfrastructureSection = () => {
       <div className="container-x relative">
         <Reveal>
           <p className="eyebrow text-ink">
-            <Shape kind="dots" color="ink" className="h-3.5 w-3.5" /> Infrastructure
+            <Shape kind="dots" color="ink" className="h-3.5 w-3.5" /> {t('infrastructure')}
           </p>
           <Heading
-            text="The systems behind the experience."
-            accent="experience."
+            text={t('systemsBehind')}
+            accent={t('systemsBehindAccent')}
             className="h-section mt-6 max-w-4xl"
           />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
@@ -185,7 +187,7 @@ const InfrastructureSection = () => {
             onClick={() => scrollToSection('capabilities')}
             className="btn btn-ink"
           >
-            View studio capabilities <ArrowDown className="h-4 w-4" />
+            {t('viewCapabilities')} <ArrowDown className="h-4 w-4" />
           </button>
         </Reveal>
       </div>

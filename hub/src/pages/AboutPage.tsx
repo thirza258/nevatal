@@ -20,6 +20,7 @@ import {
 import { trackEvent } from '../lib/analytics'
 import { easeOut, spring } from '../lib/motion'
 import { usePageMeta } from '../lib/seo'
+import { useTranslation } from 'react-i18next'
 
 const PRINCIPLES: Array<{ title: string; body: string; shape: ShapeKind; color: ShapeColor }> = [
   {
@@ -69,6 +70,7 @@ const STATS = [
 ]
 
 const AboutPage = () => {
+  const { t } = useTranslation('home')
   usePageMeta({
     title: 'About — Nevatal',
     description:
@@ -79,11 +81,11 @@ const AboutPage = () => {
   return (
     <>
       <PageHero
-        eyebrow="About"
+        eyebrow={t('about', { ns: 'navigation' })}
         shape="flower"
         shapeColor="sun"
-        title="Independent by design. AI-first by default."
-        accent="AI-first by default."
+        title={t('aboutTitle')}
+        accent={t('aboutAccent')}
         seed="about-hero"
         lead={
           <p>
@@ -124,7 +126,7 @@ const AboutPage = () => {
             <p className="eyebrow text-ink">
               <Shape kind="circle" color="cobalt" className="h-3 w-3" /> The work
             </p>
-            <Heading text="One studio, many products." accent="many products." className="h-section mt-6" />
+            <Heading text={t('aboutOneStudio')} accent={t('aboutOneStudioAccent')} className="h-section mt-6" />
           </Reveal>
           <Reveal delay={0.08} className="space-y-5 text-lg leading-relaxed text-ink/80">
             <p>
@@ -199,7 +201,7 @@ const AboutPage = () => {
             <p className="eyebrow text-ink">
               <Shape kind="sparkle" color="paper" className="h-4 w-4" /> Principles
             </p>
-            <Heading text="How the work gets built." accent="gets built." className="h-section mt-6" />
+            <Heading text={t('aboutHowBuilt')} accent={t('aboutHowBuiltAccent')} className="h-section mt-6" />
           </Reveal>
 
           <Stagger className="mt-14 grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -235,7 +237,7 @@ const AboutPage = () => {
             <p className="eyebrow text-ink">
               <Shape kind="dots" color="plum" className="h-3.5 w-3.5" /> The stack
             </p>
-            <Heading text="Boring where it counts." accent="it counts." squiggle className="h-section mt-6" />
+            <Heading text={t('aboutBoring')} accent={t('aboutBoringAccent')} squiggle className="h-section mt-6" />
             <p className="mt-6 text-lg leading-relaxed text-ink/80">
               The tools are chosen for what they make possible under load, not for a launch post.
               Everything ships in containers and can be rebuilt from source.

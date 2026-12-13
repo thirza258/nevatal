@@ -9,6 +9,7 @@ import { ArrowDown, ArrowUpRight } from '../components/icons'
 import type { PolarShape } from '../lib/shapes'
 import { spring } from '../lib/motion'
 import { scrollToSection } from '../lib/scroll'
+import { useTranslation } from 'react-i18next'
 
 const TOPICS: Array<{
   id: string
@@ -65,6 +66,7 @@ const TOPICS: Array<{
 ]
 
 const LearningSection = () => {
+  const { t } = useTranslation('home')
   const [activeId, setActiveId] = useState(TOPICS[0].id)
   const active = TOPICS.find((topic) => topic.id === activeId) ?? TOPICS[0]
 
@@ -74,9 +76,9 @@ const LearningSection = () => {
       <div className="container-x relative grid grid-cols-1 gap-14 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
         <Reveal>
           <p className="eyebrow text-ink">
-            <Shape kind="flower" color="sun" className="h-4 w-4" /> Learning
+            <Shape kind="flower" color="sun" className="h-4 w-4" /> {t('learning')}
           </p>
-          <Heading text="Learn by building." accent="building." className="h-section mt-6" />
+          <Heading text={t('learnByBuilding')} accent={t('learnByBuildingAccent')} className="h-section mt-6" />
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">
             Technical concepts explained through working examples — courses, labs and practice that
             stay useful even when you do not have an API key.

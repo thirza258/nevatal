@@ -14,7 +14,6 @@ import Shape, { type ShapeColor, type ShapeKind } from '../components/decor/Shap
 import ShapeField from '../components/decor/ShapeField'
 import AnimatedCounter from '../components/motion/AnimatedCounter'
 import Magnetic from '../components/motion/Magnetic'
-import { MaskWord } from '../components/motion/SplitText'
 import VelocityMarquee from '../components/motion/VelocityMarquee'
 import { ArrowDown, ArrowRight, ArrowUpRight } from '../components/icons'
 import { PROJECTS } from '../data/projects'
@@ -23,6 +22,7 @@ import { useFinePointer } from '../lib/hooks'
 import { cardIn, easeOut, fadeUp } from '../lib/motion'
 import { scrollToSection } from '../lib/scroll'
 import { useTheme } from '../context/ThemeContext'
+import { useTranslation } from 'react-i18next'
 
 const SEPARATORS: Array<{ kind: ShapeKind; color: ShapeColor }> = [
   { kind: 'sparkle', color: 'sun' },
@@ -143,6 +143,7 @@ const ShapeCard = ({
 }
 
 const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
+  const { t } = useTranslation('home')
   const ref = useRef<HTMLElement>(null)
   const reduce = useReducedMotion()
   const { isChristmas } = useTheme()
@@ -150,12 +151,12 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
   const titleY = useTransform(scrollYProgress, [0, 1], ['0%', '10%'])
 
   const stats = [
-    { value: AI_TOOL_COUNT, suffix: '', label: 'AI tools in the flagship workspace', shape: 'sparkle' as const, color: 'sun' as const },
-    { value: PROJECTS.length, suffix: '', label: 'products across the portfolio', shape: 'circle' as const, color: 'cobalt' as const },
+    { value: AI_TOOL_COUNT, suffix: '', label: t('heroAiTools'), shape: 'sparkle' as const, color: 'sun' as const },
+    { value: PROJECTS.length, suffix: '', label: t('heroProducts'), shape: 'circle' as const, color: 'cobalt' as const },
     {
       value: postTotal ?? BLOG_TOTAL_FALLBACK,
       suffix: postTotal ? '' : '+',
-      label: 'articles published on the blog',
+      label: t('heroArticles'),
       shape: 'flower' as const,
       color: 'plum' as const,
     },
@@ -182,7 +183,7 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: easeOut }}
             >
-              <Shape kind="sparkle" color="sun" className="h-4 w-4 flex-none" /> Independent AI studio
+              <Shape kind="sparkle" color="sun" className="h-4 w-4 flex-none" /> {t('heroEyebrow')}
             </motion.p>
             {isChristmas && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-950/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
@@ -199,7 +200,7 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
             className="eyebrow flex-none rounded-full border border-ink/15 px-2.5 py-1.5 text-[10px] text-ink/75 transition-colors hover:border-ink hover:bg-ink hover:text-paper sm:px-3 sm:py-2 sm:text-[11px]"
             aria-label="Scroll to studio section"
           >
-            <span className="whitespace-nowrap">Explore studio</span>
+            <span className="whitespace-nowrap">{t('exploreStudio')}</span>
             <ArrowDown className="h-3.5 w-3.5" />
           </motion.button>
         </div>
@@ -208,43 +209,25 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
           style={{ y: reduce ? 0 : titleY, willChange: 'transform' }}
           className="mt-8 font-display text-[clamp(3rem,8.6vw,8rem)] font-semibold leading-[0.92] tracking-[-0.055em]"
         >
-          <span className="sr-only">AI products that earn their place.</span>
-          <span aria-hidden="true" className="block">
-            <MaskWord delay={0.02}>AI</MaskWord> <MaskWord delay={0.05}>products</MaskWord>{' '}
-            <MaskWord delay={0.08}>that</MaskWord>
-          </span>
-          <span aria-hidden="true" className="block">
-            <MaskWord delay={0.11}>earn</MaskWord> <MaskWord delay={0.14}>their</MaskWord>{' '}
-            <span className="relative isolate inline-block">
-              <motion.span
-                className="absolute -inset-x-[0.06em] bottom-[0.04em] top-[0.2em] -z-10 origin-left rounded-[0.18em] bg-sun"
-                initial={reduce ? false : { scaleX: 0 }}
-                animate={{ scaleX: 1 }}
-                transition={{ delay: 0.28, duration: 0.45, ease: easeOut }}
-              />
-              <MaskWord delay={0.17} className="pr-[0.06em] font-serif font-normal italic tracking-[-0.02em]">
-                place.
-              </MaskWord>
-            </span>
-          </span>
+          <span className="sr-only">{t('heroTitle')}</span>
+          <span aria-hidden="true" className="block">{t('heroTitle')}</span>
         </motion.h1>
 
         <div className="mt-12 grid grid-cols-1 gap-14 pb-16 lg:mt-16 lg:grid-cols-[0.92fr_1.08fr] lg:items-start lg:gap-12">
           <motion.div initial="hidden" animate="show" variants={group}>
             <motion.p variants={fadeUp} className="max-w-md text-lg leading-relaxed text-ink/80 sm:text-xl">
-              Nevatal builds practical AI products, developer tools, and intelligent experiences
-              designed to solve real problems.
+              {t('heroDescription')}
             </motion.p>
 
             <motion.div variants={fadeUp} className="mt-9 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <Link to="/projects" className="btn btn-ink">
-                  Explore the portfolio <ArrowRight className="h-4 w-4" />
+                  {t('explorePortfolio')} <ArrowRight className="h-4 w-4" />
                 </Link>
               </Magnetic>
               <Magnetic>
                 <a href={AI_HUB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-line">
-                  Open the AI Hub <ArrowUpRight className="h-4 w-4" />
+                  {t('openHub')} <ArrowUpRight className="h-4 w-4" />
                 </a>
               </Magnetic>
               <Magnetic>
