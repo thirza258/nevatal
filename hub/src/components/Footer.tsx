@@ -146,13 +146,13 @@ const Footer = () => {
             rel="noopener noreferrer me"
             className="btn btn-ink"
           >
-            Hire the Builder <ArrowUpRight className="h-4 w-4" />
+            {t('hireBuilder')} <ArrowUpRight className="h-4 w-4" />
           </a>
           <a
             href="mailto:nevatalapp@gmail.com"
             className="btn btn-paper border border-ink/20"
           >
-            Contact Nevatal
+            {t('contactNevatal')}
           </a>
         </div>
       </div>
@@ -164,8 +164,7 @@ const Footer = () => {
             <span className="font-display text-lg font-semibold tracking-[-0.03em]">Nevatal</span>
           </div>
           <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-ink/80">
-            An independent AI studio building products that earn their place — and keeping them
-            running on hardware we control. Built by{' '}
+            {t('footerBrandDescription')}{' '}
             <a
               href={portfolioUrl('about_builder')}
               target="_blank"
@@ -210,7 +209,7 @@ const Footer = () => {
           title={t('products')}
           links={[
             { label: 'Nevatal AI Hub', href: AI_HUB_URL, external: true },
-            { label: 'Free AI courses', href: AI_HUB_COURSES_URL, external: true },
+            { label: t('footerFreeCourses'), href: AI_HUB_COURSES_URL, external: true },
             { label: 'Noelle Model Lab', href: 'https://noelle.nevatal.id', external: true },
             { label: 'LeetBug', href: 'https://leetbug.nevatal.id', external: true },
             { label: 'Recommendica', href: 'https://recommendica.nevatal.id', external: true },
@@ -237,7 +236,7 @@ const Footer = () => {
     <div className="container-x pb-10">
       <div className="border-t border-ink/15 pt-6 text-xs leading-relaxed text-ink/75">
         <p>
-          Nevatal is an independent, personal open-source software project developed in Indonesia, documented as technical articles, case studies, and educational resources. All Nevatal projects are strictly personal projects and are not affiliated with any commercial entity. The name was sourced from an automated business name generator for hackathons. The platform operates on a 100% free, non-profit basis (MIT licensed) and takes zero commercial profit. Any marketing, search engine optimization (SEO), and social media outreach conducted for this project is undertaken purely for educational and experimental purposes to study and observe the effectiveness of organic distribution. Not affiliated with, sponsored by, or endorsed by any external corporate entities, commercial enterprises, or medical EMR software platforms sharing a similar name, nor does it use their logos or branding. This project is under nevatal.id for educational purposes. Contact:{' '}
+          {t('footerLegalDisclaimer')}{' '}
           <a href="mailto:nevatalapp@gmail.com" className="font-medium text-ink underline underline-offset-2">
             nevatalapp@gmail.com
           </a>
@@ -245,10 +244,10 @@ const Footer = () => {
       </div>
 
       <div className="mt-6 flex flex-col gap-3 border-t border-ink/15 pt-6 text-xs text-ink/75 sm:flex-row sm:items-center sm:justify-between">
-        <p>© {new Date().getFullYear()} Nevatal. MIT Licensed. This project is under nevatal.id for educational purposes.</p>
+        <p>{t('footerCopyright', { year: new Date().getFullYear() })}</p>
         <div className="flex flex-wrap items-center gap-4">
           <Link to={localizedPath('/about', locale)} className="hover:text-ink hover:underline">
-            About
+            {t('about', { ns: 'navigation' })}
           </Link>
           <a
             href={portfolioUrl('about_builder')}
@@ -256,7 +255,7 @@ const Footer = () => {
             rel="noopener noreferrer me"
             className="hover:text-ink hover:underline"
           >
-            Portfolio
+            {t('portfolio')}
           </a>
           <a
             href={portfolioUrl('for_recruiters', '/#career')}
@@ -264,16 +263,16 @@ const Footer = () => {
             rel="noopener noreferrer me"
             className="hover:text-ink hover:underline"
           >
-            For recruiters <span aria-hidden="true">→</span>
+            {t('recruiters')} <span aria-hidden="true">→</span>
           </a>
           <Link to={localizedPath('/privacy', locale)} className="hover:text-ink hover:underline">
-            Privacy Policy
+            {t('privacy', { ns: 'seo', defaultValue: 'Privacy Policy' })}
           </Link>
           <Link to={localizedPath('/terms', locale)} className="hover:text-ink hover:underline">
-            Terms of Service
+            {t('terms', { ns: 'seo', defaultValue: 'Terms of Service' })}
           </Link>
           <span>
-            Writing powered by{' '}
+            {t('writingPoweredBy')}{' '}
             <a href={WP_SITE_URL} className="underline decoration-ink/30 underline-offset-4 hover:text-ink">
               WordPress
             </a>

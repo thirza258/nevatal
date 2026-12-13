@@ -78,6 +78,7 @@ const ShapeCard = ({
   tint?: boolean
   eager?: boolean
 }) => {
+  const { t } = useTranslation('home')
   const fine = useFinePointer()
   const reduce = useReducedMotion()
   const tiltX = useMotionValue(0)
@@ -111,7 +112,7 @@ const ShapeCard = ({
             <source srcSet={`/previews/${slug}.webp`} type="image/webp" />
             <img
               src={`/previews/${slug}.jpg`}
-              alt={`${name} interface`}
+              alt={t('projectUi.interfaceAlt', { name })}
               width={1280}
               height={800}
               loading={eager ? 'eager' : 'lazy'}
@@ -188,7 +189,7 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
             {isChristmas && (
               <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-600/30 bg-emerald-950/10 px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-800">
                 <span role="img" aria-label="Christmas tree">🎄</span>
-                <span>Holiday Edition</span>
+                <span>{t('holidayEdition')}</span>
                 <span role="img" aria-label="Sparkles">✨</span>
               </span>
             )}
@@ -258,13 +259,13 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
             </motion.dl>
 
             <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-2">
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink/75">Jump to:</span>
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink/75">{t('hero.jumpTo')}</span>
               {[
-                { id: 'studio', label: 'Studio' },
-                { id: 'ecosystem', label: 'Ecosystem' },
+                { id: 'studio', label: t('hero.studio') },
+                { id: 'ecosystem', label: t('hero.ecosystem') },
                 { id: 'ai-hub', label: 'AI Hub' },
-                { id: 'applied-ai', label: 'Applied AI' },
-                { id: 'engineering', label: 'Stack' },
+                { id: 'applied-ai', label: t('appliedAi') },
+                { id: 'engineering', label: t('hero.stack') },
               ].map((item) => (
                 <button
                   key={item.id}
@@ -293,8 +294,8 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
               href={AI_HUB_URL}
               slug="ai-hub"
               name="Nevatal AI Hub"
-              chip="Flagship · chat.nevatal.id"
-              tagline="Seventeen focused tools. One key. No subscription."
+              chip={t('hero.flagshipHub')}
+              tagline={t('projectContent.ai-hub.tagline')}
               frame="rounded-b-[28px] rounded-t-[999px]"
               imageClassName="aspect-[4/5] sm:aspect-[3/4]"
               className="col-span-6 sm:col-span-4 sm:row-span-2"
@@ -307,7 +308,7 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
               slug="ragreader"
               tint
               name="RAGReader"
-              tagline="Dense, sparse and hybrid search — then the models vote."
+              tagline={t('hero.ragTagline')}
               frame="rounded-full"
               className="col-span-3 sm:col-span-2"
               progress={scrollYProgress}
@@ -318,7 +319,7 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
               slug="leetbug"
               tint
               name="LeetBug"
-              tagline="Debugging challenges that grade the fix, not the answer."
+              tagline={t('hero.leetbugTagline')}
               frame="rounded-[38%]"
               className="col-span-3 sm:col-span-2"
               progress={scrollYProgress}
@@ -337,7 +338,7 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
                   Uptime Medics
                 </span>
                 <span className="mt-0.5 block truncate text-sm text-ink/80">
-                  Rust-powered probes, public status pages, alerts that actually arrive.
+                  {t('hero.uptimeTagline')}
                 </span>
               </span>
               <span className="flex flex-none items-center gap-1.5 rounded-full bg-paper px-3 py-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em]">
@@ -345,7 +346,7 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
                   <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500/60" />
                   <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
-                Live
+                {t('live')}
               </span>
             </motion.a>
           </motion.div>

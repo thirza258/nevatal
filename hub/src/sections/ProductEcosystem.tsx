@@ -12,6 +12,7 @@ import { CATEGORY_SHAPE, hostOf } from '../lib/categories'
 import { useInViewport } from '../lib/inview'
 import { easeOut, spring } from '../lib/motion'
 import { shuffle } from '../lib/random'
+import { translateCategory, translateProject } from '../lib/projectTranslations'
 import { scrollToSection } from '../lib/scroll'
 import { useTranslation } from 'react-i18next'
 
@@ -35,6 +36,7 @@ const ProductEcosystem = () => {
 
   const index = Math.max(0, deck.findIndex((project) => project.slug === activeSlug))
   const active = deck[index]
+  const localizedActive = translateProject(active, t)
   const running = autoplay && !paused && onScreen && !reduce
 
   useEffect(() => {
@@ -69,16 +71,15 @@ const ProductEcosystem = () => {
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <Reveal>
             <p className="eyebrow text-ink">
-              <Shape kind="burst" color="paper" className="h-3.5 w-3.5" /> The ecosystem
+              <Shape kind="burst" color="paper" className="h-3.5 w-3.5" /> {t('ecosystem.eyebrow')}
             </p>
             <Heading
-              text="One ecosystem. Many ways in."
-              accent="Many ways in."
+              text={t('ecosystem.title')}
+              accent={t('ecosystem.titleAccent')}
               className="h-section mt-6 max-w-3xl"
             />
             <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">
-              Different products, one standard: real interfaces, real data, and something you can
-              open and use right now.
+              {t('ecosystem.description')}
             </p>
           </Reveal>
           <Reveal delay={0.1} className="flex flex-wrap items-center gap-3">
@@ -107,7 +108,7 @@ const ProductEcosystem = () => {
             ref={listRef}
             layout
             className="no-scrollbar relative -mx-5 flex gap-2 overflow-x-auto px-5 pb-1 sm:-mx-8 sm:px-8 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0"
-            aria-label="Projects in the ecosystem"
+            aria-label={t('ecosystem.projectListLabel')}
           >
             {deck.map((project) => {
               const isActive = project.slug === active.slug
@@ -144,10 +145,10 @@ const ProductEcosystem = () => {
           <div className="overflow-hidden rounded-[32px] bg-paper shadow-[0_40px_90px_-50px_rgba(11,11,13,0.55)]">
             <div className="flex items-center gap-2 px-4 py-3.5 sm:gap-3 sm:px-5 sm:py-4">
               <span className="truncate rounded-full bg-paper-2 px-3 py-1 font-mono text-[11px] text-ink/75">
-                {active.url ? hostOf(active.url) : 'internal'}
+                {active.url ? hostOf(active.url) : t('projectUi.internal')}
               </span>
               <span className="ml-auto flex flex-none items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-emerald-700">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> Live
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" /> {t('live')}
               </span>
               <span className="flex-none font-mono text-[11px] tabular-nums text-ink/75">
                 {String(index + 1).padStart(2, '0')} / {deck.length}
@@ -214,12 +215,12 @@ const ProductEcosystem = () => {
                       color={CATEGORY_SHAPE[active.category].color}
                       className="h-3 w-3"
                     />
-                    {active.category}
+                    {translateCategory(active.category, t)}
                   </p>
                   <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em]">
                     {active.name}
                   </h3>
-                  <p className="mt-1 max-w-md text-sm leading-relaxed text-ink/80">{active.tagline}</p>
+                  <p className="mt-1 max-w-md text-sm leading-relaxed text-ink/80">{localizedActive.tagline}</p>
                 </motion.div>
               </AnimatePresence>
               <div className="flex flex-wrap items-center gap-2">
@@ -227,14 +228,14 @@ const ProductEcosystem = () => {
                   type="button"
                   onClick={() => pick(deck[(index + 1) % deck.length].slug)}
                   className="btn btn-line !px-4"
-                  aria-label="Show the next project"
+                  aria-label={t('ecosystem.showNext')}
                 >
-                  Next <ArrowRight className="h-4 w-4" />
+                  {t('next')} <ArrowRight className="h-4 w-4" />
                 </button>
                 {active.url && (
                   <Magnetic>
                     <a href={active.url} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
-                      Open {active.name} <ArrowUpRight className="h-4 w-4" />
+                      {t('ecosystem.openProject', { name: active.name })} <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </Magnetic>
                 )}
@@ -243,7 +244,7 @@ const ProductEcosystem = () => {
                   onClick={() => scrollToSection('ai-hub')}
                   className="btn btn-line !px-4"
                 >
-                  AI workspace <ArrowDown className="h-4 w-4" />
+                  {t('ecosystem.aiWorkspace')} <ArrowDown className="h-4 w-4" />
                 </button>
               </div>
             </div>

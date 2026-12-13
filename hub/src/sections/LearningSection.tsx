@@ -80,8 +80,7 @@ const LearningSection = () => {
           </p>
           <Heading text={t('learnByBuilding')} accent={t('learnByBuildingAccent')} className="h-section mt-6" />
           <p className="mt-6 max-w-md text-lg leading-relaxed text-ink/80">
-            Technical concepts explained through working examples — courses, labs and practice that
-            stay useful even when you do not have an API key.
+            {t('learningCopy.description')}
           </p>
 
           <div className="mt-10 border-t border-ink/10">
@@ -111,7 +110,7 @@ const LearningSection = () => {
                     </span>
                   </span>
                   <span className="relative hidden font-mono text-[10px] uppercase tracking-[0.14em] sm:block">
-                    {topic.course.split(' · ')[0]}
+                    {t(`learningCopy.topics.${topic.id}.shortLabel`)}
                   </span>
                 </button>
               )
@@ -129,10 +128,10 @@ const LearningSection = () => {
             <div className="relative overflow-hidden rounded-[32px] border border-ink/10 bg-paper shadow-[0_50px_100px_-60px_rgba(11,11,13,0.5)]">
               <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5 border-b border-ink/10 px-5 py-3.5 sm:px-6 sm:py-4">
                 <span className="min-w-0 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink/75 sm:text-[11px] sm:tracking-[0.14em]">
-                  {active.course}
+                  {t(`learningCopy.topics.${active.id}.course`)}
                 </span>
                 <span className="flex-none rounded-full bg-sun-soft px-3 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink">
-                  Sample lesson
+                  {t('learningCopy.sampleLesson')}
                 </span>
               </div>
 
@@ -145,18 +144,20 @@ const LearningSection = () => {
                   transition={{ duration: 0.22 }}
                   className="p-5 sm:p-6"
                 >
-                  <h3 className="font-display text-2xl font-semibold tracking-[-0.03em]">{active.title}</h3>
+                  <h3 className="font-display text-2xl font-semibold tracking-[-0.03em]">
+                    {t(`learningCopy.topics.${active.id}.title`)}
+                  </h3>
                   <pre className="mt-5 overflow-x-auto rounded-[20px] bg-ink p-5 font-mono text-[13px] leading-relaxed text-paper/85">
                     {active.code}
                   </pre>
                   <div className="mt-3 flex items-start gap-2 rounded-[18px] bg-emerald-50 px-4 py-2.5 font-mono text-[11px] leading-relaxed text-emerald-800">
                     <span className="mt-1.5 h-1.5 w-1.5 flex-none rounded-full bg-emerald-500" />
-                    {active.output}
+                    {t(`learningCopy.topics.${active.id}.output`)}
                   </div>
                   <div className="mt-6 flex flex-wrap items-center justify-between gap-3">
-                    <p className="text-xs text-ink/75">Sample content from the live curriculum.</p>
+                    <p className="text-xs text-ink/75">{t('learningCopy.sampleContent')}</p>
                     <a href={active.url} target="_blank" rel="noopener noreferrer" className="btn btn-ink !py-2.5">
-                      Open {active.project} <ArrowUpRight className="h-4 w-4" />
+                      {t('learningCopy.openProject', { name: active.project })} <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
                 </motion.div>
@@ -172,7 +173,7 @@ const LearningSection = () => {
           onClick={() => scrollToSection('infrastructure')}
           className="btn btn-ink"
         >
-          Next: Self-hosted infrastructure <ArrowDown className="h-4 w-4" />
+          {t('learningCopy.nextInfrastructure')} <ArrowDown className="h-4 w-4" />
         </button>
       </div>
     </section>

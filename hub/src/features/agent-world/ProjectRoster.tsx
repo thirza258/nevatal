@@ -61,8 +61,7 @@ export default function ProjectRoster({
         </span>
         <span>{t('agentsByProject')}</span>
         <span className="agent-hint">
-          {agents.length} {agents.length === 1 ? 'agent' : 'agents'} · {groups.length}{' '}
-          {groups.length === 1 ? 'project' : 'projects'}
+          {t('rosterCounts', { agents: agents.length, projects: groups.length })}
         </span>
       </button>
 

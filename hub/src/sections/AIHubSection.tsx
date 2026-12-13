@@ -101,8 +101,13 @@ const FEATURES: Array<{ title: string; body: string; shape: ShapeKind; color: Sh
 
 const AIHubSection = () => {
   const { t } = useTranslation('marketing')
+  const { t: homeT } = useTranslation('home')
   const [activeId, setActiveId] = useState(DEMO_TOOLS[0].id)
   const active = DEMO_TOOLS.find((tool) => tool.id === activeId) ?? DEMO_TOOLS[0]
+  const activeLabel = homeT(`aiHubSamples.${active.id}.label`, { defaultValue: active.label })
+  const activePrompt = homeT(`aiHubSamples.${active.id}.prompt`, { defaultValue: active.prompt })
+  const activeReply = homeT(`aiHubSamples.${active.id}.reply`, { defaultValue: active.reply })
+  const activeMeta = homeT(`aiHubSamples.${active.id}.meta`, { defaultValue: active.meta })
 
   return (
     <section id="ai-hub" className="relative scroll-mt-24 overflow-clip bg-paper py-20 sm:scroll-mt-28 sm:py-36">
@@ -115,7 +120,7 @@ const AIHubSection = () => {
             </p>
             <Heading
               text={t('aiTitle')}
-              accent="More ways"
+              accent={homeT('aiHubDemo.titleAccent')}
               squiggle
               className="h-section mt-6"
             />
@@ -131,8 +136,8 @@ const AIHubSection = () => {
                   <Shape kind={feature.shape} color={feature.color} className="h-6 w-6" />
                 </motion.span>
                 <div>
-                  <p className="font-semibold tracking-[-0.01em]">{feature.title}</p>
-                  <p className="mt-1 text-sm leading-relaxed text-ink/75">{feature.body}</p>
+                  <p className="font-semibold tracking-[-0.01em]">{homeT(`aiHubDemo.features.${feature.shape}.title`, { defaultValue: feature.title })}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-ink/75">{homeT(`aiHubDemo.features.${feature.shape}.body`, { defaultValue: feature.body })}</p>
                 </div>
               </StaggerItem>
             ))}
@@ -155,7 +160,7 @@ const AIHubSection = () => {
         <Reveal delay={0.08} y={60} rotate={2}>
           <div
             role="region"
-            aria-label="Interactive AI Hub sample"
+            aria-label={homeT('aiHubDemo.regionLabel')}
             className="relative overflow-hidden rounded-[32px] border border-ink/10 bg-paper shadow-[0_50px_100px_-60px_rgba(11,11,13,0.5)]"
           >
             <div className="flex items-center gap-3 border-b border-ink/10 px-5 py-4">
@@ -168,7 +173,7 @@ const AIHubSection = () => {
                 chat.nevatal.id
               </span>
               <span className="ml-auto hidden font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink/75 sm:inline">
-                Local sample
+                {homeT('aiHubDemo.localSample')}
               </span>
             </div>
 
@@ -192,7 +197,7 @@ const AIHubSection = () => {
                         transition={spring}
                       />
                     )}
-                    <span className="relative">{tool.label}</span>
+                    <span className="relative">{homeT(`aiHubSamples.${tool.id}.label`, { defaultValue: tool.label })}</span>
                   </button>
                 )
               })}
@@ -209,33 +214,33 @@ const AIHubSection = () => {
                   className="flex flex-1 flex-col"
                 >
                   <div className="ml-auto max-w-[88%] rounded-[22px] rounded-br-md bg-ink px-4 py-3 text-sm leading-relaxed text-paper">
-                    {active.prompt}
+                    {activePrompt}
                   </div>
                   <div className="mt-4 max-w-[94%] rounded-[22px] rounded-bl-md bg-sun-soft px-4 py-3.5 text-sm text-ink/85">
                     <p className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink/75">
                       <Shape kind="sparkle" color="ink" className="h-3 w-3" />
-                      {active.label} · sample response
+                      {activeLabel} · {homeT('aiHubDemo.sampleResponse')}
                     </p>
-                    <Typewriter text={active.reply} className="mt-2 whitespace-pre-line leading-relaxed" />
+                    <Typewriter text={activeReply} className="mt-2 whitespace-pre-line leading-relaxed" />
                   </div>
                 </motion.div>
               </AnimatePresence>
 
               <div className="mt-5 flex min-w-0 items-center justify-between rounded-full border border-ink/10 py-1.5 pl-4 pr-1.5 font-mono text-[11px] text-ink/75">
-                <span className="min-w-0 truncate">{active.meta}</span>
+                <span className="min-w-0 truncate">{activeMeta}</span>
                 <span className="ml-2 flex-none whitespace-nowrap rounded-full bg-sun px-3 py-1 font-medium text-ink">
-                  Run
+                  {homeT('aiHubDemo.run')}
                 </span>
               </div>
             </div>
           </div>
           <p className="mt-4 text-center font-mono text-[11px] text-ink/75">
-            Interactive sample with local data — nothing is sent to a model from this page.
+            {homeT('aiHubDemo.disclaimer')}
           </p>
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <Magnetic>
               <a href={AI_HUB_URL} target="_blank" rel="noopener noreferrer" className="btn btn-ink">
-                Open the AI Hub <ArrowUpRight className="h-4 w-4" />
+                {homeT('aiHubDemo.openHub')} <ArrowUpRight className="h-4 w-4" />
               </a>
             </Magnetic>
             <Magnetic>
@@ -244,7 +249,7 @@ const AIHubSection = () => {
                 onClick={() => scrollToSection('applied-ai')}
                 className="btn btn-line"
               >
-                See applied AI pipeline <ArrowDown className="h-4 w-4" />
+                {homeT('aiHubDemo.seePipeline')} <ArrowDown className="h-4 w-4" />
               </button>
             </Magnetic>
           </div>

@@ -29,8 +29,7 @@ const LatestWriting = ({ posts, categories, state }: LatestWritingProps) => {
           </p>
           <Heading text={t('writingTitle')} accent={t('writingAccent')} className="h-section mt-6" />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-            Architecture notes, build logs and the occasional post-mortem — published from
-            WordPress and read right here.
+            {t('writingIntro')}
           </p>
         </div>
         <Link to="/blog" className="btn btn-line flex-none">

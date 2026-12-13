@@ -114,8 +114,7 @@ const EngineeringShowcase = () => {
             className="h-section mt-6 max-w-4xl"
           />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-            Interfaces, application logic, APIs, data and deployment — the layers that turn a
-            model capability into something you can open in a browser.
+            {t('engineeringCopy.description')}
           </p>
         </Reveal>
 
@@ -127,14 +126,14 @@ const EngineeringShowcase = () => {
                   chat.nevatal.id
                 </span>
                 <span className="ml-auto hidden font-mono text-[10px] font-medium uppercase tracking-[0.14em] text-ink/75 sm:inline">
-                  Interface layer
+                  {t('engineeringCopy.interfaceLayer')}
                 </span>
               </div>
               <picture>
                 <source srcSet="/previews/ai-hub.webp" type="image/webp" />
                 <img
                   src="/previews/ai-hub.jpg"
-                  alt="Nevatal AI Hub interface"
+                  alt={t('projectUi.interfaceAlt', { name: 'Nevatal AI Hub' })}
                   width={1280}
                   height={800}
                   loading="lazy"
@@ -143,7 +142,7 @@ const EngineeringShowcase = () => {
                 />
               </picture>
               <p className="px-3 pb-2 pt-3 text-xs text-ink/75">
-                The same product shown in the ecosystem above — here as an engineering surface.
+                {t('engineeringCopy.sameProduct')}
               </p>
             </div>
           </Reveal>
@@ -174,7 +173,7 @@ const EngineeringShowcase = () => {
                       color={isActive && layer.color === 'ink' ? 'sun' : layer.color === 'paper' && !isActive ? 'ink' : layer.color}
                       className="relative h-3.5 w-3.5"
                     />
-                    <span className="relative">{layer.label}</span>
+                    <span className="relative">{t(`engineeringCopy.layers.${layer.id}.label`)}</span>
                   </button>
                 )
               })}
@@ -192,7 +191,9 @@ const EngineeringShowcase = () => {
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink/75">
                   {active.tech}
                 </p>
-                <p className="mt-3 leading-relaxed text-ink/80">{active.detail}</p>
+                <p className="mt-3 leading-relaxed text-ink/80">
+                  {t(`engineeringCopy.layers.${active.id}.detail`)}
+                </p>
                 <div className="mt-5 rounded-[20px] bg-ink p-4">
                   <Typewriter
                     text={active.code}
@@ -201,7 +202,7 @@ const EngineeringShowcase = () => {
                   />
                 </div>
                 <p className="mt-3 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/75">
-                  Illustrative sample code.
+                  {t('engineeringCopy.sampleCode')}
                 </p>
               </motion.div>
             </AnimatePresence>

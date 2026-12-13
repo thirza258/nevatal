@@ -28,10 +28,10 @@ export const excerptText = (html: string): string =>
     .replace(/\s*(?:…|\.\.\.)\s*$/, '')
     .trim()
 
-export const formatDate = (iso: string): string => {
+export const formatDate = (iso: string, locale = 'en'): string => {
   const date = new Date(iso)
   if (Number.isNaN(date.getTime())) return iso
-  return new Intl.DateTimeFormat('en-US', {
+  return new Intl.DateTimeFormat(locale, {
     month: 'short',
     day: 'numeric',
     year: 'numeric',

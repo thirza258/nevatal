@@ -8,13 +8,17 @@ import { trackEvent } from '../lib/analytics'
 import { CATEGORY_SHAPE } from '../lib/categories'
 import { revealProps } from '../lib/inview'
 import { cardIn, spring } from '../lib/motion'
+import { translateCategory, translateProject } from '../lib/projectTranslations'
 import { ArrowUpRight, Eye } from './icons'
+import { useTranslation } from 'react-i18next'
 
 const ProjectCard = ({ project, showScreenshot = false }: { project: Project; showScreenshot?: boolean }) => {
+  const { t } = useTranslation('home')
   const [previewOpen, setPreviewOpen] = useState(false)
   const [shotVisible, setShotVisible] = useState(true)
   const previewTriggerRef = useRef<HTMLButtonElement>(null)
   const glyph = CATEGORY_SHAPE[project.category]
+  const localizedProject = translateProject(project, t)
 
   return (
     <>
@@ -33,7 +37,7 @@ const ProjectCard = ({ project, showScreenshot = false }: { project: Project; sh
               <source srcSet={`/previews/${project.slug}.webp`} type="image/webp" />
               <img
                 src={`/previews/${project.slug}.jpg`}
-                alt={`Screenshot of ${project.name}`}
+                alt={t('projectUi.screenshotAlt', { name: project.name })}
                 loading="lazy"
                 decoding="async"
                 width={1280}
@@ -54,7 +58,7 @@ const ProjectCard = ({ project, showScreenshot = false }: { project: Project; sh
           <div className="flex items-center justify-between gap-3">
             <span className="flex items-center gap-2 font-mono text-[10.5px] font-medium uppercase tracking-[0.16em] text-ink/75">
               <Shape kind={glyph.kind} color={glyph.color} className="h-3.5 w-3.5" />
-              {project.category}
+              {translateCategory(project.category, t)}
             </span>
             {project.url ? (
               <span className="flex items-center gap-1.5">
@@ -63,29 +67,29 @@ const ProjectCard = ({ project, showScreenshot = false }: { project: Project; sh
                     href={project.demoUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={`Visit demo for ${project.name}`}
+                    aria-label={t('projectUi.visitDemo', { name: project.name })}
                     className="flex items-center gap-1 rounded-full border border-ink/15 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink/75 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
                   >
-                    Demo
+                    {t('projectUi.demo')}
                   </a>
                 )}
                 <motion.button
                   ref={previewTriggerRef}
                   type="button"
                   onClick={() => setPreviewOpen(true)}
-                  aria-label={`Preview ${project.name}`}
+                  aria-label={t('projectUi.previewProject', { name: project.name })}
                   whileHover={{ y: -2 }}
                   whileTap={{ scale: 0.94 }}
                   className="flex items-center gap-1.5 rounded-full border border-ink/15 px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink/75 transition-colors hover:border-ink hover:bg-ink hover:text-paper"
                 >
                   <Eye className="h-3.5 w-3.5" />
-                  <span className="hidden sm:inline">Preview</span>
+                  <span className="hidden sm:inline">{t('projectUi.preview')}</span>
                 </motion.button>
                 <a
                   href={project.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label={`Open ${project.name} in a new tab`}
+                  aria-label={t('projectUi.openProject', { name: project.name })}
                   className="grid h-8 w-8 place-items-center rounded-full bg-sun text-ink transition-transform duration-300 hover:rotate-45"
                 >
                   <ArrowUpRight className="h-4 w-4" />
@@ -93,18 +97,18 @@ const ProjectCard = ({ project, showScreenshot = false }: { project: Project; sh
               </span>
             ) : (
               <span className="rounded-full border border-ink/10 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.12em] text-ink/75">
-                Internal
+                {t('projectUi.internal')}
               </span>
             )}
           </div>
 
           <h3 className="mt-5 font-display text-2xl font-semibold tracking-[-0.035em]">{project.name}</h3>
-          <p className="mt-1.5 font-medium text-ink/75">{project.tagline}</p>
-          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/75">{project.description}</p>
-          {project.note && (
+          <p className="mt-1.5 font-medium text-ink/75">{localizedProject.tagline}</p>
+          <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-ink/75">{localizedProject.description}</p>
+          {localizedProject.note && (
             <div className="mt-3 flex items-center gap-2 rounded-xl border border-sun/60 bg-sun-soft/60 px-3 py-1.5 text-xs text-ink/85">
               <span className="inline-block h-2 w-2 flex-none rounded-full bg-sun animate-pulse" />
-              <span>{project.note}</span>
+              <span>{localizedProject.note}</span>
             </div>
           )}
 
@@ -124,7 +128,7 @@ const ProjectCard = ({ project, showScreenshot = false }: { project: Project; sh
               onClick={() => trackEvent('builder_link_click', { placement: 'product_card' })}
               className="inline-flex items-center gap-1 whitespace-nowrap text-[12px] font-medium leading-none text-ink/60 transition-colors hover:text-ink"
             >
-              Built by Thirza <span aria-hidden="true">→</span>
+              {t('projectUi.builtBy')} <span aria-hidden="true">→</span>
             </a>
           </div>
         </div>

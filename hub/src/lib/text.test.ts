@@ -17,5 +17,6 @@ describe('text helpers', () => {
 
   it('formats WordPress dates for display', () => {
     expect(formatDate('2026-10-28T12:00:00')).toBe('Oct 28, 2026')
+    expect(formatDate('2026-10-28T12:00:00', 'es')).toMatch(/oct/i)
   })
 })

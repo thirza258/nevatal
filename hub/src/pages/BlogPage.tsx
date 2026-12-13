@@ -145,8 +145,7 @@ const BlogPage = () => {
         seed="blog-hero"
         lead={
           <p>
-            Architecture notes, build logs and lessons from the products in the portfolio —
-            published from WordPress, read right here.
+            {t('writingIntro')}
           </p>
         }
       >

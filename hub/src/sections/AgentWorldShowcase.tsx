@@ -2,6 +2,7 @@ import Heading from '../components/motion/Heading'
 import Reveal from '../components/motion/Reveal'
 import AgentWorldSection from '../features/agent-world/AgentWorldSection'
 import { useAgentWorld } from '../features/agent-world/useAgentWorld'
+import { useTranslation } from 'react-i18next'
 
 /**
  * Agent World as one section of the studio homepage.
@@ -12,6 +13,7 @@ import { useAgentWorld } from '../features/agent-world/useAgentWorld'
  * with real agent state.
  */
 const AgentWorldShowcase = () => {
+  const { t } = useTranslation('home')
   const world = useAgentWorld(import.meta.env, { initialPreviewWhenOffline: true })
 
   return (
@@ -24,18 +26,15 @@ const AgentWorldShowcase = () => {
           <div>
             <p className="eyebrow text-ink">
               <span className="h-2 w-2 rounded-full bg-cobalt" aria-hidden="true" />
-              Studio in motion
+              {t('agentWorldCopy.eyebrow')}
             </p>
             <Heading
-              text="A living studio, in pixels."
-              accent="in pixels."
+              text={t('agentWorldCopy.title')}
+              accent={t('agentWorldCopy.titleAccent')}
               className="h-section mt-6 max-w-4xl"
             />
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-              Every project in the studio has an agent and a room. When an execution starts, one
-              wakes up, walks through the transit lane and works at its office desk; when it
-              finishes, it walks home and goes back to sleep. What you see is the agents’ real
-              state — or a clearly labelled preview when no runtime is connected.
+              {t('agentWorldCopy.description')}
             </p>
           </div>
         </Reveal>

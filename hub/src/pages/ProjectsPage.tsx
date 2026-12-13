@@ -12,6 +12,7 @@ import VelocityMarquee from '../components/motion/VelocityMarquee'
 import { ArrowUpRight, Search } from '../components/icons'
 import { PROJECT_CATEGORIES, PROJECTS, type ProjectCategory } from '../data/projects'
 import { CATEGORY_SHAPE } from '../lib/categories'
+import { translateCategory, translateProject } from '../lib/projectTranslations'
 import { AI_HUB_URL, SITE_URL } from '../lib/constants'
 import { easeOut, spring } from '../lib/motion'
 import { usePageMeta } from '../lib/seo'
@@ -81,7 +82,14 @@ const ProjectsPage = () => {
       const inCategory = filter === 'All' || project.category === filter
       if (!inCategory) return false
       if (!needle) return true
-      const haystack = [project.name, project.tagline, project.description, project.category, ...project.tags]
+      const localizedProject = translateProject(project, t)
+      const haystack = [
+        project.name,
+        localizedProject.tagline,
+        localizedProject.description,
+        translateCategory(project.category, t),
+        ...project.tags,
+      ]
         .join(' ')
         .toLowerCase()
       return haystack.includes(needle)
@@ -155,7 +163,9 @@ const ProjectsPage = () => {
                         className="relative h-3.5 w-3.5"
                       />
                     )}
-                    <span className="relative">{option}</span>
+                    <span className="relative">
+                      {option === 'All' ? t('allCategories') : translateCategory(option, t)}
+                    </span>
                     <span className={`relative font-mono text-[10px] tabular-nums ${active ? 'text-sun' : 'text-ink/75'}`}>
                       {CATEGORY_COUNTS[option]}
                     </span>
@@ -191,7 +201,9 @@ const ProjectsPage = () => {
               </motion.span>
               {t('of')} {PROJECTS.length} projects
             </p>
-            <p className="hidden sm:block">{filter === 'All' ? t('allCategories') : filter}</p>
+            <p className="hidden sm:block">
+              {filter === 'All' ? t('allCategories') : translateCategory(filter, t)}
+            </p>
           </div>
 
           <motion.div

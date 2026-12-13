@@ -10,6 +10,7 @@ import { CATEGORY_SHAPE } from '../lib/categories'
 import { revealProps } from '../lib/inview'
 import { cardIn, spring } from '../lib/motion'
 import { shuffle } from '../lib/random'
+import { translateProject } from '../lib/projectTranslations'
 import { scrollToSection } from '../lib/scroll'
 import { useTranslation } from 'react-i18next'
 
@@ -69,7 +70,9 @@ const deal = () =>
   }))
 
 const AICard = ({ project, frame }: { project: Project; frame: string }) => {
+  const { t } = useTranslation('home')
   const glyph = CATEGORY_SHAPE[project.category]
+  const localizedProject = translateProject(project, t)
   return (
     <motion.a
       layout
@@ -85,7 +88,7 @@ const AICard = ({ project, frame }: { project: Project; frame: string }) => {
           <source srcSet={`/previews/${project.slug}.webp`} type="image/webp" />
           <img
             src={`/previews/${project.slug}.jpg`}
-            alt={`${project.name} interface`}
+            alt={t('projectUi.interfaceAlt', { name: project.name })}
             width={1280}
             height={800}
             loading="lazy"
@@ -104,7 +107,7 @@ const AICard = ({ project, frame }: { project: Project; frame: string }) => {
         {project.tags.slice(0, 2).join(' · ')}
       </p>
       <h4 className="mt-2 font-display text-xl font-semibold tracking-[-0.03em]">{project.name}</h4>
-      <p className="mt-1 text-sm leading-relaxed text-ink/75">{project.tagline}</p>
+      <p className="mt-1 text-sm leading-relaxed text-ink/75">{localizedProject.tagline}</p>
     </motion.a>
   )
 }
@@ -140,8 +143,7 @@ const AICapabilities = () => {
             className="h-section mt-6 max-w-4xl"
           />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-            AI applications built around retrieval, context, evaluation, and the engineering
-            required to turn model capabilities into software that can show its work.
+            {t('appliedAi.description')}
           </p>
         </Reveal>
 
@@ -173,7 +175,9 @@ const AICapabilities = () => {
                   >
                     0{index + 1}
                   </motion.span>
-                  <span className={`text-sm font-medium ${isActive ? 'text-ink' : 'text-ink/75'}`}>{stage.label}</span>
+                  <span className={`text-sm font-medium ${isActive ? 'text-ink' : 'text-ink/75'}`}>
+                    {t(`appliedAi.stages.${stage.id}`)}
+                  </span>
                 </button>
               )
             })}
@@ -191,25 +195,27 @@ const AICapabilities = () => {
                 transition={{ duration: 0.2 }}
               >
                 <p className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-ink/75">
-                  Stage active — {active.label}
+                  {t('appliedAi.stageActive', { stage: t(`appliedAi.stages.${active.id}`) })}
                 </p>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink/80">{active.detail}</p>
+                <p className="mt-4 max-w-xl text-lg leading-relaxed text-ink/80">
+                  {t(`appliedAi.details.${active.id}`)}
+                </p>
               </motion.div>
             </AnimatePresence>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <a href="https://rag.nevatal.id" target="_blank" rel="noopener noreferrer" className="btn btn-ink !py-2.5">
-                Explore it in RAGReader <ArrowUpRight className="h-4 w-4" />
+                {t('appliedAi.exploreRag')} <ArrowUpRight className="h-4 w-4" />
               </a>
               <a href="https://crag.nevatal.id" target="_blank" rel="noopener noreferrer" className="btn btn-line !py-2.5">
-                Corrective RAG with CRAG MultiHop <ArrowUpRight className="h-4 w-4" />
+                {t('appliedAi.correctiveRag')} <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>
 
           <div className="rounded-[24px] bg-ink p-5 text-paper/80">
             <p className="flex items-center gap-2 font-mono text-[10px] font-medium uppercase tracking-[0.16em] text-paper/60">
-              <span className="h-1.5 w-1.5 rounded-full bg-sun" /> Sample stage output
+              <span className="h-1.5 w-1.5 rounded-full bg-sun" /> {t('appliedAi.sampleOutput')}
             </p>
             <AnimatePresence mode="wait" initial={false}>
               <motion.pre
@@ -227,17 +233,16 @@ const AICapabilities = () => {
         </div>
 
         <p className="mt-4 font-mono text-[11px] text-ink/75">
-          A representative retrieval workflow based on RAGReader and CRAG MultiHop; individual
-          implementations differ.
+          {t('appliedAi.workflowNote')}
         </p>
 
         <div className="mt-24 flex flex-col justify-between gap-6 border-t border-ink/10 pt-10 sm:flex-row sm:items-end">
           <div>
             <h3 className="font-display text-3xl font-semibold tracking-[-0.04em] sm:text-4xl">
-              Where the models ship.
+              {t('appliedAi.whereModelsShip')}
             </h3>
             <p className="mt-3 max-w-lg text-ink/80">
-              {deck.length} projects put AI or machine learning to work across production environments.
+              {t('appliedAi.projectCount', { count: deck.length })}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -246,12 +251,12 @@ const AICapabilities = () => {
               onClick={() => scrollToSection('engineering')}
               className="btn btn-ink !px-4"
             >
-              Engineering stack <ArrowDown className="h-4 w-4" />
+              {t('appliedAi.engineeringStack')} <ArrowDown className="h-4 w-4" />
             </button>
-            <button type="button" onClick={() => nudge(-1)} className="btn btn-line !px-3" aria-label="Scroll the AI projects back">
+            <button type="button" onClick={() => nudge(-1)} className="btn btn-line !px-3" aria-label={t('appliedAi.scrollBack')}>
               <ArrowLeft className="h-4 w-4" />
             </button>
-            <button type="button" onClick={() => nudge(1)} className="btn btn-line !px-3" aria-label="Scroll the AI projects forward">
+            <button type="button" onClick={() => nudge(1)} className="btn btn-line !px-3" aria-label={t('appliedAi.scrollForward')}>
               <ArrowRight className="h-4 w-4" />
             </button>
           </div>
@@ -261,7 +266,7 @@ const AICapabilities = () => {
       <motion.div
         ref={railRef}
         role="region"
-        aria-label="Projects that use AI"
+        aria-label={t('appliedAi.aiProjects')}
         className="no-scrollbar relative mt-10 flex snap-x snap-mandatory scroll-px-5 gap-6 overflow-x-auto px-5 pb-6 sm:scroll-px-8 sm:px-8 lg:scroll-px-[max(2rem,calc((100vw_-_72rem)/2_+_2rem))] lg:px-[max(2rem,calc((100vw_-_72rem)/2_+_2rem))]"
         variants={{ hidden: {}, show: { transition: { staggerChildren: 0.06 } } }}
         {...revealProps()}
@@ -280,7 +285,7 @@ const AICapabilities = () => {
             onClick={() => scrollToSection('engineering')}
             className="btn btn-line"
           >
-            Explore engineering architecture <ArrowDown className="h-4 w-4" />
+            {t('appliedAi.exploreEngineering')} <ArrowDown className="h-4 w-4" />
           </button>
         </div>
       </div>

@@ -92,5 +92,278 @@
   "aboutHowBuilt": "How the work gets built.",
   "aboutHowBuiltAccent": "gets built.",
   "aboutBoring": "Boring where it counts.",
-  "aboutBoringAccent": "it counts."
+  "aboutBoringAccent": "it counts.",
+  "featuredDescription": "Every project below is live, maintained and openable — filter by discipline, preview the interface, or jump straight into the product.",
+  "writingIntro":"Architecture notes, build logs and the occasional post-mortem — published from WordPress and read right here.",
+  "holidayEdition": "Holiday Edition",
+  "hero": {
+    "jumpTo": "Jump to:",
+    "studio": "Studio",
+    "ecosystem": "Ecosystem",
+    "stack": "Stack",
+    "flagshipHub": "Flagship · chat.nevatal.id",
+    "ragTagline": "Dense, sparse and hybrid search — then the models vote.",
+    "leetbugTagline": "Debugging challenges that grade the fix, not the answer.",
+    "uptimeTagline": "Rust-powered probes, public status pages, alerts that actually arrive."
+  },
+  "disciplines": {
+    "appliedAi": "Applied AI",
+    "productEngineering": "Product engineering",
+    "developerTools": "Developer tools",
+    "learningPlatforms": "Learning platforms",
+    "selfHostedInfrastructure": "Self-hosted infrastructure"
+  },
+  "aiHubDemo": {
+    "titleAccent": "More ways",
+    "regionLabel": "Interactive AI Hub sample",
+    "localSample": "Local sample",
+    "sampleResponse": "sample response",
+    "run": "Run",
+    "disclaimer": "Interactive sample with local data — nothing is sent to a model from this page.",
+    "openHub": "Open the AI Hub",
+    "seePipeline": "See applied AI pipeline",
+    "features": {
+      "square": {"title": "A form per job", "body": "Task-specific inputs for prompting, writing, translation, documents and data."},
+      "circle": {"title": "Your key, your bill", "body": "OpenAI, Gemini or OpenRouter — no markup, no subscription."},
+      "sparkle": {"title": "Seventeen tools, one history", "body": "Every result lands in a session history you can revisit, reply to or delete."},
+      "half": {"title": "Learn while you use it", "body": "Free courses with worked examples, readable without an API key."}
+    },
+    "prompt": {"label": "Prompt", "prompt": "Draft a launch note for a developer tool — honest, no hype.", "reply": "Launch note — first draft\nWe rebuilt the upload path because it broke in the same three places: disconnects, large files, retries. Uploads now resume, checksums run before publish, and failures explain themselves.", "meta": "Markdown · 412 tokens"}
+  },
+  "appliedAi": {
+    "description": "AI applications built around retrieval, context, evaluation, and the engineering required to turn model capabilities into software that can show its work.",
+    "stageActive": "Stage active — {{stage}}",
+    "sampleOutput": "Sample stage output",
+    "workflowNote": "A representative retrieval workflow based on RAGReader and CRAG MultiHop; individual implementations differ.",
+    "whereModelsShip": "Where the models ship.",
+    "projectCount": "{{count}} projects put AI or machine learning to work across production environments.",
+    "engineeringStack": "Engineering stack",
+    "scrollBack": "Scroll the AI projects back",
+    "scrollForward": "Scroll the AI projects forward",
+    "aiProjects": "Projects that use AI",
+    "exploreEngineering": "Explore engineering architecture",
+    "exploreRag": "Explore it in RAGReader",
+    "correctiveRag": "Corrective RAG with CRAG MultiHop",
+    "stages": {"documents":"Documents","chunking":"Chunking","retrieval":"Retrieval","reranking":"Reranking","context":"Context","answer":"Answer"},
+    "details": {
+      "documents":"Source papers and pages are ingested as the ground truth. Nothing is answered from memory alone.",
+      "chunking":"Text is split into overlapping passages so retrieval can point at a specific claim, not a whole document.",
+      "retrieval":"Dense, sparse and hybrid search run side by side, so keyword and semantic matches both have a path in.",
+      "reranking":"A reranker reorders the candidates by how well they support the question before anything is generated.",
+      "context":"The strongest passages are assembled into a bounded context window with their source references attached.",
+      "answer":"The model answers only from the assembled context and cites what it used, or says the corpus is not enough."
+    }
+  },
+  "learningCopy": {
+    "description": "Technical concepts explained through working examples — courses, labs and practice that stay useful even when you do not have an API key.",
+    "sampleLesson": "Sample lesson",
+    "sampleContent": "Sample content from the live curriculum.",
+    "openProject": "Open {{name}}",
+    "nextInfrastructure": "Next: Self-hosted infrastructure",
+    "topics": {
+      "voltquest":{"shortLabel":"Computer architecture","course":"Computer architecture · Lab 03","title":"From truth tables to gates","output":"Y = A · B — this is an AND gate."},
+      "leetbug":{"shortLabel":"Python debugging","course":"Python debugging · Case 118","title":"Fix the failing test","output":"3 tests · 2 pass · 1 failing → total([25, 10])"},
+      "japanese":{"shortLabel":"N5","course":"N5 · Kanji card 012","title":"Kanji in context","output":"3 readings · 1 listening passage"}
+    }
+  },
+  "engineeringCopy": {
+    "description": "Interfaces, application logic, APIs, data and deployment — the layers that turn a model capability into something you can open in a browser.",
+    "interfaceLayer":"Interface layer",
+    "sameProduct":"The same product shown in the ecosystem above — here as an engineering surface.",
+    "sampleCode":"Illustrative sample code.",
+    "layers": {
+      "interface":{"label":"Interface","detail":"Task-specific screens instead of one generic form — inputs shaped around the job and states that explain what happened."},
+      "logic":{"label":"Application logic","detail":"Request validation, provider routing and queue hand-off live in services that can be tested without a model in the loop."},
+      "api":{"label":"API","detail":"A small, explicit contract between the interface and the services — the same shape the frontend types against."},
+      "data":{"label":"Data","detail":"Relational records for runs and accounts, Redis for queues and rate limits, vector stores for retrieval projects."},
+      "deploy":{"label":"Deployment","detail":"Containers on hardware we control, with a CI pipeline that builds, tests and ships the same images it deployed yesterday."}
+    }
+  },
+  "infrastructureCopy": {
+    "description":"Deployment, queues, data and observability — the operational layer that keeps the portfolio running after the launch post.",
+    "conceptualNote":"Conceptual view across the portfolio — individual projects use different subsets.",
+    "seeIn":"See it in {{name}}",
+    "components": {
+      "edge":{"label":"Edge & delivery","detail":"Public hostnames terminate at the edge and tunnel back to bare-metal servers and Proxmox compute we control."},
+      "apps":{"label":"Web applications","detail":"Static and server-backed frontends built as small, focused products rather than one monolith."},
+      "services":{"label":"Services & APIs","detail":"Typed API surfaces, background queues and provider routing, with tests that run without an external model."},
+      "data":{"label":"Data & retrieval","detail":"Relational records, queues and rate limits, plus vector stores for retrieval projects that need them."},
+      "jobs":{"label":"Background work","detail":"Long-running work leaves the request path: transcoding, batch runs and leased queues that survive restarts."},
+      "observability":{"label":"Observability","detail":"Second-level probes, public status pages and alerts that fire after consecutive failures instead of noise."}
+    }
+  },
+  "agentWorldCopy": {
+    "eyebrow":"Studio in motion",
+    "title":"A living studio, in pixels.",
+    "titleAccent":"in pixels.",
+    "description":"Every project in the studio has an agent and a room. When an execution starts, one wakes up, walks through the transit lane and works at its office desk; when it finishes, it walks home and goes back to sleep. What you see is the agents’ real state — or a clearly labelled preview when no runtime is connected."
+  },
+  "footerBrandDescription":"An independent AI studio building products that earn their place — and keeping them running on hardware we control. Built by",
+  "footerLegalDisclaimer":"Nevatal is an independent, personal open-source software project developed in Indonesia, documented as technical articles, case studies, and educational resources. All Nevatal projects are strictly personal projects and are not affiliated with any commercial entity. The name was sourced from an automated business name generator for hackathons. The platform operates on a 100% free, non-profit basis (MIT licensed) and takes zero commercial profit. Any marketing, search engine optimization (SEO), and social media outreach conducted for this project is undertaken purely for educational and experimental purposes to study and observe the effectiveness of organic distribution. Not affiliated with, sponsored by, or endorsed by any external corporate entities, commercial enterprises, or medical EMR software platforms sharing a similar name, nor does it use their logos or branding. This project is under nevatal.id for educational purposes. Contact:",
+  "footerCopyright":"© {{year}} Nevatal. MIT Licensed. This project is under nevatal.id for educational purposes.",
+  "readNote":"Read the note",
+  "blogCategories":{"journal":"Journal","ai":"Artificial Intelligence & Machine Learning","cloud":"Cloud Infrastructure & Virtualization","education":"Electronics & Educational Tech"},
+  "blogPosts":{
+    "divinityai":{"title":"DivinityAI – Islamic Grounded RAG: The Best Free Alternative to Expensive Proprietary Religious Research Apps","excerpt":"DivinityAI – Islamic Grounded RAG delivers production-grade, corpus-locked Quran and Hadith retrieval with zero hallucination — completely free. No subscriptions, no vendor lock-in, full data ownership."},
+    "nevatalCloud":{"title":"Nevatal Cloud (Proxmox VE Control Plane & VPS Orchestrator): The Best 100% Free Alternative to DigitalOcean Droplets & AWS Lightsail","excerpt":"A comprehensive case study and deployment guide showing how Nevatal Cloud replaces expensive commercial cloud VM portals with a self-hosted, Proxmox-powered control plane that costs $0/month."},
+    "voltquest":{"title":"VoltQuest: Gamified Electronics Laboratory & MCU Simulator Architecture Benchmark","excerpt":"VoltQuest transforms embedded systems learning through a browser-native, gamified electronics laboratory and MCU simulator. Leveraging real-time Modified Nodal Analysis and dual C++/Blockly programming, it delivers risk-free circuit prototyping and firmware verification."}
+  },
+  "writingPoweredBy":"Writing powered by",
+  "footerFreeCourses":"Free AI courses",
+  "capabilities":{
+    "ai":{"title":"Applied AI","body":"Retrieval, LLM integration, evaluation and intelligent applications designed around a real task — grounded, observable and honest about their sources."},
+    "product":{"title":"Product engineering","body":"Frontend interfaces, backend APIs, data systems and integrations — shipped as complete products rather than prototypes."},
+    "learning":{"title":"Learning experiences","body":"Interactive education, programming labs and technical resources that stay useful without an API key."},
+    "infrastructure":{"title":"Infrastructure","body":"Deployment, automation, observability and self-hosted systems that keep independent projects online."}
+  },
+  "category": {
+    "aiResearch": "AI & Research",
+    "learning": "Learning",
+    "creative": "Creative",
+    "data": "Data",
+    "toolsOps": "Tools & Ops"
+  },
+  "projectUi": {
+    "screenshotAlt": "Screenshot of {{name}}",
+    "interfaceAlt":"{{name}} interface",
+    "visitDemo": "Visit demo for {{name}}",
+    "demo": "Demo",
+    "previewProject": "Preview {{name}}",
+    "preview": "Preview",
+    "openProject": "Open {{name}} in a new tab",
+    "internal": "Internal",
+    "builtBy": "Built by Thirza"
+  },
+  "ecosystem": {
+    "eyebrow": "The ecosystem",
+    "title": "One ecosystem. Many ways in.",
+    "titleAccent": "Many ways in.",
+    "description": "Different products, one standard: real interfaces, real data, and something you can open and use right now.",
+    "projectListLabel": "Projects in the ecosystem",
+    "showNext": "Show the next project",
+    "openProject": "Open {{name}}",
+    "aiWorkspace": "AI workspace"
+  },
+  "aiHubSamples":{
+    "writer":{"label":"Writer","prompt":"Turn these release notes into a changelog people will actually read.","reply":"v2.4 — Faster uploads\n• Uploads resume after a dropped connection.\n• Checksums run before anything goes public.\n• Failed jobs now say why, in one sentence.","meta":"Markdown · 286 tokens"},
+    "translator":{"label":"Translator","prompt":"Translate the onboarding email to Bahasa Indonesia. Keep it warm, not formal.","reply":"Selamat datang di Nevatal.\nAkunmu sudah siap. Mulai dari satu alat kecil — tulis satu prompt, unggah satu dokumen — lalu lihat hasilnya. Tidak ada langganan, tidak ada biaya tersembunyi.","meta":"Plain text · 198 tokens"},
+    "documents":{"label":"Document AI","prompt":"Summarise this report and list the three decisions it needs.","reply":"Summary — Q3 infrastructure review\nThe stack held through a 3× traffic spike. Costs stayed flat.\nDecisions: 1) keep the single-node database for another quarter, 2) move image processing to the queue, 3) schedule the backup drill.","meta":"Document Q&A · 5 sources cited"},
+    "data":{"label":"Data","prompt":"Profile this CSV and flag the columns with suspect values.","reply":"14 columns · 2,318 rows\nFlagged: signup_date has 12 impossible dates; revenue has 2 negative entries; country mixes ISO codes and full names.","meta":"CSV · 2,318 rows"},
+    "batch":{"label":"Batch","prompt":"Run this prompt across 120 product descriptions.","reply":"Queued 120 items\nCompleted 118 · 2 need review\nAverage runtime 3.4s per item. Results are in session history.","meta":"Batch · 120 items"}
+  },
+  "projectContent": {
+    "ai-hub": {
+      "tagline": "Seventeen AI tools, one workspace, your own key.",
+      "description": "Prompting, writing, translation, document Q&A, image generation, data analysis and batch runs — each with a purpose-built form, and every request billed to the key you bring."
+    },
+    "chattydesk": {
+      "tagline": "Every AI model in one chat window.",
+      "description": "A single desk for the models you use — keep conversations together and move between providers without changing tools."
+    },
+    "recommendica": {
+      "tagline": "Research recommendations that actually cite.",
+      "description": "A recommendation API and RAG pipeline that finds relevant papers, grounded in the literature rather than in a model’s memory."
+    },
+    "noelle": {
+      "tagline": "Your local AI model lab — find, run, evaluate and serve.",
+      "description": "A free desktop app that finds open AI models that fit your computer, runs them locally, tests them on your own tasks and serves them over an OpenAI-compatible API and MCP."
+    },
+    "ragreader": {
+      "tagline": "Compare retrieval pipelines, not just answers.",
+      "description": "Document Q&A where dense, sparse and hybrid retrieval meet multi-LLM consensus — built for readers who want to see how an answer was reached."
+    },
+    "crag-multihop": {
+      "tagline": "Corrective, multi-hop RAG with reranking.",
+      "description": "Dense and BM25 retrieval, self-grading, query correction and reranking — followed by an evaluation of faithfulness and answer relevancy."
+    },
+    "divinityai": {
+      "tagline": "Answers grounded in Quran and authenticated Hadith.",
+      "description": "A retrieval system that refuses to guess: every answer cites a verifiable verse or narration, and says so when the corpus is not enough."
+    },
+    "furina-ml": {
+      "tagline": "Train scikit-learn models without writing code.",
+      "description": "Upload a CSV, profile and clean it, choose a model, tune it and live-predict — with every evaluation number coming from a real fitted model."
+    },
+    "mock-interview": {
+      "tagline": "Interview practice built around your resume.",
+      "description": "Generate a tailored interview from your CV and a job description, get scored answers, or reverse the roles and interview an AI candidate. Includes a 90-lesson interview academy."
+    },
+    "pasalva": {
+      "tagline": "Indonesian legal research, cited statute by statute.",
+      "description": "A legal intelligence workbench for Indonesian law: hierarchical LawRAG retrieval, a legal knowledge graph, multi-agent verification and the ILR-Bench evaluation — every opinion tied to the provisions it cites."
+    },
+    "quanta": {
+      "tagline": "An investment learning workspace that runs.",
+      "description": "Fifteen courses across markets, ethics, strategy and Python bots, with a trading simulator, strategy lab and econometrics playground."
+    },
+    "voltquest": {
+      "tagline": "From logic gates to WinUI, with labs that run.",
+      "description": "Courses in computer architecture, assembly, electronics and desktop development, with runnable tutorials, exams and verifiable PDF certificates."
+    },
+    "leetbug": {
+      "tagline": "Debugging practice for people who ship.",
+      "description": "Hundreds of executable case studies across five languages, with progressive hints, hidden tests and a sandboxed runner that grades the fix, not the answer."
+    },
+    "decalove": {
+      "tagline": "A visual novel written with you, not just played.",
+      "description": "An AI-directed story engine that keeps character memory straight, generates scenes behind the scenes, and ships with a rich-text writing studio and courses."
+    },
+    "english-practice": {
+      "tagline": "A diagnostic path from beginner to Band 8.",
+      "description": "Guided English courses and focused practice modes for grammar, writing and IELTS-style tasks, with lessons that explain the why."
+    },
+    "gemini-japanese": {
+      "tagline": "A complete Japanese study workspace.",
+      "description": "N5–N1 courses, 200 kanji cards, grammar drills and original listening passages, wrapped in a sakura theme that follows your device."
+    },
+    "linghwa": {
+      "tagline": "A curriculum-first Mandarin academy, HSK 1–9.",
+      "description": "Twenty courses and 180 lessons across pinyin, characters, vocabulary, grammar, listening, speaking, reading and writing — with 25 mock exam formats, spaced repetition and teacher and admin studios."
+    },
+    "adcontrol-learning": {
+      "tagline": "Free digital marketing courses, from SEO to GEO.",
+      "description": "Free, practical courses on digital marketing, SEO, GEO, SEM, affiliate marketing, analytics and conversion optimization — from AdControl Learning."
+    },
+    "nevatal-cloud": {
+      "tagline": "Bare-metal cloud compute, game servers & Android environments.",
+      "description": "High-performance developer cloud running on Dell PowerEdge R640 bare-metal nodes and Proxmox VE 8. Deploy KVM Linux VPS, Minecraft & Terraria game servers, Waydroid Android containers, and AI Cloud Agent in seconds. Currently in active development and always turned on during weekends; visit demo.nevatal.id for full details and preview.",
+      "note": "In active development · Live on weekends (visit demo.nevatal.id for details)"
+    },
+    "sdg-country-profiles": {
+      "tagline": "How every country is doing on the 17 goals.",
+      "description": "Country scorecards built from Sustainable Development Report datasets, with live World Bank indicators and rankings that keep sources and years distinct."
+    },
+    "uptime-medics": {
+      "tagline": "Know before your users do.",
+      "description": "A Rust-powered uptime monitor with second-level probes, public status pages and SMTP alerts that fire after two consecutive failures."
+    },
+    "url-shortener": {
+      "tagline": "Short links with analytics that mean something.",
+      "description": "A Django shortener with custom slugs, duplicate protection, click analytics, rate limiting and root-path redirects."
+    },
+    "webisaurus": {
+      "tagline": "140 languages, 24 concepts, side by side.",
+      "description": "A zero-backend syntax reference and code comparator: browse how each language expresses a concept, then compare two or three implementations."
+    },
+    "genshinwallcraft": {
+      "tagline": "Wallpapers and pixel art, made for the grind.",
+      "description": "Generate task-overlay wallpapers from artwork, manage saved tasks and private downloads, or open Pixel Studio to draw characters, tilesets and scenes."
+    },
+    "literal-storyboard": {
+      "tagline": "An AI story that unfolds on the map.",
+      "description": "Pick a city, get a fresh story beat, choices and painted scenery — every model call routed through OpenRouter so the storyteller can be swapped."
+    },
+    "endorbit": {
+      "tagline": "A guest-first marketplace where every purchase is a simulation.",
+      "description": "Publish listings, browse other sellers, fill a multi-seller cart and complete a realistic simulated checkout — with seller order management and verified reviews. No real money moves and nothing ships."
+    },
+    "dinnerbits": {
+      "tagline": "A cozy pixel-art restaurant game about balancing six flavours.",
+      "description": "Read the dining room’s cravings, cook against the clock and grow a tiny kitchen into a neighbourhood favourite — with a deterministic flavour engine, employees, events and a leaderboard."
+    },
+    "videotex": {
+      "tagline": "A video platform without the moderation queue.",
+      "description": "Self-hosted video upload with FFmpeg transcoding, HTTP-206 streaming, comments and a durable leased work queue that survives restarts."
+    }
+  }
 }

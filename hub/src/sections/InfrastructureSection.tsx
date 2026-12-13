@@ -93,8 +93,7 @@ const InfrastructureSection = () => {
             className="h-section mt-6 max-w-4xl"
           />
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/80">
-            Deployment, queues, data and observability — the operational layer that keeps the
-            portfolio running after the launch post.
+            {t('infrastructureCopy.description')}
           </p>
         </Reveal>
 
@@ -135,14 +134,14 @@ const InfrastructureSection = () => {
                       <span className="block font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-ink/75">
                         {component.tech}
                       </span>
-                      <span className="mt-1 block font-semibold tracking-[-0.01em]">{component.label}</span>
+                      <span className="mt-1 block font-semibold tracking-[-0.01em]">                      {t(`infrastructureCopy.components.${component.id}.label`)}</span>
                     </span>
                   </button>
                 )
               })}
             </div>
             <p className="mt-4 font-mono text-[11px] text-ink/75">
-              Conceptual view across the portfolio — individual projects use different subsets.
+              {t('infrastructureCopy.conceptualNote')}
             </p>
           </Reveal>
 
@@ -165,16 +164,18 @@ const InfrastructureSection = () => {
                   {active.tech}
                 </p>
                 <h3 className="relative mt-3 font-display text-3xl font-semibold tracking-[-0.035em]">
-                  {active.label}
+                  {t(`infrastructureCopy.components.${active.id}.label`)}
                 </h3>
-                <p className="relative mt-4 max-w-sm leading-relaxed text-ink/75">{active.detail}</p>
+                <p className="relative mt-4 max-w-sm leading-relaxed text-ink/75">
+                  {t(`infrastructureCopy.components.${active.id}.detail`)}
+                </p>
                 <a
                   href={active.link.href}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn btn-ink relative mt-8 !py-2.5"
                 >
-                  See it in {active.link.label} <ArrowUpRight className="h-4 w-4" />
+                  {t('infrastructureCopy.seeIn', { name: active.link.label })} <ArrowUpRight className="h-4 w-4" />
                 </a>
               </motion.div>
             </AnimatePresence>

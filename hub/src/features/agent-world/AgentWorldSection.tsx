@@ -12,9 +12,6 @@ import './agent-world.css';
 import type { AgentRecord, BuildingKind, RoomSlot } from './types';
 import type { AgentWorldApi } from './useAgentWorld';
 import {
-  BUILDING_LABELS,
-  CONNECTION_LABELS,
-  SOURCE_LABELS,
   countActive,
 } from './presentation';
 import { buildLayouts, slotByIndex } from './layout';
@@ -57,7 +54,10 @@ function BuildingPanel({
   const { layouts, assignments, state, reducedMotion } = world;
   const { t } = useTranslation('agentWorld');
   return (
-    <section className={`agent-world-panel agent-world-panel--${kind}`} aria-label={BUILDING_LABELS[kind]}>
+    <section
+      className={`agent-world-panel agent-world-panel--${kind}`}
+      aria-label={kind === 'apartment' ? t('apartment') : t('office')}
+    >
       <div className="agent-world-panel__head">
         <h3>{kind === 'apartment' ? t('apartment') : t('office')}</h3>
         <span className="agent-hint">
@@ -188,12 +188,12 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
         ? 'saved'
         : 'none';
   const sourceText = settings.preview
-    ? SOURCE_LABELS.preview
+    ? t('preview')
     : world.liveConfigured
-      ? CONNECTION_LABELS[state.connection]
+      ? t(state.connection)
       : agents.length > 0
-        ? 'Saved'
-        : SOURCE_LABELS.none;
+        ? t('saved')
+        : t('notConnected');
   const connecting =
     sourceKind === 'live' &&
     (state.connection === 'connecting' || state.connection === 'reconnecting');
@@ -201,10 +201,14 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
   const placeFor = (agent: AgentRecord) => {
     const visual = state.visual[agent.id];
     if (visual?.location === 'office') {
-      return `Desk ${slotByIndex(displayLayouts.office, displayAssignments.desks[agent.id])?.label ?? '—'}`;
+      return t('deskLabel', {
+        label: slotByIndex(displayLayouts.office, displayAssignments.desks[agent.id])?.label ?? '—',
+      });
     }
-    if (visual?.location === 'commuting') return 'In transit';
-    return `Apartment ${slotByIndex(displayLayouts.apartment, displayAssignments.apartments[agent.id])?.label ?? '—'}`;
+    if (visual?.location === 'commuting') return t('inTransitPlace');
+    return t('apartmentLabel', {
+      label: slotByIndex(displayLayouts.apartment, displayAssignments.apartments[agent.id])?.label ?? '—',
+    });
   };
 
   const aside = settingsOpen ? (
@@ -225,7 +229,7 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
   ) : null;
 
   return (
-    <section className="agent-world agent-world-section" aria-label="Nevatal agent world">
+    <section className="agent-world agent-world-section" aria-label={t('sectionLabel')}>
       <div className="agent-world-section__toolbar">
         <div className="agent-world-section__toolbar-left">
           <span className="agent-world-section__dots" aria-hidden="true">
@@ -234,9 +238,9 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
             <span />
           </span>
           <div className="agent-world-section__stats">
-            <Stat label="Agents" value={agents.length} />
+            <Stat label={t('agents')} value={agents.length} />
             <Stat label={t('active')} value={active} />
-            <Stat label="Asleep" value={homeCount} />
+            <Stat label={t('asleep')} value={homeCount} />
           </div>
         </div>
         <div className="agent-world-section__controls">
@@ -244,10 +248,10 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
             className={`agent-source-chip agent-source-chip--${sourceKind}`}
             title={
               settings.preview
-                ? 'Sample data for preview; not live execution.'
+                ? t('previewSourceTitle')
                 : world.liveConfigured
-                  ? 'Real-time agent event stream.'
-                  : 'No event source configured.'
+                  ? t('liveSourceTitle')
+                  : t('noSourceTitle')
             }
           >
             {sourceText}
@@ -269,16 +273,15 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
           {connecting ? (
             <p>
               {state.connection === 'connecting'
-                ? 'Connecting to the agent runtime…'
-                : 'Reconnecting to the agent runtime…'}
+                ? t('connecting')
+                : t('reconnecting')}
             </p>
           ) : settings.preview ? (
             <p>{t('preparing')}</p>
           ) : (
             <>
               <p>
-                No agents registered yet. Connect a runtime with the environment variables or
-                turn on Preview to see the buildings populated.
+                {t('noAgentsRegistered')}
               </p>
               <div className="agent-world-section__notice-actions">
                 <button
@@ -286,14 +289,14 @@ export default function AgentWorldSection({ world }: AgentWorldSectionProps) {
                   className="agent-primary-button"
                   onClick={() => world.updateSettings({ preview: true })}
                 >
-                  Preview sample agents
+                  {t('previewSampleAgents')}
                 </button>
                 <button
                   type="button"
                   className="agent-secondary-button"
                   onClick={openSettings}
                 >
-                  Open settings
+                  {t('openSettings')}
                 </button>
               </div>
             </>

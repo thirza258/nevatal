@@ -9,6 +9,7 @@ import Reveal from '../components/motion/Reveal'
 import { ArrowDown, ArrowRight } from '../components/icons'
 import { PROJECT_CATEGORIES, PROJECTS, type ProjectCategory } from '../data/projects'
 import { CATEGORY_SHAPE } from '../lib/categories'
+import { translateCategory } from '../lib/projectTranslations'
 import { spring } from '../lib/motion'
 import { scrollToSection } from '../lib/scroll'
 import { useTranslation } from 'react-i18next'
@@ -37,8 +38,7 @@ const FeaturedProjects = () => {
             </p>
             <Heading text={t('featuredTitle')} accent={t('featuredAccent')} squiggle className="h-section mt-6" />
             <p className="mt-6 max-w-2xl text-lg leading-relaxed text-ink/65">
-              Every project below is live, maintained and openable — filter by discipline, preview
-              the interface, or jump straight into the product.
+              {t('featuredDescription')}
             </p>
           </div>
           <Link to="/projects" className="btn btn-line flex-none">
@@ -73,7 +73,9 @@ const FeaturedProjects = () => {
                       className="relative h-3.5 w-3.5"
                     />
                   )}
-                  <span className="relative">{option}</span>
+                  <span className="relative">
+                    {option === 'All' ? t('allCategories') : translateCategory(option, t)}
+                  </span>
                 </button>
               )
             })}

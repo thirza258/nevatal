@@ -3,6 +3,8 @@ import type { WPPost } from '../lib/wp'
 import { decodeHtml, excerptText, formatDate } from '../lib/text'
 import Shape, { type ShapeColor, type ShapeKind } from './decor/Shape'
 import { ArrowUpRight } from './icons'
+import { translatePostCategory, translatePostText } from '../lib/wpTranslations'
+import { useTranslation } from 'react-i18next'
 
 interface Tone {
   test: RegExp
@@ -34,9 +36,13 @@ export const PostSkeleton = () => (
 )
 
 const PostCard = ({ post, categoryName }: { post: WPPost; categoryName?: string }) => {
-  const category = categoryName ?? 'Journal'
+  const { i18n, t } = useTranslation('home')
+  const category = categoryName ?? t('blogCategories.journal', { defaultValue: 'Journal' })
   const tone = toneFor(category)
-  const title = decodeHtml(post.title.rendered)
+  const originalTitle = decodeHtml(post.title.rendered)
+  const originalExcerpt = excerptText(post.excerpt.rendered)
+  const localizedText = translatePostText(originalTitle, originalExcerpt, t)
+  const localizedCategory = translatePostCategory(category, t)
 
   return (
     <Link
@@ -53,7 +59,7 @@ const PostCard = ({ post, categoryName }: { post: WPPost; categoryName?: string 
           className={`inline-flex min-w-0 items-center gap-2 rounded-full px-3 py-1.5 font-mono text-[10px] font-medium uppercase tracking-[0.14em] ${tone.pill}`}
         >
           <Shape kind={tone.kind} color={tone.color} className="h-3 w-3 flex-none" />
-          <span className="truncate">{category}</span>
+          <span className="truncate">{localizedCategory}</span>
         </span>
         <span className="grid h-9 w-9 flex-none place-items-center rounded-full border border-ink/10 transition-colors duration-300 group-hover:border-sun group-hover:bg-sun">
           <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" />
@@ -61,15 +67,15 @@ const PostCard = ({ post, categoryName }: { post: WPPost; categoryName?: string 
       </div>
 
       <h3 className="relative mt-6 break-words font-display text-[22px] font-semibold leading-snug tracking-[-0.03em]">
-        {title}
+        {localizedText.title}
       </h3>
       <p className="relative mt-3 line-clamp-3 break-words text-sm leading-relaxed text-ink/75">
-        {excerptText(post.excerpt.rendered)}
+        {localizedText.excerpt}
       </p>
 
       <div className="relative mt-auto flex items-center justify-between gap-3 pt-7 font-mono text-[11px] uppercase tracking-[0.1em] text-ink/75">
-        <time dateTime={post.date}>{formatDate(post.date)}</time>
-        <span className="font-medium text-ink">Read the note</span>
+        <time dateTime={post.date}>{formatDate(post.date, i18n.resolvedLanguage)}</time>
+        <span className="font-medium text-ink">{t('readNote')}</span>
       </div>
     </Link>
   )

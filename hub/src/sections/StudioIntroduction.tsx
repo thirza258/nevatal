@@ -7,13 +7,7 @@ import { ArrowDown } from '../components/icons'
 import { scrollToSection } from '../lib/scroll'
 import { useTranslation } from 'react-i18next'
 
-const DISCIPLINES = [
-  'Applied AI',
-  'Product engineering',
-  'Developer tools',
-  'Learning platforms',
-  'Self-hosted infrastructure',
-]
+const DISCIPLINES = ['appliedAi', 'productEngineering', 'developerTools', 'learningPlatforms', 'selfHostedInfrastructure']
 
 const StudioIntroduction = () => {
   const { t } = useTranslation('marketing')
@@ -32,7 +26,12 @@ const StudioIntroduction = () => {
       </h2>
 
       <div className="mt-16 grid grid-cols-1 gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-end">
-        <PillPile items={DISCIPLINES} seed="disciplines" size="lg" className="min-h-[220px] max-w-2xl" />
+        <PillPile
+          items={DISCIPLINES.map((discipline) => t(`disciplines.${discipline}`, { defaultValue: discipline }))}
+          seed="disciplines"
+          size="lg"
+          className="min-h-[220px] max-w-2xl"
+        />
         <Reveal delay={0.1}>
           <p className="max-w-md text-lg leading-relaxed text-ink/80">
             {t('studioBody')}

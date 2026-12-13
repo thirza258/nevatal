@@ -34,10 +34,10 @@ function AgentRoom({
   const { t } = useTranslation('agentWorld');
   const noun = kind === 'apartment'
     ? t('apartmentPlace', { defaultValue: 'Apartment' })
-    : 'Desk';
+    : t('desk', { defaultValue: 'Desk' });
   const placeLabel = `${noun} ${slot.label}`;
   const roomLabel = agent
-    ? `${placeLabel}, occupied by ${agent.name}`
+    ? t('roomOccupiedBy', { place: placeLabel, name: agent.name })
     : `${placeLabel}, ${t('vacant')}`;
 
   return (
@@ -66,7 +66,7 @@ function AgentRoom({
           type="button"
           className="agent-room-label"
           onClick={() => onSelectRoom(slot, kind)}
-          aria-label={`${roomLabel}. Show room details.`}
+          aria-label={t('showRoomDetails', { room: roomLabel })}
         >
           {slot.label}
         </button>

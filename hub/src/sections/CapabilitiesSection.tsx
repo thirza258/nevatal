@@ -113,7 +113,7 @@ const CapabilitiesSection = () => {
                   <span className="flex min-w-0 flex-1 items-baseline gap-3 sm:gap-5">
                     <span className="font-mono text-xs">{capability.number}</span>
                     <span className="font-display text-[clamp(1.6rem,3.2vw,2.5rem)] font-semibold tracking-[-0.04em]">
-                      {capability.title}
+                      {t(`capabilities.${capability.id}.title`)}
                     </span>
                   </span>
                   {isActive && (
@@ -144,13 +144,17 @@ const CapabilitiesSection = () => {
                 className="relative w-[78%] rounded-[28px] bg-paper p-6 shadow-[0_40px_90px_-40px_rgba(11,11,13,0.5)] sm:w-[70%]"
               >
                 <p className="font-mono text-xs font-medium text-ink/75">{active.number}</p>
-                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em]">{active.title}</h3>
-                <p className="mt-3 text-sm leading-relaxed text-ink/80">{active.body}</p>
+                <h3 className="mt-2 font-display text-2xl font-semibold tracking-[-0.03em]">
+                  {t(`capabilities.${active.id}.title`)}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-ink/80">
+                  {t(`capabilities.${active.id}.body`)}
+                </p>
                 <div className="mt-5 flex flex-wrap gap-2">
                   {active.links.map((link) =>
                     link.internal ? (
                       <Link key={link.label} to={link.href} className="btn btn-ink !px-4 !py-2 text-xs">
-                        {link.label} <ArrowRight className="h-3.5 w-3.5" />
+                        {t('portfolio')} <ArrowRight className="h-3.5 w-3.5" />
                       </Link>
                     ) : (
                       <a
