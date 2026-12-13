@@ -43,9 +43,16 @@ services:
     build: ./frontend
     container_name: nevatal_frontend
     ports:
-      - "80:80"
+      - "5176:80"
     depends_on:
       - backend
+    restart: unless-stopped
+
+  hub:
+    build: ./hub
+    container_name: nevatal_hub
+    ports:
+      - "5181:80"
     restart: unless-stopped
 
 volumes:
