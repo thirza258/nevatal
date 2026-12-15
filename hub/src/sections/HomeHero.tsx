@@ -261,6 +261,7 @@ const HomeHero = ({ postTotal }: { postTotal: number | null }) => {
             <motion.div variants={fadeUp} className="mt-8 flex flex-wrap items-center gap-2">
               <span className="font-mono text-[10.5px] uppercase tracking-[0.16em] text-ink/75">{t('hero.jumpTo')}</span>
               {[
+                { id: 'self-hosted', label: t('hero.selfHosted') },
                 { id: 'studio', label: t('hero.studio') },
                 { id: 'ecosystem', label: t('hero.ecosystem') },
                 { id: 'ai-hub', label: 'AI Hub' },

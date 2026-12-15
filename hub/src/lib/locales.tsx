@@ -19,9 +19,9 @@ export const localizedPath = (pathname: string, locale: Locale) => {
   return locale === 'en' ? unlocalized : `/${locale}${unlocalized === '/' ? '' : unlocalized}`
 }
 
-export const LocaleLayout = () => {
+export const LocaleLayout = ({ locale: explicitLocale }: { locale?: Locale } = {}) => {
   const { locale } = useParams()
-  const resolved = resolveLocale(locale)
+  const resolved = explicitLocale ?? resolveLocale(locale)
 
   useEffect(() => {
     void changeLanguage(resolved)

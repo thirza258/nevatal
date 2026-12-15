@@ -98,6 +98,7 @@
   "holidayEdition": "Holiday Edition",
   "hero": {
     "jumpTo": "Jump to:",
+    "selfHosted": "Self-hosted",
     "studio": "Studio",
     "ecosystem": "Ecosystem",
     "stack": "Stack",
@@ -105,6 +106,37 @@
     "ragTagline": "Dense, sparse and hybrid search — then the models vote.",
     "leetbugTagline": "Debugging challenges that grade the fix, not the answer.",
     "uptimeTagline": "Rust-powered probes, public status pages, alerts that actually arrive."
+  },
+  "selfHostedSection": {
+    "eyebrow": "100% Self-Hosted · Zero Cloud Rent",
+    "title": "All self-hosted on hardware we own.",
+    "titleAccent": "hardware we own.",
+    "description": "No rented cloud VMs or hyperscaler lock-in. Every Nevatal app, AI workspace, database, and background worker runs on our own bare-metal cluster.",
+    "stats": {
+      "nodes": "Bare-metal nodes",
+      "selfHosted": "Self-hosted",
+      "cloudRent": "Cloud VM rent"
+    },
+    "nodes": {
+      "r640": {
+        "badge": "R640 · Rack Server",
+        "role": "Heavy Compute & Proxmox",
+        "detail": "Enterprise 1U rack node powering Proxmox VE, KVM Linux VMs, game servers, and high-throughput Nevatal Cloud workloads."
+      },
+      "m720q": {
+        "badge": "1L Tiny · Always On",
+        "role": "Core Services & Containers",
+        "detail": "Compact ThinkCentre node running always-on Docker stacks, public web apps, APIs, Postgres databases, and reverse tunnels."
+      },
+      "a405uq": {
+        "badge": "Laptop → Server",
+        "role": "Repurposed Edge & Workers",
+        "detail": "Everyday Asus A405UQ laptop converted into a 24/7 Linux server for queues, edge jobs, and built-in battery backup resilience."
+      }
+    },
+    "footerNote": "Three physical machines — R640, Lenovo M720q, and Asus A405UQ — keeping the entire portfolio online from our own homelab.",
+    "exploreInfra": "Explore infrastructure",
+    "liveStatus": "Live status"
   },
   "disciplines": {
     "appliedAi": "Applied AI",

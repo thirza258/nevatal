@@ -31,6 +31,10 @@ describe('app shell', () => {
   it('renders the landing page with the portfolio and blog sections', () => {
     const html = renderAt('/')
     expect(html).toContain('AI products that')
+    expect(html).toContain('All self-hosted on hardware we own.')
+    expect(html).toContain('Dell PowerEdge R640')
+    expect(html).toContain('Lenovo M720q')
+    expect(html).toContain('Asus A405UQ')
     expect(html).toContain('From intelligent systems to products')
     expect(html).toContain('One ecosystem. Many ways in.')
     expect(html).toContain('One hub. More ways to work with AI.')

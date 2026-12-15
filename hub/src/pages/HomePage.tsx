@@ -11,6 +11,7 @@ import InfrastructureSection from '../sections/InfrastructureSection'
 import LatestWriting from '../sections/LatestWriting'
 import LearningSection from '../sections/LearningSection'
 import ProductEcosystem from '../sections/ProductEcosystem'
+import SelfHostedSection from '../sections/SelfHostedSection'
 import StudioIntroduction from '../sections/StudioIntroduction'
 import { GITHUB_PROFILE_URL, LINKEDIN_URL, PORTFOLIO_URL, SITE_URL } from '../lib/constants'
 import { usePageMeta } from '../lib/seo'
@@ -78,6 +79,7 @@ const HomePage = () => {
   return (
     <>
       <HomeHero postTotal={postTotal} />
+      <SelfHostedSection />
       <StudioIntroduction />
       <ProductEcosystem />
       <AIHubSection />
